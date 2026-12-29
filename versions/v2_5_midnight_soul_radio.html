@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>曙光深夜心靈電台・初衷與十二處境醫治夜話（18共振海浪洞簫・0.1Hz無框慢呼吸試聽室）</title>
+<style>
+  :root {
+    --bg-deep: #110B07;
+    --cream-gold: #FEF08A;
+    --warm-gold: #FBBF24;
+    --emerald-soft: #6EE7B7;
+    --ivory-pure: #FFFDF7;
+  }
+  * {
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  html, body {
+    margin: 0; padding: 0; width: 100%; min-height: 100vh;
+    background: radial-gradient(ellipse 125% 95% at 50% 18%, #25180E 0%, #140D08 62%, #0B0704 100%);
+    color: var(--ivory-pure);
+    font-family: "Microsoft JhengHei", "PingFang HK", "Noto Sans TC", sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* L1 18秒極慢晨曦柔光（零閃爍） */
+  .god-rays {
+    position: fixed; inset: -15%; pointer-events: none; z-index: 4;
+    background:
+      conic-gradient(from 208deg at 50% -10%,
+        transparent 0deg,
+        rgba(254, 240, 138, 0.075) 18deg,
+        transparent 36deg,
+        rgba(251, 191, 36, 0.065) 52deg,
+        transparent 74deg);
+    filter: blur(36px);
+    animation: rayCalm 18s ease-in-out infinite alternate;
+  }
+  @keyframes rayCalm {
+    0%   { opacity: 0.72; transform: rotate(-1deg); }
+    100% { opacity: 0.95; transform: rotate(1deg); }
+  }
+
+  #dewCanvas {
+    position: fixed; inset: 0; width: 100vw; height: 100vh;
+    pointer-events: none; z-index: 10;
+  }
+  #rippleLayer {
+    position: fixed; inset: 0; pointer-events: none; z-index: 45; overflow: hidden;
+  }
+  .dopamine-ripple {
+    position: absolute; border-radius: 50%;
+    transform: translate(-50%, -50%) scale(0.2);
+    width: 150px; height: 150px;
+    background: radial-gradient(circle, rgba(254,240,138,0.44) 0%, rgba(245,158,11,0.16) 46%, transparent 72%);
+    animation: rippleBloom 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  @keyframes rippleBloom {
+    0%   { opacity: 0.95; transform: translate(-50%, -50%) scale(0.18); }
+    100% { opacity: 0;    transform: translate(-50%, -50%) scale(2.15); }
+  }
+  .dopamine-float-tag {
+    position: absolute; transform: translate(-50%, -50%);
+    font-size: 14px; font-weight: 700; letter-spacing: 0.12em;
+    color: var(--cream-gold);
+    text-shadow: 0 2px 8px rgba(0,0,0,0.96), 0 0 16px rgba(245,158,11,0.55);
+    white-space: nowrap;
+    animation: floatUpCalm 1.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  @keyframes floatUpCalm {
+    0%   { opacity: 0; transform: translate(-50%, 0px); }
+    20%  { opacity: 1; }
+    100% { opacity: 0; transform: translate(-50%, -42px); }
+  }
+
+  /* 頂部無框懸浮聲學控制列（零邊線柔雲消融） */
+  .top-floating-bar {
+    position: fixed; top: 16px; left: 3vw; right: 3vw; z-index: 36;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+    pointer-events: none;
+  }
+  .top-pill {
+    pointer-events: auto;
+    padding: 12px 24px; border: none; cursor: pointer;
+    background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(16, 10, 6, 0.88) 0%, rgba(16, 10, 6, 0.56) 62%, transparent 98%);
+    color: var(--cream-gold);
+    font-size: 14px; font-weight: 600; letter-spacing: 0.11em;
+    text-shadow: 0 2px 8px #000;
+    text-decoration: none;
+    transition: transform 0.35s ease, color 0.35s ease;
+  }
+  .top-pill:hover { transform: translateY(-2px) scale(1.03); color: #FFF; }
+  .top-pill .em-green { color: var(--emerald-soft); font-weight: 700; margin-left: 5px; }
+
+  .sound-btn-on {
+    background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(16, 95, 72, 0.82) 0%, rgba(16, 45, 34, 0.52) 64%, transparent 98%);
+    color: #ECFDF5;
+  }
+
+  /* 主聖殿舞台：L0 16秒慢呼吸無框天地 */
+  #radioSanctuary {
+    position: relative; width: 100vw; min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: space-between;
+    overflow: hidden;
+  }
+  .stage-core {
+    position: relative; width: 100%; min-height: calc(100vh - 188px);
+    display: flex; align-items: center; justify-content: flex-start;
+    padding: 64px 5.5vw 8px;
+  }
+  .horizon-layer {
+    position: fixed; inset: -3% -4%; z-index: 2; pointer-events: none;
+  }
+  .horizon-breath-inner {
+    width: 100%; height: 100%;
+    animation: horizonCalm16s 16s ease-in-out infinite alternate;
+  }
+  @keyframes horizonCalm16s {
+    0%   { transform: scale(1.000); }
+    100% { transform: scale(1.012); }
+  }
+  #bgEraImg {
+    width: 100%; height: 100%; object-fit: cover; opacity: 0.76;
+    -webkit-mask-image: radial-gradient(ellipse 66% 60% at 52% 46%, #000 42%, rgba(0,0,0,0.75) 68%, rgba(0,0,0,0.16) 88%, transparent 99%);
+    mask-image: radial-gradient(ellipse 66% 60% at 52% 46%, #000 42%, rgba(0,0,0,0.75) 68%, rgba(0,0,0,0.16) 88%, transparent 99%);
+    transition: opacity 0.85s ease;
+  }
+
+  /* 深焙暖茶無框柔雲電台心語區（WCAG AAA >10.5:1 超高對比，零方框！） */
+  .radio-soul-cloud {
+    position: relative; z-index: 24;
+    max-width: 750px; width: 100%;
+    padding: 30px 48px 32px;
+    background: radial-gradient(ellipse 53% 53% at 48% 50%,
+      rgba(15, 9, 5, 0.94) 0%,
+      rgba(15, 9, 5, 0.86) 54%,
+      rgba(15, 9, 5, 0.48) 76%,
+      transparent 98%);
+    transition: opacity 0.48s ease;
+  }
+  .channel-badge {
+    font-size: 12.5px; font-weight: 700; letter-spacing: 0.18em;
+    color: var(--emerald-soft);
+    text-shadow: 0 2px 8px #000;
+    margin-bottom: 6px;
+  }
+  .title-subcat {
+    display: block;
+    font-size: 14px; font-weight: 700; letter-spacing: 0.16em;
+    color: rgba(254, 240, 138, 0.90);
+    margin-bottom: 4px;
+    text-shadow: 0 2px 8px #000;
+  }
+  .script-title {
+    font-family: "PMingLiU", "Noto Serif TC", serif;
+    font-size: clamp(22px, 2.35vw, 30px); font-weight: 700;
+    color: var(--cream-gold); letter-spacing: 0.10em;
+    margin: 0 0 8px 0;
+    white-space: nowrap;
+    text-shadow: 0 3px 14px #000, 0 1px 3px #000;
+  }
+  .speaker-meta {
+    font-size: 13.5px; font-weight: 600;
+    color: rgba(254, 240, 138, 0.86);
+    letter-spacing: 0.10em; margin-bottom: 14px;
+    text-shadow: 0 2px 6px #000;
+  }
+  .monologue-lines {
+    font-size: clamp(16px, 1.38vw, 18px);
+    font-weight: 500;
+    line-height: 1.88;
+    letter-spacing: 0.05em;
+    color: var(--ivory-pure);
+    text-shadow: 0 2px 9px #000, 0 1px 3px #000;
+    user-select: text;
+  }
+  .prescription-whisper {
+    margin-top: 15px;
+    font-size: 12.5px; line-height: 1.72; letter-spacing: 0.05em;
+    color: rgba(255, 253, 247, 0.78);
+    text-shadow: 0 2px 6px #000;
+  }
+  .prescription-whisper strong {
+    color: var(--emerald-soft); font-weight: 600;
+  }
+
+  /* 電台溫柔換篇圓融按鈕列 */
+  .radio-transport-row {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
+    margin-top: 22px;
+  }
+  .mist-btn {
+    border: none; cursor: pointer;
+    padding: 10px 22px;
+    background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(245, 158, 11, 0.34) 0%, rgba(245, 158, 11, 0.10) 62%, transparent 96%);
+    color: var(--cream-gold);
+    font-size: 14px; font-weight: 600; letter-spacing: 0.12em;
+    text-shadow: 0 2px 8px #000;
+    transition: transform 0.35s ease, color 0.35s ease;
+  }
+  .mist-btn:hover, .mist-btn.active {
+    color: #FFF; transform: translateY(-2px) scale(1.05);
+    background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(245, 158, 11, 0.56) 0%, rgba(251, 146, 60, 0.20) 62%, transparent 96%);
+  }
+
+  /* 右側同行 DJ 夥伴（10秒 0.10Hz HRV 副交感慢呼吸無框立繪） */
+  .dj-companion-anchor {
+    position: fixed; right: 5.5vw; bottom: 15vh;
+    width: clamp(230px, 23vw, 350px); aspect-ratio: 3 / 4;
+    z-index: 20; cursor: pointer;
+  }
+  .dj-hrv-breath {
+    width: 100%; height: 100%; position: relative;
+    animation: hrvResonance10s 5s ease-in-out infinite alternate;
+  }
+  @keyframes hrvResonance10s {
+    0%   { transform: translate3d(0, 2.5px, 0); }
+    100% { transform: translate3d(0, -3px, 0); }
+  }
+  .dj-halo {
+    position: absolute; inset: 10% 8%;
+    background: radial-gradient(ellipse at 50% 45%, rgba(254, 240, 138, 0.32) 0%, rgba(245, 158, 11, 0.11) 54%, transparent 78%);
+    filter: blur(28px); z-index: -1;
+  }
+  #djHeroImg {
+    width: 100%; height: 100%; object-fit: cover; object-position: 50% 10%;
+    -webkit-mask-image: radial-gradient(ellipse 46% 47% at 50% 47%, #000 38%, rgba(0,0,0,0.80) 58%, rgba(0,0,0,0.22) 77%, transparent 95%);
+    mask-image: radial-gradient(ellipse 46% 47% at 50% 47%, #000 38%, rgba(0,0,0,0.80) 58%, rgba(0,0,0,0.22) 77%, transparent 95%);
+    transition: opacity 0.55s ease;
+  }
+
+  /* 0.10Hz (10秒一呼一吸) 柔光呼吸引導圓點（零壓力跟隨呼吸） */
+  .hrv-guide-orb-wrap {
+    display: inline-flex; align-items: center; gap: 10px;
+    margin-left: 8px; font-size: 13px; color: var(--emerald-soft);
+    text-shadow: 0 2px 6px #000;
+  }
+  .hrv-orb-dot {
+    width: 14px; height: 14px; border-radius: 50%;
+    background: radial-gradient(circle, #FEF08A 0%, #34D399 65%, transparent 100%);
+    animation: hrvGuidePulse 5s ease-in-out infinite alternate;
+  }
+  @keyframes hrvGuidePulse {
+    0%   { transform: scale(0.72); opacity: 0.58; }
+    100% { transform: scale(1.38); opacity: 1.0; }
+  }
+
+  /* 底部無框四大頻道與 54 篇夜話星軌選台 */
+  .bottom-radio-dial {
+    position: relative; z-index: 28;
+    padding: 12px 4vw 32px;
+    background: radial-gradient(ellipse 80% 60% at 50% 58%, rgba(13, 8, 5, 0.88) 0%, rgba(13, 8, 5, 0.42) 66%, transparent 99%);
+    display: flex; flex-direction: column; align-items: center; gap: 12px;
+  }
+  .channel-tabs-row {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 18px;
+  }
+  .channel-pill {
+    border: none; cursor: pointer;
+    padding: 10px 22px;
+    background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(245, 158, 11, 0.22) 0%, transparent 94%);
+    color: rgba(255, 251, 235, 0.88);
+    font-size: 14px; font-weight: 700; letter-spacing: 0.12em;
+    text-shadow: 0 2px 8px #000;
+    transition: transform 0.35s ease, color 0.35s ease;
+  }
+  .channel-pill:hover, .channel-pill.active {
+    color: #FFF; transform: translateY(-2px) scale(1.05);
+    background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(110, 231, 183, 0.38) 0%, rgba(245, 158, 11, 0.22) 58%, transparent 96%);
+  }
+  .script-stones-cloud {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 12px;
+    max-width: 1280px;
+  }
+  .script-stone {
+    border: none; cursor: pointer;
+    padding: 7px 14px;
+    background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(254, 240, 138, 0.15) 0%, transparent 92%);
+    color: rgba(255, 253, 247, 0.82);
+    font-size: 13px; font-weight: 600; letter-spacing: 0.06em;
+    text-shadow: 0 2px 6px #000;
+    transition: transform 0.3s ease, color 0.3s ease;
+  }
+  .script-stone:hover, .script-stone.active {
+    color: var(--cream-gold); transform: translateY(-1px) scale(1.06);
+    background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(245, 158, 11, 0.50) 0%, rgba(245, 158, 11, 0.16) 60%, transparent 96%);
+  }
+
+  @media (max-width: 960px) {
+    .dj-companion-anchor { position: relative; right: auto; bottom: auto; margin: 12px auto 0; width: 46vw; }
+    .stage-core { flex-direction: column; padding: 82px 4vw 12px; }
+    .radio-soul-cloud { padding: 28px 22px; }
+    .script-title { white-space: normal; }
+  }
+</style>
+</head>
+<body>
+
+<div class="god-rays"></div>
+<canvas id="dewCanvas"></canvas>
+<div id="rippleLayer"></div>
+
+<header class="top-floating-bar">
+  <a class="top-pill" href="../../00_總控規格_同步與市場調查/07_Stage2首波52檔靜圖與真動態WebP實機預覽牆.html">✦ 返回七紀元無界聖殿舞台</a>
+  <button class="top-pill" id="btnSoundscape" onclick="toggleOceanDongxiao(event)">✦ 開啟 18 共振海浪與洞簫暖音（思覺失調安全置中聲場）</button>
+  <div class="top-pill" id="dewCounter">✦ 深夜暖露 <span class="em-green" id="dewVal">18</span></div>
+</header>
+
+<main id="radioSanctuary">
+  <div class="horizon-layer">
+    <div class="horizon-breath-inner">
+      <img id="bgEraImg" src="../assets/img/era1_genesis_spring_village.webp" alt="聖殿夜色天地">
+    </div>
+  </div>
+
+  <section class="stage-core">
+    <article class="radio-soul-cloud" id="soulCloud">
+      <div class="channel-badge" id="uiChannelBadge">曙光初衷・深夜營火獨白（1 / 54）</div>
+      <span class="title-subcat" id="uiTitleCat" style="display:none;"></span>
+      <h1 class="script-title" id="uiTitle">點解呢度冇一個方框</h1>
+      <div class="speaker-meta" id="uiSpeakerMeta">✦ 林曦・深夜電台初衷獨白 ｜ 聲線 V_M01</div>
+      <div class="monologue-lines" id="uiLines"></div>
+      <div class="prescription-whisper" id="uiPrescription"></div>
+
+      <div class="radio-transport-row">
+        <button class="mist-btn" onclick="stepScript(-1, event)">◂ 上一篇夜話</button>
+        <button class="mist-btn" onclick="stepScript(1, event)">下一篇夜話 ▸</button>
+        <button class="mist-btn" id="btnAutoCruise" onclick="toggleAutoCruise(event)">✦ 自動慢讀巡播（每 18 秒）</button>
+        <span class="hrv-guide-orb-wrap"><span class="hrv-orb-dot"></span>跟隨光點 10 秒慢呼吸</span>
+      </div>
+    </article>
+
+    <div class="dj-companion-anchor" onclick="stepScript(1, event)" title="輕觸同行夥伴聽下一段夜話">
+      <div class="dj-hrv-breath">
+        <div class="dj-halo"></div>
+        <img id="djHeroImg" src="../assets/img/hero_v2_H01_linxi.webp" alt="深夜電台同行夥伴">
+      </div>
+    </div>
+  </section>
+
+  <nav class="bottom-radio-dial">
+    <div class="channel-tabs-row" id="channelTabs"></div>
+    <div class="script-stones-cloud" id="scriptStones"></div>
+  </nav>
+</main>
+
+<script>
+const SCRIPTS = [{"script_id": "ORIGIN_01", "channel": "ORIGIN", "channel_zh": "曙光初衷・深夜營火獨白", "tragedy_code": "ORIGIN_BORDERLESS", "title_zh": "點解呢度冇一個方框", "speaker_id": "H01", "speaker_zh": "林曦・深夜電台初衷獨白", "voice_id": "V_M01", "era_idx": 1, "acoustic_preset": "DONGXIAO_OCEAN_18", "acoustic_desc": "18次/分海浪輕拍＋F調洞簫長音（-18 LUFS）", "bible_anchor": "詩篇 18:19（領我到寬闊之處）", "cultural_note_27": "27語皆保留『跳出生活牢籠與制度方框、走入無邊界曠野晨光』意象", "text_yue_br": "夜深喇，歡迎你行入嚟坐低。你有冇發覺，<br>呢度連一個硬生生嘅方框都冇？<br>因為喺出面嘅世界，每個人日日都被工作格仔、<br>帳單同埋別人嘅眼光框死晒，抖啖氣都覺得窄。<br>我哋起呢座無界聖殿，<br>就係想撤走晒所有圍牆同死線。喺呢度，<br>你唔使趕進度，亦唔使做俾邊個睇，<br>安安靜靜做返你自己就夠喇。", "seq": 1, "text_yue_plain": "夜深喇，歡迎你行入嚟坐低。你有冇發覺，\n呢度連一個硬生生嘅方框都冇？\n因為喺出面嘅世界，每個人日日都被工作格仔、\n帳單同埋別人嘅眼光框死晒，抖啖氣都覺得窄。\n我哋起呢座無界聖殿，\n就係想撤走晒所有圍牆同死線。喺呢度，\n你唔使趕進度，亦唔使做俾邊個睇，\n安安靜靜做返你自己就夠喇。", "char_count": 132, "sha256_16": "657711e2ef610cc9", "created_at": "2026-12-29T10:01:15+08:00"}, {"script_id": "ORIGIN_02", "channel": "ORIGIN", "channel_zh": "曙光初衷・深夜營火獨白", "tragedy_code": "ORIGIN_18_RESONANCE", "title_zh": "洞簫與海浪十八次呼吸嘅秘密", "speaker_id": "H02", "speaker_zh": "瑟芙・深夜聲學筆記", "voice_id": "V_F13", "era_idx": 5, "acoustic_preset": "DONGXIAO_OCEAN_18", "acoustic_desc": "16-18次/分海浪漸慢引導至6次/分0.1Hz心率共振", "bible_anchor": "詩篇 93:4 / 馬可福音 4:39（平靜風浪）", "cultural_note_27": "東亞用竹洞簫，中東轉奈伊蘆笛，歐美轉木長笛與大提琴泛音，海浪節律全球共通", "text_yue_br": "你聽下耳邊呢陣海浪聲，<br>同埋遠處嗰縷竹洞簫嘅氣息。<br>海邊嘅浪每分鐘大約拍岸十八次，<br>而人平靜落嚟嗰陣嘅呼吸，<br>啱啱好又係十八次左右。<br>當你個心好亂、呼吸好急嗰陣，<br>洞簫溫潤嘅竹管震動會先輕輕接住你嘅節奏，<br>再好似退潮咁，帶住你一呼、一吸慢慢放緩，<br>去返最舒服安穩嘅心跳入面。", "seq": 2, "text_yue_plain": "你聽下耳邊呢陣海浪聲，\n同埋遠處嗰縷竹洞簫嘅氣息。\n海邊嘅浪每分鐘大約拍岸十八次，\n而人平靜落嚟嗰陣嘅呼吸，\n啱啱好又係十八次左右。\n當你個心好亂、呼吸好急嗰陣，\n洞簫溫潤嘅竹管震動會先輕輕接住你嘅節奏，\n再好似退潮咁，帶住你一呼、一吸慢慢放緩，\n去返最舒服安穩嘅心跳入面。", "char_count": 129, "sha256_16": "1dbe717a9b4554fd", "created_at": "2026-12-29T10:01:15+08:00"}, {"script_id": "ORIGIN_03", "channel": "ORIGIN", "channel_zh": "曙光初衷・深夜營火獨白", "tragedy_code": "ORIGIN_APPLE_LIMBIC", "title_zh": "房入面一隻真蘋果嘅香氣", "speaker_id": "H05", "speaker_zh": "恩雅・邊緣系統療癒手記", "voice_id": "V_F13", "era_idx": 8, "acoustic_preset": "HARP_SPRING_DEW", "acoustic_desc": "溫潤木豎琴分解和弦＋清晨溪水微滴", "bible_anchor": "雅歌 2:3-5（蘋果樹下安歇暢快）", "cultural_note_27": "依各地原生果木微調（溫帶紅蘋果、地中海無花果與香櫞、熱帶熟果清香）", "text_yue_br": "有陣時人傷得太重，<br>聽咩大道理都會覺得抗拒同好攰。<br>就好似喺間房度擺一隻新鮮真蘋果，<br>佢唔會同你講半句說話，但嗰陣淡淡嘅天然果香，<br>會穿過大腦深處嘅邊緣系統，<br>不知不覺令繃緊嘅神經鬆返落嚟。<br>我哋整呢隻遊戲都係一樣，唔逼你聽教訓，<br>只想好似嗰隻蘋果咁，靜靜陪你舒緩心入面嘅痛。", "seq": 3, "text_yue_plain": "有陣時人傷得太重，\n聽咩大道理都會覺得抗拒同好攰。\n就好似喺間房度擺一隻新鮮真蘋果，\n佢唔會同你講半句說話，但嗰陣淡淡嘅天然果香，\n會穿過大腦深處嘅邊緣系統，\n不知不覺令繃緊嘅神經鬆返落嚟。\n我哋整呢隻遊戲都係一樣，唔逼你聽教訓，\n只想好似嗰隻蘋果咁，靜靜陪你舒緩心入面嘅痛。", "char_count": 131, "sha256_16": "9cb5c57b155e8c12", "created_at": "2026-12-29T10:01:15+08:00"}, {"script_id": "ORIGIN_04", "channel": "ORIGIN", "channel_zh": "曙光初衷・深夜營火獨白", "tragedy_code": "ORIGIN_DOPAMINE_REST", "title_zh": "單單上嚟聽歌種田都已經好好", "speaker_id": "H01", "speaker_zh": "林曦・莊園晚風夜話", "voice_id": "V_M01", "era_idx": 8, "acoustic_preset": "HARP_SPRING_DEW", "acoustic_desc": "田園木吉他泛音＋微風吹過麥田沙沙聲", "bible_anchor": "詩篇 23:2（使我躺臥在青草地上，領我在可安歇的水邊）", "cultural_note_27": "全語系保留零KPI強迫、隨時停低賞景聽歌即有正向回饋之慢活節奏", "text_yue_br": "今日入嚟，你唔一定要去打怪闖關㗎。<br>如果你今日已經耗盡晒力氣，<br>不如就坐喺溪邊聽首柔和嘅歌，<br>又或者淋下幾棵無花果苗、摸下隻白綿羊、<br>玩兩局唔計時嘅撥雲小遊戲。<br>每一次輕輕觸碰綻放嘅微光，<br>都係想幫你個腦減低少少皮質醇壓力，<br>派返一滴溫柔嘅多巴胺俾你，今晚瞓個好覺。", "seq": 4, "text_yue_plain": "今日入嚟，你唔一定要去打怪闖關㗎。\n如果你今日已經耗盡晒力氣，\n不如就坐喺溪邊聽首柔和嘅歌，\n又或者淋下幾棵無花果苗、摸下隻白綿羊、\n玩兩局唔計時嘅撥雲小遊戲。\n每一次輕輕觸碰綻放嘅微光，\n都係想幫你個腦減低少少皮質醇壓力，\n派返一滴溫柔嘅多巴胺俾你，今晚瞓個好覺。", "char_count": 126, "sha256_16": "25eb005aa6ea25e1", "created_at": "2026-12-29T10:01:15+08:00"}, {"script_id": "ORIGIN_05", "channel": "ORIGIN", "channel_zh": "曙光初衷・深夜營火獨白", "tragedy_code": "ORIGIN_NEVER_STARVE", "title_zh": "缺席幾耐都唔會餓死嘅小綿羊", "speaker_id": "H04", "speaker_zh": "艾妲婆婆・牧場燈下夜話", "voice_id": "V_F16", "era_idx": 1, "acoustic_preset": "SHEEP_BELL_CELLO", "acoustic_desc": "遠處古銅小羊鈴＋溫暖大提琴長弓", "bible_anchor": "以賽亞書 40:11（他必像牧人牧養自己的羊群，懷抱羊羔）", "cultural_note_27": "全文化圈嚴守零懲罰回歸機制，消除現代人斷簽焦慮", "text_yue_br": "出面好多遊戲，只要你幾日唔得閒上線，<br>種落嘅花就會枯，養緊嘅小動物就會挨餓。<br>但喺曙光草原入面，就算你忙咗成個月先至返嚟，<br>小綿羊雪球同埋白鴿平安一樣會食得飽飽、<br>健健康康咁跑過嚟迎接你。<br>因為呢個世界已經夠多責備喇，<br>呢度永遠唔會扣你分，門永遠為你留住盞暖燈。", "seq": 5, "text_yue_plain": "出面好多遊戲，只要你幾日唔得閒上線，\n種落嘅花就會枯，養緊嘅小動物就會挨餓。\n但喺曙光草原入面，就算你忙咗成個月先至返嚟，\n小綿羊雪球同埋白鴿平安一樣會食得飽飽、\n健健康康咁跑過嚟迎接你。\n因為呢個世界已經夠多責備喇，\n呢度永遠唔會扣你分，門永遠為你留住盞暖燈。", "char_count": 125, "sha256_16": "618bb7f8ea227040", "created_at": "2026-12-29T10:01:15+08:00"}, {"script_id": "ORIGIN_06", "channel": "ORIGIN", "channel_zh": "曙光初衷・深夜營火獨白", "tragedy_code": "ORIGIN_CLOUD_MOLE", "title_zh": "溫柔撥開烏雲嘅減壓小遊戲", "speaker_id": "H07", "speaker_zh": "阿拾・胡桃木棋台夜話", "voice_id": "V_YM03", "era_idx": 3, "acoustic_preset": "WALNUT_CHIME_SOFT", "acoustic_desc": "溫潤胡桃木琴敲擊＋清泉泛音", "bible_anchor": "約伯記 37:15-21（風吹散雲彩，金光從北方出來）", "cultural_note_27": "將傳統打地鼠去暴力化，轉為指尖輕拍驅散煩惱烏雲露出暖陽", "text_yue_br": "有陣時心入面塞住一團悶氣，講又講唔出，<br>個人好似俾厚厚嘅烏雲壓住咁。<br>所以我哋喺胡桃木琥珀台上面，<br>擺咗十三款冇倒數紅字、<br>亦冇失敗畫面嘅減壓小遊戲。<br>好似輕輕拍散一朵朵灰色小悶雲，<br>每撥開一朵就透出一束晨光同木琴清音，<br>唔係靠暴力發洩，<br>而係陪你將心頭大石一粒一粒輕輕放低。", "seq": 6, "text_yue_plain": "有陣時心入面塞住一團悶氣，講又講唔出，\n個人好似俾厚厚嘅烏雲壓住咁。\n所以我哋喺胡桃木琥珀台上面，\n擺咗十三款冇倒數紅字、\n亦冇失敗畫面嘅減壓小遊戲。\n好似輕輕拍散一朵朵灰色小悶雲，\n每撥開一朵就透出一束晨光同木琴清音，\n唔係靠暴力發洩，\n而係陪你將心頭大石一粒一粒輕輕放低。", "char_count": 130, "sha256_16": "30ab045416f30189", "created_at": "2026-12-29T10:01:15+08:00"}, {"script_id": "ORIGIN_07", "channel": "ORIGIN", "channel_zh": "曙光初衷・深夜營火獨白", "tragedy_code": "ORIGIN_BROKEN_BRICKS", "title_zh": "碎咗嘅磚都可以重砌一個家", "speaker_id": "H08", "speaker_zh": "晏川・營火守夜獨白", "voice_id": "V_M01", "era_idx": 6, "acoustic_preset": "CAMPFIRE_CELLO_WARM", "acoustic_desc": "柔和柴火微響＋深沉溫暖大提琴與木吉他", "bible_anchor": "以賽亞書 61:3-4（華冠代替灰塵，重修歷代荒涼之城）", "cultural_note_27": "呼應東亞金繼修復、中東古石重築與歐美荒園重生之跨文化復原力", "text_yue_br": "好多人行到人生半路，<br>望住成地碎晒嘅計劃同關係，<br>會覺得自己已經爛晒冇得救。<br>但你望下我哋由三乘三小廢墟開始砌起嘅莊園，<br>每一塊有裂痕嘅舊石頭，都冇俾人當垃圾丟走。<br>只要用暖金樹脂同耐心重新拼合，<br>碎過嘅磚反而比以前更捱得住風雨。<br>你過去受過嘅傷唔係報廢證明，<br>係你重砌新家嘅基石。", "seq": 7, "text_yue_plain": "好多人行到人生半路，\n望住成地碎晒嘅計劃同關係，\n會覺得自己已經爛晒冇得救。\n但你望下我哋由三乘三小廢墟開始砌起嘅莊園，\n每一塊有裂痕嘅舊石頭，都冇俾人當垃圾丟走。\n只要用暖金樹脂同耐心重新拼合，\n碎過嘅磚反而比以前更捱得住風雨。\n你過去受過嘅傷唔係報廢證明，\n係你重砌新家嘅基石。", "char_count": 133, "sha256_16": "08803d80658441ff", "created_at": "2026-12-29T10:01:15+08:00"}, {"script_id": "ORIGIN_08", "channel": "ORIGIN", "channel_zh": "曙光初衷・深夜營火獨白", "tragedy_code": "ORIGIN_31107_SCROLL", "title_zh": "三萬一千一百零七節嘅活水陪伴", "speaker_id": "H04", "speaker_zh": "艾妲婆婆・古卷燈下獨白", "voice_id": "V_F16", "era_idx": 4, "acoustic_preset": "DONGXIAO_OCEAN_18", "acoustic_desc": "洞簫低音泛音＋羊皮古卷輕翻與泉水聲", "bible_anchor": "詩篇 119:105（你的話是我腳前的燈，是我路上的光）", "cultural_note_27": "直接對接66卷1,189章31,107節逐節查經母庫，按各語公認聖經譯本優雅朗讀", "text_yue_br": "喺呢部心靈電台入面，藏住六十六卷古卷、<br>足足三萬一千一百零七節跨越幾千年嘅說話。<br>每一節都唔係冷冰冰嘅考卷，而係前人喺曠野、喺黑夜、<br>喺流淚谷入面真實經歷過嘅安慰。<br>當你瞓唔著開住電台聽一節，<br>我哋就送一份活水禮物俾你嘅莊園，<br>陪你用一年半嘅歲月，<br>由創世晨光一步步行到永恆聖城。", "seq": 8, "text_yue_plain": "喺呢部心靈電台入面，藏住六十六卷古卷、\n足足三萬一千一百零七節跨越幾千年嘅說話。\n每一節都唔係冷冰冰嘅考卷，而係前人喺曠野、喺黑夜、\n喺流淚谷入面真實經歷過嘅安慰。\n當你瞓唔著開住電台聽一節，\n我哋就送一份活水禮物俾你嘅莊園，\n陪你用一年半嘅歲月，\n由創世晨光一步步行到永恆聖城。", "char_count": 133, "sha256_16": "ba53ac378ae0cea5", "created_at": "2026-12-29T10:01:15+08:00"}, {"script_id": "ORIGIN_09", "channel": "ORIGIN", "channel_zh": "曙光初衷・深夜營火獨白", "tragedy_code": "ORIGIN_27_LANGUAGES", "title_zh": "由香江夜色點亮廿七種語言嘅燈", "speaker_id": "H06", "speaker_zh": "祁洛・遠洋燈塔夜話", "voice_id": "V_YM03", "era_idx": 5, "acoustic_preset": "DONGXIAO_OCEAN_18", "acoustic_desc": "海港柔浪16次/分＋洞簫與木豎琴溫暖對話", "bible_anchor": "啟示錄 22:2（生命樹的葉子乃為醫治萬民）", "cultural_note_27": "由香港粵語母版出發，延伸至四大聲學文化圈共27種語言之母語級共情適配", "text_yue_br": "今晚你聽到嘅係最親切嘅廣東話，<br>有我哋熟悉嘅洞簫聲同海港夜風。<br>而呢盞由香港點著嘅小暖燈，<br>仲會一步步傳去廿七種唔同語言嘅角落。<br>去到中東會換上古老里拉琴，<br>去到遠洋會有大提琴同竹笛，<br>因為無論講邊種母語、住喺邊座城市，<br>人喺半夜流嘅眼淚同對溫暖嘅渴求，<br>其實都係一模一樣。", "seq": 9, "text_yue_plain": "今晚你聽到嘅係最親切嘅廣東話，\n有我哋熟悉嘅洞簫聲同海港夜風。\n而呢盞由香港點著嘅小暖燈，\n仲會一步步傳去廿七種唔同語言嘅角落。\n去到中東會換上古老里拉琴，\n去到遠洋會有大提琴同竹笛，\n因為無論講邊種母語、住喺邊座城市，\n人喺半夜流嘅眼淚同對溫暖嘅渴求，\n其實都係一模一樣。", "char_count": 129, "sha256_16": "ab5531a7643df8b3", "created_at": "2026-12-29T10:01:15+08:00"}, {"script_id": "ORIGIN_10", "channel": "ORIGIN", "channel_zh": "曙光初衷・深夜營火獨白", "tragedy_code": "ORIGIN_QUIET_GRACE", "title_zh": "不強迫嘅微風與無條件嘅愛", "speaker_id": "H02", "speaker_zh": "瑟芙・破曉前最後一曲", "voice_id": "V_F02", "era_idx": 7, "acoustic_preset": "HARP_SPRING_DEW", "acoustic_desc": "528Hz泛音木豎琴＋破曉晨鳥遠鳴", "bible_anchor": "約翰福音 3:16-17 / 列王紀上 19:12（微小的聲音）", "cultural_note_27": "零宗教壓迫感，以微小溫柔之風呈現基督救贖與　神愛世人之心", "text_yue_br": "真正嘅愛同救贖，<br>從來都唔係大聲呼喝或者逼你即刻表態，<br>而係好似清晨破曉嗰陣微風，<br>靜靜吹乾你眼角嘅淚水。<br>無論你信定唔信、帶住幾多疑問入嚟，<br>呢度都一樣張開雙手接住你。<br>只願你喺呢片晨光同琴聲入面，<br>慢慢感受到嗰份為你捨己、無條件愛惜世人嘅心，<br>原來一直都喺你身邊守候。", "seq": 10, "text_yue_plain": "真正嘅愛同救贖，\n從來都唔係大聲呼喝或者逼你即刻表態，\n而係好似清晨破曉嗰陣微風，\n靜靜吹乾你眼角嘅淚水。\n無論你信定唔信、帶住幾多疑問入嚟，\n呢度都一樣張開雙手接住你。\n只願你喺呢片晨光同琴聲入面，\n慢慢感受到嗰份為你捨己、無條件愛惜世人嘅心，\n原來一直都喺你身邊守候。", "char_count": 128, "sha256_16": "8128b0e10bb9861f", "created_at": "2026-12-29T10:01:15+08:00"}, {"script_id": "HEAL_01A", "channel": "TRAGEDY_12", "channel_zh": "十二處境・深夜醫治夜話", "tragedy_code": "T01_MEDICAL_TRAUMA", "title_zh": "醫療創傷（一）・冇儀器滴答聲嘅安穩夜", "speaker_id": "H05", "speaker_zh": "恩雅・光之沒藥師", "voice_id": "V_F02", "era_idx": 4, "acoustic_preset": "CELLO_MYRRH_WARM", "acoustic_desc": "純木質大提琴低音與流水（絕對零高頻電子單音）", "bible_anchor": "詩篇 41:3（他病重在榻，必扶持他，給他鋪床）", "cultural_note_27": "嚴格剔除任何似病房監測儀之800-2500Hz短促電子音，保護醫療PTSD患者", "text_yue_br": "捱過漫長嘅檢查、手術或者食極都未完嘅藥，<br>你個身體真係受咗好多苦。<br>今晚喺呢間沒藥木屋入面，冇冷冰冰嘅白燈，<br>亦都冇令人心慌嘅儀器滴答聲，<br>只有暖暖嘅柴火同埋溪水慢慢流過石頭嘅聲音。<br>痛嗰陣唔使夾硬裝堅強，捉住呢團暖光慢慢抖氣，<br>有　神溫柔嘅手喺床邊托住你。", "seq": 11, "text_yue_plain": "捱過漫長嘅檢查、手術或者食極都未完嘅藥，\n你個身體真係受咗好多苦。\n今晚喺呢間沒藥木屋入面，冇冷冰冰嘅白燈，\n亦都冇令人心慌嘅儀器滴答聲，\n只有暖暖嘅柴火同埋溪水慢慢流過石頭嘅聲音。\n痛嗰陣唔使夾硬裝堅強，捉住呢團暖光慢慢抖氣，\n有　神溫柔嘅手喺床邊托住你。", "char_count": 122, "sha256_16": "bfe04fce49e347fd", "created_at": "2026-12-29T10:01:15+08:00"}, {"script_id": "HEAL_01B", "channel": "TRAGEDY_12", "channel_zh": "十二處境・深夜醫治夜話", "tragedy_code": "T01_MEDICAL_TRAUMA", "title_zh": "醫療創傷（二）・致守喺病床邊好攰嘅照顧者", "speaker_id": "H04", "speaker_zh": "艾妲・大賢者婆婆", "voice_id": "V_F16", "era_idx": 4, "acoustic_preset": "CELLO_MYRRH_WARM", "acoustic_desc": "溫暖中提琴＋慢速木豎琴搖籃曲", "bible_anchor": "馬太福音 11:28（凡勞苦擔重擔的人可以到我這裏來）", "cultural_note_27": "同時關顧病人與長期隱形透支之家庭照顧者", "text_yue_br": "除咗病嗰個好痛，日日夜夜出入醫院、<br>照顧屋企人嘅你，其實都已經攰到快要散晒喇。<br>個個都問病人好返未，<br>好少人問一句你今晚食咗飯未、頂唔頂得順。<br>嚟婆婆度坐低飲杯暖茶啦，喺呢幾分鐘入面，<br>你唔使再做照顧人嗰個，輪到我哋靜靜照顧返你，<br>陪你放低心頭嘅鉛塊抖一陣。", "seq": 12, "text_yue_plain": "除咗病嗰個好痛，日日夜夜出入醫院、\n照顧屋企人嘅你，其實都已經攰到快要散晒喇。\n個個都問病人好返未，\n好少人問一句你今晚食咗飯未、頂唔頂得順。\n嚟婆婆度坐低飲杯暖茶啦，喺呢幾分鐘入面，\n你唔使再做照顧人嗰個，輪到我哋靜靜照顧返你，\n陪你放低心頭嘅鉛塊抖一陣。", "char_count": 123, "sha256_16": "48eb2f86d6484f2b", "created_at": "2026-12-29T10:01:15+08:00"}, {"script_id": "HEAL_02A", "channel": "TRAGEDY_12", "channel_zh": "十二處境・深夜醫治夜話", "tragedy_code": "T02_PSYCHOSIS_NEURASTHENIA", "title_zh": "思覺失調與神經衰弱（一）・踩實泥土嘅安全著陸", "speaker_id": "H06", "speaker_zh": "祁洛・心之護航員", "voice_id": "V_M01", "era_idx": 1, "acoustic_preset": "GROUNDED_WOOD_STREAM", "acoustic_desc": "置中穩定原聲木吉他與溪水（零雙耳節拍、零飄忽耳語）", "bible_anchor": "詩篇 4:8（我必安然躺下睡覺，因為獨有你使我安然居住）", "cultural_note_27": "採用具體感官著陸法（腳踏地板、手握暖杯），零抽象懸疑隱喻", "text_yue_br": "如果而家個腦入面有好多雜音同畫面轉個唔停，<br>令你好驚好亂，唔使怕，我喺度陪住你。<br>試下同我一齊，感覺下雙腳穩穩陣陣踩住地板，<br>雙手摸下張凳或者身邊隻暖杯。<br>呢度嘅燈光好穩定，聲音清清楚楚喺正中間，<br>冇任何嘢會傷害到你。<br>慢慢呼一口氣，你而家好安全，<br>一步一步返嚟平靜入面。", "seq": 13, "text_yue_plain": "如果而家個腦入面有好多雜音同畫面轉個唔停，\n令你好驚好亂，唔使怕，我喺度陪住你。\n試下同我一齊，感覺下雙腳穩穩陣陣踩住地板，\n雙手摸下張凳或者身邊隻暖杯。\n呢度嘅燈光好穩定，聲音清清楚楚喺正中間，\n冇任何嘢會傷害到你。\n慢慢呼一口氣，你而家好安全，\n一步一步返嚟平靜入面。", "char_count": 129, "sha256_16": "f17cb454117e55ec", "created_at": "2026-12-29T10:01:15+08:00"}, {"script_id": "HEAL_02B", "channel": "TRAGEDY_12", "channel_zh": "十二處境・深夜醫治夜話", "tragedy_code": "T02_PSYCHOSIS_NEURASTHENIA", "title_zh": "思覺失調與神經衰弱（二）・凌晨三點唔逼自己瞓", "speaker_id": "H02", "speaker_zh": "瑟芙・靈魂樂師", "voice_id": "V_F02", "era_idx": 5, "acoustic_preset": "DONGXIAO_OCEAN_18", "acoustic_desc": "18次轉6次慢海浪＋低音木豎琴單音緩奏", "bible_anchor": "詩篇 127:2（惟有耶和華所親愛的，必叫他安然睡覺）", "cultural_note_27": "解除失眠者『越望時鐘越焦慮』之惡性循環", "text_yue_br": "神經繃得太緊、成晚眼光光望住<br>天花板嗰種辛苦，真係好磨人。<br>今晚我哋做個約定，收埋個鬧鐘，<br>唔好再計住仲有幾多個鐘要起身。<br>瞓唔著一啲都唔係你嘅錯，<br>就算淨係闔埋眼聽住海浪同洞簫聲靜養，<br>你個腦都已經喺度休息緊。<br>唔使逼自己即刻入睡，我就坐喺岸邊陪你等天光。", "seq": 14, "text_yue_plain": "神經繃得太緊、成晚眼光光望住\n天花板嗰種辛苦，真係好磨人。\n今晚我哋做個約定，收埋個鬧鐘，\n唔好再計住仲有幾多個鐘要起身。\n瞓唔著一啲都唔係你嘅錯，\n就算淨係闔埋眼聽住海浪同洞簫聲靜養，\n你個腦都已經喺度休息緊。\n唔使逼自己即刻入睡，我就坐喺岸邊陪你等天光。", "char_count": 122, "sha256_16": "bd4b40469c971901", "created_at": "2026-12-29T10:01:15+08:00"}, {"script_id": "HEAL_03A", "channel": "TRAGEDY_12", "channel_zh": "十二處境・深夜醫治夜話", "tragedy_code": "T03_STUDENT_FAMILY_PRESSURE", "title_zh": "學生功課與家庭壓力（一）・分數從來唔等於你", "speaker_id": "H07", "speaker_zh": "阿拾・廢墟聚光者", "voice_id": "V_YM03", "era_idx": 1, "acoustic_preset": "HARP_SPRING_DEW", "acoustic_desc": "清亮木豎琴＋晨風草坡與小羊鈴", "bible_anchor": "詩篇 139:14（受造奇妙可畏，在母腹中已被看顧）", "cultural_note_27": "針對東亞及全球升學高壓文化，拆解分數羞恥感，肯定生命本然價值", "text_yue_br": "書包好重、測驗卷同補習好似永遠做唔完，<br>返到屋企仲要聽大人比較同責備，<br>你真係頂得好辛苦喇。<br>阿拾想同你講句真心話，<br>一張試卷上面嘅紅字同分數，<br>永遠定義唔到你係一個點樣嘅人。<br>就算今日默書或者考試失咗手，<br>喺創造你嘅　神眼中，你依然係獨一無二、<br>好寶貴嘅孩子。<br>今晚先放低枝筆，喺草原度唞啖大氣啦。", "seq": 15, "text_yue_plain": "書包好重、測驗卷同補習好似永遠做唔完，\n返到屋企仲要聽大人比較同責備，\n你真係頂得好辛苦喇。\n阿拾想同你講句真心話，\n一張試卷上面嘅紅字同分數，\n永遠定義唔到你係一個點樣嘅人。\n就算今日默書或者考試失咗手，\n喺創造你嘅　神眼中，你依然係獨一無二、\n好寶貴嘅孩子。\n今晚先放低枝筆，喺草原度唞啖大氣啦。", "char_count": 140, "sha256_16": "89d767449bb6f83b", "created_at": "2026-12-29T10:01:15+08:00"}, {"script_id": "HEAL_03B", "channel": "TRAGEDY_12", "channel_zh": "十二處境・深夜醫治夜話", "tragedy_code": "T03_STUDENT_FAMILY_PRESSURE", "title_zh": "學生功課與家庭壓力（二）・屋企好嘈時嘅秘密樹屋", "speaker_id": "H01", "speaker_zh": "林曦・心靈建築師", "voice_id": "V_F13", "era_idx": 3, "acoustic_preset": "HARP_SPRING_DEW", "acoustic_desc": "溫暖木吉他＋森林微風與溪流", "bible_anchor": "詩篇 27:5（遭遇患難之日，把我藏在他亭子裏）", "cultural_note_27": "為承受家庭衝突之青少年提供安全心理避風亭", "text_yue_br": "當屋企大人成日嘈交、<br>或者成間屋嘅氣氛壓到你透唔到氣，<br>躲喺被竇入面戴住耳機嘅你，一定覺得好孤單。<br>大人嘅風暴唔係因為你做得唔好而起嘅，<br>你唔需要將成頭家嘅情緒孭晒上自己度。<br>呢座橄欖山上面嘅小木屋，<br>永遠係屬於你嘅秘密樹屋。<br>戴上耳機入嚟坐陣，聽下琴聲，<br>呢度永遠有人溫柔聽你講嘢。", "seq": 16, "text_yue_plain": "當屋企大人成日嘈交、\n或者成間屋嘅氣氛壓到你透唔到氣，\n躲喺被竇入面戴住耳機嘅你，一定覺得好孤單。\n大人嘅風暴唔係因為你做得唔好而起嘅，\n你唔需要將成頭家嘅情緒孭晒上自己度。\n呢座橄欖山上面嘅小木屋，\n永遠係屬於你嘅秘密樹屋。\n戴上耳機入嚟坐陣，聽下琴聲，\n呢度永遠有人溫柔聽你講嘢。", "char_count": 134, "sha256_16": "90c365b71d5f3e3d", "created_at": "2026-12-29T10:01:15+08:00"}, {"script_id": "HEAL_04A", "channel": "TRAGEDY_12", "channel_zh": "十二處境・深夜醫治夜話", "tragedy_code": "T04_WOMEN_BETRAYAL_TRAUMA", "title_zh": "女性感情與身體被騙傷痛（一）・你依然尊貴潔白", "speaker_id": "H05", "speaker_zh": "恩雅・光之沒藥師", "voice_id": "V_F13", "era_idx": 4, "acoustic_preset": "CELLO_MYRRH_WARM", "acoustic_desc": "溫暖女聲哼鳴墊底（無歌詞）＋木豎琴與大提琴", "bible_anchor": "詩篇 147:3 / 以賽亞書 54:6（醫好傷心的人，裹好他們的傷處）", "cultural_note_27": "徹底洗除受害者羞恥感（零責備受害人），以光明潔白禮袍意象重建尊嚴", "text_yue_br": "真心信錯咗人，連感情同身體都受過欺騙同傷害，<br>好多個夜晚你可能會覺得委屈、甚至討厭自己。<br>請你聽恩雅認真講一句，<br>污糟嘅從來都係欺騙同傷害人嗰一方，<br>絕對唔係真心付出過嘅你。<br>一粒珍珠就算跌過落泥濘度，<br>洗乾淨之後依然係無價嘅珍珠。<br>你嘅尊貴冇少到半分，<br>喺　神眼中你依然潔白值得被深深愛惜。", "seq": 17, "text_yue_plain": "真心信錯咗人，連感情同身體都受過欺騙同傷害，\n好多個夜晚你可能會覺得委屈、甚至討厭自己。\n請你聽恩雅認真講一句，\n污糟嘅從來都係欺騙同傷害人嗰一方，\n絕對唔係真心付出過嘅你。\n一粒珍珠就算跌過落泥濘度，\n洗乾淨之後依然係無價嘅珍珠。\n你嘅尊貴冇少到半分，\n喺　神眼中你依然潔白值得被深深愛惜。", "char_count": 137, "sha256_16": "b884c6b7c190aaf0", "created_at": "2026-12-29T10:01:15+08:00"}, {"script_id": "HEAL_04B", "channel": "TRAGEDY_12", "channel_zh": "十二處境・深夜醫治夜話", "tragedy_code": "T04_WOMEN_BETRAYAL_TRAUMA", "title_zh": "女性感情與身體被騙傷痛（二）・為心口道傷慢慢敷上沒藥", "speaker_id": "H02", "speaker_zh": "瑟芙・靈魂樂師", "voice_id": "V_F02", "era_idx": 7, "acoustic_preset": "HARP_SPRING_DEW", "acoustic_desc": "輕柔木豎琴＋晨露清泉泛音", "bible_anchor": "詩篇 34:18（靠近傷心的人）", "cultural_note_27": "不催促『快啲原諒或忘記』，給予充足時間安全療傷", "text_yue_br": "人哋總係好容易勸你快啲放低、向前望，<br>但係得你自己先知，<br>心口嗰道傷一吹風仲係會隱隱作痛。喺呢度，<br>冇人會催你快啲好返，亦唔使勉強自己笑。<br>想喊就隨便喊出嚟，每一滴眼淚跌落呢片草地，<br>都會化做清晨嘅露水。慢慢嚟，<br>先學返點樣溫柔錫返自己，<br>直到你心入面重新生出暖意。", "seq": 18, "text_yue_plain": "人哋總係好容易勸你快啲放低、向前望，\n但係得你自己先知，\n心口嗰道傷一吹風仲係會隱隱作痛。喺呢度，\n冇人會催你快啲好返，亦唔使勉強自己笑。\n想喊就隨便喊出嚟，每一滴眼淚跌落呢片草地，\n都會化做清晨嘅露水。慢慢嚟，\n先學返點樣溫柔錫返自己，\n直到你心入面重新生出暖意。", "char_count": 126, "sha256_16": "b45ec7d3e79582bb", "created_at": "2026-12-29T10:01:15+08:00"}, {"script_id": "HEAL_05A", "channel": "TRAGEDY_12", "channel_zh": "十二處境・深夜醫治夜話", "tragedy_code": "T05_BEREAVEMENT_LOSS", "title_zh": "親友離世（一）・空咗一張凳嘅夜晚", "speaker_id": "H04", "speaker_zh": "艾妲・大賢者婆婆", "voice_id": "V_F16", "era_idx": 5, "acoustic_preset": "DONGXIAO_OCEAN_18", "acoustic_desc": "洞簫深情慢板＋平靜夜海柔浪", "bible_anchor": "馬太福音 5:4 / 約翰福音 11:35（哀慟的人有福了，必得安慰）", "cultural_note_27": "嚴禁講『節哀順變』，完全接納思念與哀傷嘅自然流動", "text_yue_br": "食飯嗰陣望住空咗嘅一張凳，<br>或者行過以前一齊行開嘅街口，<br>個心突然間空咗一忽嗰種痛，係冇人代替到嘅。<br>我唔會叫你唔好掛住佢，<br>因為掛住正正代表你哋之間嘅愛係真真實實存在過。<br>今晚如果好掛住嗰個人，<br>就坐喺海邊聽住呢段簫聲，<br>將想同佢講嘅說話慢慢講出嚟，愛從來冇斷過。", "seq": 19, "text_yue_plain": "食飯嗰陣望住空咗嘅一張凳，\n或者行過以前一齊行開嘅街口，\n個心突然間空咗一忽嗰種痛，係冇人代替到嘅。\n我唔會叫你唔好掛住佢，\n因為掛住正正代表你哋之間嘅愛係真真實實存在過。\n今晚如果好掛住嗰個人，\n就坐喺海邊聽住呢段簫聲，\n將想同佢講嘅說話慢慢講出嚟，愛從來冇斷過。", "char_count": 126, "sha256_16": "043939473fcf8caf", "created_at": "2026-12-29T10:01:15+08:00"}, {"script_id": "HEAL_05B", "channel": "TRAGEDY_12", "channel_zh": "十二處境・深夜醫治夜話", "tragedy_code": "T05_BEREAVEMENT_LOSS", "title_zh": "親友離世（二）・生命河畔重逢嘅晨光", "speaker_id": "H01", "speaker_zh": "林曦・心靈建築師", "voice_id": "V_M01", "era_idx": 7, "acoustic_preset": "HARP_SPRING_DEW", "acoustic_desc": "木豎琴與溫暖大提琴合奏＋生命河水聲", "bible_anchor": "啟示錄 21:4（擦去他們一切的眼淚，不再有死亡悲哀）", "cultural_note_27": "以永恆晨光岸邊重逢帶來跨越死亡之真實盼望", "text_yue_br": "離別最苦嘅地方，係覺得好似永遠都見唔返面。<br>但當你望向遠方嗰座水晶河畔嘅永恆聖城，<br>死亡其實唔係一堵冰冷嘅死胡同，<br>而係一道通往晨光嘅門。<br>喺嗰邊再冇病痛同眼淚，而你留喺呢邊好好食飯、<br>好好過埋每一日，<br>就係帶住佢嗰份愛繼續睇埋呢個世界嘅風景，<br>直到再見嗰一日。", "seq": 20, "text_yue_plain": "離別最苦嘅地方，係覺得好似永遠都見唔返面。\n但當你望向遠方嗰座水晶河畔嘅永恆聖城，\n死亡其實唔係一堵冰冷嘅死胡同，\n而係一道通往晨光嘅門。\n喺嗰邊再冇病痛同眼淚，而你留喺呢邊好好食飯、\n好好過埋每一日，\n就係帶住佢嗰份愛繼續睇埋呢個世界嘅風景，\n直到再見嗰一日。", "char_count": 124, "sha256_16": "c4798bf8947ae9e9", "created_at": "2026-12-29T10:01:15+08:00"}, {"script_id": "HEAL_06A", "channel": "TRAGEDY_12", "channel_zh": "十二處境・深夜醫治夜話", "tragedy_code": "T06_CHILD_LOSS_GRIEF", "title_zh": "白頭人送黑頭人（一）・無言並肩陪你流淚", "speaker_id": "H04", "speaker_zh": "艾妲・大賢者婆婆", "voice_id": "V_F16", "era_idx": 4, "acoustic_preset": "CELLO_MYRRH_WARM", "acoustic_desc": "深沉大提琴低音慢弓＋靜夜微風（零輕佻旋律）", "bible_anchor": "詩篇 56:8（把我的眼淚裝在你的皮袋裏）", "cultural_note_27": "面對人間至痛絕不講任何解釋苦難之廉價道理，只作最深沉安靜之陪伴", "text_yue_br": "世間最深、最撕裂心肺嘅苦，<br>莫過於白頭人要親手送別黑頭人。<br>面對咁大嘅傷痛，<br>任何一句輕易講出口嘅道理都顯得太輕浮，<br>所以我唔會講半句大道理勸你睇開啲。<br>今晚我就靜靜坐喺你隔離，陪你一齊望住盞暖燈。<br>你流過嘅每一滴眼淚，<br>　神都一滴不漏咁珍藏喺皮袋入面，<br>深深明白你個心有幾痛。", "seq": 21, "text_yue_plain": "世間最深、最撕裂心肺嘅苦，\n莫過於白頭人要親手送別黑頭人。\n面對咁大嘅傷痛，\n任何一句輕易講出口嘅道理都顯得太輕浮，\n所以我唔會講半句大道理勸你睇開啲。\n今晚我就靜靜坐喺你隔離，陪你一齊望住盞暖燈。\n你流過嘅每一滴眼淚，\n　神都一滴不漏咁珍藏喺皮袋入面，\n深深明白你個心有幾痛。", "char_count": 130, "sha256_16": "137a03ed1e9baba9", "created_at": "2026-12-29T10:01:15+08:00"}, {"script_id": "HEAL_06B", "channel": "TRAGEDY_12", "channel_zh": "十二處境・深夜醫治夜話", "tragedy_code": "T06_CHILD_LOSS_GRIEF", "title_zh": "白頭人送黑頭人（二）・被永恆懷抱接住嘅孩子", "speaker_id": "H03", "speaker_zh": "羅恩・生命守望者", "voice_id": "V_M01", "era_idx": 7, "acoustic_preset": "DONGXIAO_OCEAN_18", "acoustic_desc": "洞簫溫暖長音＋生命水晶河柔波", "bible_anchor": "馬可福音 10:16 / 啟示錄 7:17（牧養他們，領他們到生命水的泉源）", "cultural_note_27": "解除父母『係咪我保護得唔夠好』之終身自責", "text_yue_br": "做父母嘅，總會忍唔住日夜自責，<br>問自己係咪當初可以做多啲、<br>係咪可以用自己條命去換。<br>請你唔好再咁樣折磨自己喇，<br>你已經盡晒一個父母最大嘅愛去錫佢。<br>佢而家唔係孤零零喺黑夜度，而係喺最溫暖、<br>再冇任何苦楚嘅永恆懷抱入面安息。<br>今晚飲啖暖水，替你心愛嘅孩子好好保重你自己。", "seq": 22, "text_yue_plain": "做父母嘅，總會忍唔住日夜自責，\n問自己係咪當初可以做多啲、\n係咪可以用自己條命去換。\n請你唔好再咁樣折磨自己喇，\n你已經盡晒一個父母最大嘅愛去錫佢。\n佢而家唔係孤零零喺黑夜度，而係喺最溫暖、\n再冇任何苦楚嘅永恆懷抱入面安息。\n今晚飲啖暖水，替你心愛嘅孩子好好保重你自己。", "char_count": 128, "sha256_16": "3cef91342f193d40", "created_at": "2026-12-29T10:01:15+08:00"}, {"script_id": "HEAL_07A", "channel": "TRAGEDY_12", "channel_zh": "十二處境・深夜醫治夜話", "tragedy_code": "T07_BANKRUPTCY_CAREER_FAILURE", "title_zh": "破產與事業失敗（一）・招牌跌咗唔等於你完咗", "speaker_id": "H03", "speaker_zh": "羅恩・生命守望者", "voice_id": "V_M01", "era_idx": 2, "acoustic_preset": "CAMPFIRE_CELLO_WARM", "acoustic_desc": "曠野營火微響＋厚實木吉他與大提琴", "bible_anchor": "詩篇 37:24（他雖失腳也不至全身仆倒，因為用手攙扶他）", "cultural_note_27": "切斷『資產淨值＝做人尊嚴』之有毒捆綁，特別守護中年失業破產群體", "text_yue_br": "捱咗十幾年嘅心血一夜清零，<br>望住銀行戶口同埋催款信，<br>連返屋企面對屋企人都覺得抬唔起頭，<br>呢種壓力真係重到令人窒息。兄弟，<br>聽羅恩講一句，生意可以破產，<br>但你個人嘅尊嚴同生命永遠唔會破產。<br>錢銀係身外物，<br>跌過落谷底依然肯咬實牙關捱落去嘅人，<br>一啲都唔丟架，今晚先抖啖氣。", "seq": 23, "text_yue_plain": "捱咗十幾年嘅心血一夜清零，\n望住銀行戶口同埋催款信，\n連返屋企面對屋企人都覺得抬唔起頭，\n呢種壓力真係重到令人窒息。兄弟，\n聽羅恩講一句，生意可以破產，\n但你個人嘅尊嚴同生命永遠唔會破產。\n錢銀係身外物，\n跌過落谷底依然肯咬實牙關捱落去嘅人，\n一啲都唔丟架，今晚先抖啖氣。", "char_count": 128, "sha256_16": "c879ee2b6d81955a", "created_at": "2026-12-29T10:01:15+08:00"}, {"script_id": "HEAL_07B", "channel": "TRAGEDY_12", "channel_zh": "十二處境・深夜醫治夜話", "tragedy_code": "T07_BANKRUPTCY_CAREER_FAILURE", "title_zh": "破產與事業失敗（二）・曠野每日一捧嗎哪嘅重新開始", "speaker_id": "H08", "speaker_zh": "晏川・破碎重生者", "voice_id": "V_YM03", "era_idx": 2, "acoustic_preset": "CAMPFIRE_CELLO_WARM", "acoustic_desc": "溫暖木吉他指彈＋清晨綠洲泉水", "bible_anchor": "出埃及記 16:15 / 馬太福音 6:34（一天的難處一天當就夠了）", "cultural_note_27": "以每日嗎哪意象幫助負債與事業受挫者把焦慮縮回『只過好今日』", "text_yue_br": "當一個人跌落谷底，<br>最驚係一諗就諗以後十年點算，越諗個心就越慌。<br>以前曠野行路嘅人，<br>每日朝早只係執夠今日食嘅一捧嗎哪甘露，<br>聽日嘅天糧聽日自有預備。<br>今晚唔好再計成座山咁高嘅數喇，<br>先食飽一餐熱飯、瞓返一覺好嘅，<br>只要人仲平安喺度，總有一條新路會慢慢行出嚟。", "seq": 24, "text_yue_plain": "當一個人跌落谷底，\n最驚係一諗就諗以後十年點算，越諗個心就越慌。\n以前曠野行路嘅人，\n每日朝早只係執夠今日食嘅一捧嗎哪甘露，\n聽日嘅天糧聽日自有預備。\n今晚唔好再計成座山咁高嘅數喇，\n先食飽一餐熱飯、瞓返一覺好嘅，\n只要人仲平安喺度，總有一條新路會慢慢行出嚟。", "char_count": 123, "sha256_16": "7e9501638a25469f", "created_at": "2026-12-29T10:01:15+08:00"}, {"script_id": "HEAL_08A", "channel": "TRAGEDY_12", "channel_zh": "十二處境・深夜醫治夜話", "tragedy_code": "T08_SCAM_VICTIM_GUILT", "title_zh": "金錢被電騙（一）・錯嘅係賊，千祈唔好懲罰自己", "speaker_id": "H03", "speaker_zh": "羅恩・生命守望者", "voice_id": "V_M01", "era_idx": 6, "acoustic_preset": "GROUNDED_WOOD_STREAM", "acoustic_desc": "沉穩大提琴＋暖木吉他（穩定安全感，緊急解自責防輕生）", "bible_anchor": "詩篇 10:14 / 路加福音 10:33-34（好撒馬利亞人包裹被強盜打傷的人）", "cultural_note_27": "嚴禁任何『點解唔小心啲』暗示，直指現代詐騙集團心理操控本質，第一時間保命解恥", "text_yue_br": "發現血汗錢或者養老金俾電騙呃走嗰一刻，<br>嗰種全身發冷、唔敢同屋企人講、<br>恨不得打自己幾巴嘅自責，我完全明白。<br>但請你即刻停低責怪自己！<br>現代騙徒係用成隊心理陷阱去害人，<br>做錯事嘅一百巴仙係嗰班賊，<br>絕對唔係善良或者想保護屋企人嘅你。<br>錢冇咗係好痛，<br>但你條命比世上所有錢都珍貴千萬倍，<br>千祈唔好做傻事。", "seq": 25, "text_yue_plain": "發現血汗錢或者養老金俾電騙呃走嗰一刻，\n嗰種全身發冷、唔敢同屋企人講、\n恨不得打自己幾巴嘅自責，我完全明白。\n但請你即刻停低責怪自己！\n現代騙徒係用成隊心理陷阱去害人，\n做錯事嘅一百巴仙係嗰班賊，\n絕對唔係善良或者想保護屋企人嘅你。\n錢冇咗係好痛，\n但你條命比世上所有錢都珍貴千萬倍，\n千祈唔好做傻事。", "char_count": 142, "sha256_16": "f720df82d5515940", "created_at": "2026-12-29T10:01:15+08:00"}, {"script_id": "HEAL_08B", "channel": "TRAGEDY_12", "channel_zh": "十二處境・深夜醫治夜話", "tragedy_code": "T08_SCAM_VICTIM_GUILT", "title_zh": "金錢被電騙（二）・捱過今晚最黑嗰陣寒風", "speaker_id": "H06", "speaker_zh": "祁洛・心之護航員", "voice_id": "V_YM03", "era_idx": 4, "acoustic_preset": "GROUNDED_WOOD_STREAM", "acoustic_desc": "溫暖木豎琴＋平穩海港流水聲", "bible_anchor": "詩篇 46:1（　神是我們的避難所，是患難中隨時的幫助）", "cultural_note_27": "陪伴受害者度過事發後首72小時急性羞恥與驚恐期", "text_yue_br": "出事之後頭幾晚係最難捱嘅，<br>一闔埋眼就係嗰筆數，心口好似壓住塊大石咁。聽祁洛講，<br>今晚先唔好一個人匿喺黑房度鑽牛角尖，飲杯暖水，<br>做完報案同止損就將電話擺埋一邊。<br>屋企人最緊張嘅始終係你個人平唔平安。<br>天跌落嚟都有人同你一齊頂住，捱過今晚，<br>日子總可以一步一步重頭砌返好。", "seq": 26, "text_yue_plain": "出事之後頭幾晚係最難捱嘅，\n一闔埋眼就係嗰筆數，心口好似壓住塊大石咁。聽祁洛講，\n今晚先唔好一個人匿喺黑房度鑽牛角尖，飲杯暖水，\n做完報案同止損就將電話擺埋一邊。\n屋企人最緊張嘅始終係你個人平唔平安。\n天跌落嚟都有人同你一齊頂住，捱過今晚，\n日子總可以一步一步重頭砌返好。", "char_count": 130, "sha256_16": "7e14af479900c32b", "created_at": "2026-12-29T10:01:15+08:00"}, {"script_id": "HEAL_09A", "channel": "TRAGEDY_12", "channel_zh": "十二處境・深夜醫治夜話", "tragedy_code": "T09_SINGLE_PARENTHOOD", "title_zh": "變單親家庭（一）・一個人做晒兩個人角色嘅夜晚", "speaker_id": "H01", "speaker_zh": "林曦・心靈建築師", "voice_id": "V_F13", "era_idx": 1, "acoustic_preset": "HARP_SPRING_DEW", "acoustic_desc": "柔和木豎琴＋壁爐暖火與搖籃泛音", "bible_anchor": "創世記 21:17-19 / 詩篇 68:5（在曠野為單親母親夏甲開水井）", "cultural_note_27": "同時安慰單親媽媽與單親爸爸，肯定其獨力撐起屋簷之堅韌", "text_yue_br": "等小朋友終於瞓著咗，成間屋靜落嚟嗰陣，<br>一個人又要搵食又要湊仔、<br>做晒阿爸阿媽兩份角色嘅你，<br>先至敢偷偷地嘆一口氣。<br>有陣時你會驚自己做得唔夠好，怕委屈咗細路，<br>但喺孩子眼中，你<br>已經係全世界最勇敢嘅避風港。辛苦晒你喇，<br>今晚喺呢度卸低晒啲盔甲，<br>俾自己好好被疼錫一陣啦。", "seq": 27, "text_yue_plain": "等小朋友終於瞓著咗，成間屋靜落嚟嗰陣，\n一個人又要搵食又要湊仔、\n做晒阿爸阿媽兩份角色嘅你，\n先至敢偷偷地嘆一口氣。\n有陣時你會驚自己做得唔夠好，怕委屈咗細路，\n但喺孩子眼中，你\n已經係全世界最勇敢嘅避風港。辛苦晒你喇，\n今晚喺呢度卸低晒啲盔甲，\n俾自己好好被疼錫一陣啦。", "char_count": 128, "sha256_16": "bcae67319af7b40d", "created_at": "2026-12-29T10:01:15+08:00"}, {"script_id": "HEAL_09B", "channel": "TRAGEDY_12", "channel_zh": "十二處境・深夜醫治夜話", "tragedy_code": "T09_SINGLE_PARENTHOOD", "title_zh": "變單親家庭（二）・一雙手一樣種得出溫暖嘅家", "speaker_id": "H04", "speaker_zh": "艾妲・大賢者婆婆", "voice_id": "V_F16", "era_idx": 8, "acoustic_preset": "SHEEP_BELL_CELLO", "acoustic_desc": "溫暖大提琴＋清晨果園微風", "bible_anchor": "列王紀上 17:14-16（寡婦的麵缸不減少，油瓶不缺短）", "cultural_note_27": "破除『單親等於殘缺家庭』之標籤，傳遞有愛即完整之盼望", "text_yue_br": "唔好聽外人講咩單親屋企就一定唔完整。<br>一個家完唔完整，從來唔係計人數，<br>而係計屋簷下面有冇真實嘅愛同平安。<br>就好似古卷入面嗰個油瓶唔會乾涸嘅小家庭，<br>雖然日子有時緊絀少少，<br>但有　神暗暗看顧同添滿，<br>你用一雙手種出嚟嘅溫暖，<br>一樣可以養大最善良健康嘅樹苗。", "seq": 28, "text_yue_plain": "唔好聽外人講咩單親屋企就一定唔完整。\n一個家完唔完整，從來唔係計人數，\n而係計屋簷下面有冇真實嘅愛同平安。\n就好似古卷入面嗰個油瓶唔會乾涸嘅小家庭，\n雖然日子有時緊絀少少，\n但有　神暗暗看顧同添滿，\n你用一雙手種出嚟嘅溫暖，\n一樣可以養大最善良健康嘅樹苗。", "char_count": 120, "sha256_16": "1266c56aa7336739", "created_at": "2026-12-29T10:01:15+08:00"}, {"script_id": "HEAL_10A", "channel": "TRAGEDY_12", "channel_zh": "十二處境・深夜醫治夜話", "tragedy_code": "T10_ORPHAN_WIDOW_ELDERLY", "title_zh": "孤寡與獨居（一）・屋企太靜就開住把聲陪你飲茶", "speaker_id": "H04", "speaker_zh": "艾妲・大賢者婆婆", "voice_id": "V_F16", "era_idx": 3, "acoustic_preset": "DONGXIAO_OCEAN_18", "acoustic_desc": "親切溫潤洞簫與古琴泛音＋暖茶水聲", "bible_anchor": "以賽亞書 46:4（直到你們年老，我仍這樣；直到你們髮白，我仍懷搋）", "cultural_note_27": "以老朋友傾偈口吻消除獨居長者與孤寡者『被時代遺棄』之孤寂感", "text_yue_br": "入夜之後成間屋靜英英，<br>連電視開大聲啲都只係為咗聽下有人講嘢嘅聲，<br>呢份孤單真係唔容易捱。<br>以後覺得冷清嗰陣，就開住呢部心靈電台啦，<br>我哋幾個後生同老友記日日夜夜都喺度陪你傾偈。<br>你大半生為頭家、為社會捱過咁多風浪，<br>就算頭髮白晒，依然有人深深記得你、珍惜你。", "seq": 29, "text_yue_plain": "入夜之後成間屋靜英英，\n連電視開大聲啲都只係為咗聽下有人講嘢嘅聲，\n呢份孤單真係唔容易捱。\n以後覺得冷清嗰陣，就開住呢部心靈電台啦，\n我哋幾個後生同老友記日日夜夜都喺度陪你傾偈。\n你大半生為頭家、為社會捱過咁多風浪，\n就算頭髮白晒，依然有人深深記得你、珍惜你。", "char_count": 124, "sha256_16": "c004194cdb2ab27c", "created_at": "2026-12-29T10:01:15+08:00"}, {"script_id": "HEAL_10B", "channel": "TRAGEDY_12", "channel_zh": "十二處境・深夜醫治夜話", "tragedy_code": "T10_ORPHAN_WIDOW_ELDERLY", "title_zh": "孤寡與獨居（二）・時節過門都有人同你留盞燈", "speaker_id": "H01", "speaker_zh": "林曦・心靈建築師", "voice_id": "V_M01", "era_idx": 5, "acoustic_preset": "SHEEP_BELL_CELLO", "acoustic_desc": "溫暖男聲陪伴＋木豎琴與小羊鈴", "bible_anchor": "詩篇 68:6（　神叫孤獨的有家）", "cultural_note_27": "特別照顧逢年過節萬家燈火時孤寡獨居者之心理落差", "text_yue_br": "每逢天氣轉涼或者大時大節，<br>望住對面樓萬家燈火，一個人煮一碗麵嗰陣，<br>個心特別容易酸。<br>但自從你行入呢座曙光村落開始，<br>你就唔再係孤零零一個人喇。呢度嘅莊園、<br>小綿羊同埋每一盞窗燈都係為你而點著嘅。<br>天上嗰位叫孤獨者有家嘅父，<br>今晚一樣坐喺你張飯檯隔離陪住你。", "seq": 30, "text_yue_plain": "每逢天氣轉涼或者大時大節，\n望住對面樓萬家燈火，一個人煮一碗麵嗰陣，\n個心特別容易酸。\n但自從你行入呢座曙光村落開始，\n你就唔再係孤零零一個人喇。呢度嘅莊園、\n小綿羊同埋每一盞窗燈都係為你而點著嘅。\n天上嗰位叫孤獨者有家嘅父，\n今晚一樣坐喺你張飯檯隔離陪住你。", "char_count": 123, "sha256_16": "e2f2fe5488ee4284", "created_at": "2026-12-29T10:01:15+08:00"}, {"script_id": "HEAL_11A", "channel": "TRAGEDY_12", "channel_zh": "十二處境・深夜醫治夜話", "tragedy_code": "T11_INJUSTICE_WRONGED", "title_zh": "不公與屈枉（一）・食死貓有苦講唔出嘅委屈", "speaker_id": "H03", "speaker_zh": "羅恩・生命守望者", "voice_id": "V_M01", "era_idx": 6, "acoustic_preset": "CAMPFIRE_CELLO_WARM", "acoustic_desc": "堅定沉穩大提琴＋破雲晨光木管和聲", "bible_anchor": "詩篇 37:5-6（他要使你的公義如光發出，使你的公平明如正午）", "cultural_note_27": "深切共鳴職場背黑鍋、司法或家庭不公冤屈，肯定清白終必顯明", "text_yue_br": "明明係憑良心老實做事，卻俾人顛倒黑白、屈你食死貓，<br>連解釋都冇人肯聽，<br>呢種吞落肚嘅冤屈真係比捱打更痛。<br>世人對眼有時會俾權勢同大話蒙蔽，<br>但天上有一雙公義嘅眼睛，<br>將真相一清二楚全部睇在眼內。<br>你嘅清白同良善一分都冇白費，黑夜遮唔住太耐，<br>公義嘅晨光終有一日會為你照亮。", "seq": 31, "text_yue_plain": "明明係憑良心老實做事，卻俾人顛倒黑白、屈你食死貓，\n連解釋都冇人肯聽，\n呢種吞落肚嘅冤屈真係比捱打更痛。\n世人對眼有時會俾權勢同大話蒙蔽，\n但天上有一雙公義嘅眼睛，\n將真相一清二楚全部睇在眼內。\n你嘅清白同良善一分都冇白費，黑夜遮唔住太耐，\n公義嘅晨光終有一日會為你照亮。", "char_count": 129, "sha256_16": "b6a8ee60563031ea", "created_at": "2026-12-29T10:01:15+08:00"}, {"script_id": "HEAL_11B", "channel": "TRAGEDY_12", "channel_zh": "十二處境・深夜醫治夜話", "tragedy_code": "T11_INJUSTICE_WRONGED", "title_zh": "不公與屈枉（二）・唔好用別人嘅惡燒壞自己個心", "speaker_id": "H08", "speaker_zh": "晏川・破碎重生者", "voice_id": "V_M01", "era_idx": 3, "acoustic_preset": "DONGXIAO_OCEAN_18", "acoustic_desc": "18次海浪沖刷＋清心洞簫與木豎琴", "bible_anchor": "彼得前書 2:23（只將自己交託那按公義審判人的主）", "cultural_note_27": "幫助受冤屈者由長期憤恨失眠中釋放，保護自身身心健康", "text_yue_br": "受咗冤屈之後，<br>最辛苦係每晚臨瞓前都忍唔住重播<br>嗰啲嘴臉，氣到心口痛、血壓飆高，<br>對方卻瞓得安安樂樂。<br>唔好再俾害你嘅人偷埋你今晚嘅睡眠同健康喇。<br>將呢份沉重嘅審判權交託出去，<br>讓海浪聲幫你沖走心入面嗰團火。<br>今晚好好錫返自己個身體，活得平安健康，<br>先係最有力嘅回應。", "seq": 32, "text_yue_plain": "受咗冤屈之後，\n最辛苦係每晚臨瞓前都忍唔住重播\n嗰啲嘴臉，氣到心口痛、血壓飆高，\n對方卻瞓得安安樂樂。\n唔好再俾害你嘅人偷埋你今晚嘅睡眠同健康喇。\n將呢份沉重嘅審判權交託出去，\n讓海浪聲幫你沖走心入面嗰團火。\n今晚好好錫返自己個身體，活得平安健康，\n先係最有力嘅回應。", "char_count": 126, "sha256_16": "f3fcda9aeecfe5f8", "created_at": "2026-12-29T10:01:15+08:00"}, {"script_id": "HEAL_12A", "channel": "TRAGEDY_12", "channel_zh": "十二處境・深夜醫治夜話", "tragedy_code": "T12_UNIVERSAL_STRESS_RELIEF", "title_zh": "日常重壓與純減壓（一）・收工夜車窗外嘅十分鐘喘息", "speaker_id": "H02", "speaker_zh": "瑟芙・靈魂樂師", "voice_id": "V_F13", "era_idx": 5, "acoustic_preset": "DONGXIAO_OCEAN_18", "acoustic_desc": "海港微風＋洞簫與木豎琴輕柔對話", "bible_anchor": "以賽亞書 30:15（得救在乎歸回安息，得力在乎平靜安穩）", "cultural_note_27": "適合全球都市通勤族、家庭主婦、各行各業收工減壓聆聽", "text_yue_br": "就算冇發生咩驚天動地嘅大事<br>，日復一日返工、搭車、交租、顧住頭家，<br>其實已經好消耗一個人嘅元氣。<br>或者你而家正坐喺巴士望住窗外嘅街燈，<br>又或者啱啱洗完澡攤喺沙發度唔想郁。<br>呢十分鐘完全屬於你自己，唔使覆訊息，<br>唔使計劃聽日，跟住琴聲深深吸一口氣，<br>俾個腦放個小假啦。", "seq": 33, "text_yue_plain": "就算冇發生咩驚天動地嘅大事\n，日復一日返工、搭車、交租、顧住頭家，\n其實已經好消耗一個人嘅元氣。\n或者你而家正坐喺巴士望住窗外嘅街燈，\n又或者啱啱洗完澡攤喺沙發度唔想郁。\n呢十分鐘完全屬於你自己，唔使覆訊息，\n唔使計劃聽日，跟住琴聲深深吸一口氣，\n俾個腦放個小假啦。", "char_count": 126, "sha256_16": "3b3bc03e0620570b", "created_at": "2026-12-29T10:01:15+08:00"}, {"script_id": "HEAL_12B", "channel": "TRAGEDY_12", "channel_zh": "十二處境・深夜醫治夜話", "tragedy_code": "T12_UNIVERSAL_STRESS_RELIEF", "title_zh": "日常重壓與純減壓（二）・喺度你可以做返一個細路", "speaker_id": "H07", "speaker_zh": "阿拾・廢墟聚光者", "voice_id": "V_F02", "era_idx": 8, "acoustic_preset": "HARP_SPRING_DEW", "acoustic_desc": "溫暖搖籃木豎琴＋小羊鈴與溪水聲", "bible_anchor": "詩篇 131:2（我的心平穩安靜，好像斷過奶的孩子在他母親懷中）", "cultural_note_27": "不分男女老幼皆可卸下社會面具、回歸單純安息", "text_yue_br": "無論你喺出面係幾多歲、做緊老細定打工仔、<br>係剛強嘅男人定係撐住全家嘅女人，<br>行入呢片星光草地之後，你都唔使再扮大人喇。<br>去摸下隻小毛驢、摘兩粒無花果、<br>聽住流水聲發下呆啦。<br>願你今晚闔埋眼嗰陣，個心平穩安靜，<br>好似細路仔睡喺最安全溫暖嘅懷抱入面。晚安。", "seq": 34, "text_yue_plain": "無論你喺出面係幾多歲、做緊老細定打工仔、\n係剛強嘅男人定係撐住全家嘅女人，\n行入呢片星光草地之後，你都唔使再扮大人喇。\n去摸下隻小毛驢、摘兩粒無花果、\n聽住流水聲發下呆啦。\n願你今晚闔埋眼嗰陣，個心平穩安靜，\n好似細路仔睡喺最安全溫暖嘅懷抱入面。晚安。", "char_count": 120, "sha256_16": "1ea1778e82bd27b3", "created_at": "2026-12-29T10:01:15+08:00"}, {"script_id": "HERO_H01", "channel": "COMPANION_8", "channel_zh": "八大夥伴・營火晚安私語", "tragedy_code": "COMP_H01_LINXI", "title_zh": "林曦・今日放好呢一塊磚就夠", "speaker_id": "H01", "speaker_zh": "林曦・心靈建築師", "voice_id": "V_F13", "era_idx": 1, "acoustic_preset": "HARP_SPRING_DEW", "acoustic_desc": "晨泉水聲＋溫暖木吉他泛音", "bible_anchor": "尼希米記 2:18（起來建造吧）", "cultural_note_27": "小步微行動多巴胺肯定，消除完美主義拖延與自責", "text_yue_br": "我係林曦，你睇我手上呢張莊園藍圖，<br>從來都唔係一日就起好成座城嘅。<br>如果你今日覺得個人好散、做唔到幾多嘢，<br>千祈唔好怪自己。<br>砌唔起一堵牆唔緊要，<br>我哋今日淨係穩穩陣陣放好眼前呢一塊磚，就已經好叻。<br>風雨我幫你擋喺門外，入屋飲杯熱水早啲抖啦。", "seq": 35, "text_yue_plain": "我係林曦，你睇我手上呢張莊園藍圖，\n從來都唔係一日就起好成座城嘅。\n如果你今日覺得個人好散、做唔到幾多嘢，\n千祈唔好怪自己。\n砌唔起一堵牆唔緊要，\n我哋今日淨係穩穩陣陣放好眼前呢一塊磚，就已經好叻。\n風雨我幫你擋喺門外，入屋飲杯熱水早啲抖啦。", "char_count": 115, "sha256_16": "0a228609da5df4c1", "created_at": "2026-12-29T10:01:15+08:00"}, {"script_id": "HERO_H02", "channel": "COMPANION_8", "channel_zh": "八大夥伴・營火晚安私語", "tragedy_code": "COMP_H02_SEFU", "title_zh": "瑟芙・眼淚跌落琴弦都會變成歌", "speaker_id": "H02", "speaker_zh": "瑟芙・靈魂樂師", "voice_id": "V_F02", "era_idx": 3, "acoustic_preset": "DONGXIAO_OCEAN_18", "acoustic_desc": "十弦木豎琴＋F調洞簫夜曲", "bible_anchor": "撒母耳記上 16:23（大衛拿琴用手而彈，就舒暢爽快）", "cultural_note_27": "以大衛清心木琴典故，將壓抑情緒化為柔和共鳴", "text_yue_br": "夜深人靜嗰陣，<br>有啲心事連最親嘅朋友都唔知點開口講。唔緊要㗎，<br>坐過嚟我張木琴凳隔離，唔使講嘢都得。<br>我將每一條琴弦都調到最柔和嘅溫度，<br>你心入面講唔出嘅委屈同嘆息，<br>就交俾呢段琴聲同洞簫幫你唱出嚟。聽完呢首曲，<br>願重擔好似夜霧咁靜靜散開。", "seq": 36, "text_yue_plain": "夜深人靜嗰陣，\n有啲心事連最親嘅朋友都唔知點開口講。唔緊要㗎，\n坐過嚟我張木琴凳隔離，唔使講嘢都得。\n我將每一條琴弦都調到最柔和嘅溫度，\n你心入面講唔出嘅委屈同嘆息，\n就交俾呢段琴聲同洞簫幫你唱出嚟。聽完呢首曲，\n願重擔好似夜霧咁靜靜散開。", "char_count": 114, "sha256_16": "9c65c127b364fe56", "created_at": "2026-12-29T10:01:15+08:00"}, {"script_id": "HERO_H03", "channel": "COMPANION_8", "channel_zh": "八大夥伴・營火晚安私語", "tragedy_code": "COMP_H03_LUOEN", "title_zh": "羅恩・今晚城門由我幫你守住", "speaker_id": "H03", "speaker_zh": "羅恩・生命守望者", "voice_id": "V_M01", "era_idx": 6, "acoustic_preset": "CAMPFIRE_CELLO_WARM", "acoustic_desc": "守望營火柴音＋厚實大提琴長音", "bible_anchor": "詩篇 121:4-5（保護你的必不打盹，也不睡覺）", "cultural_note_27": "為長期處於警戒焦慮狀態者提供『有人替你守夜』之安全感", "text_yue_br": "一個人咬實牙關頂住晒所有風浪，<br>對膊頭一定酸到麻晒喇。<br>今晚城牆上面支火炬交俾我羅恩揸住就得，<br>出面嗰啲煩惱同焦慮，半步都入唔到呢度門。<br>你唔使再廿四小時醒住防備，<br>安心返入營帳度闔埋對眼，天未光之前，<br>我同守望小牧犬忠信都會一直喺門口守住你。", "seq": 37, "text_yue_plain": "一個人咬實牙關頂住晒所有風浪，\n對膊頭一定酸到麻晒喇。\n今晚城牆上面支火炬交俾我羅恩揸住就得，\n出面嗰啲煩惱同焦慮，半步都入唔到呢度門。\n你唔使再廿四小時醒住防備，\n安心返入營帳度闔埋對眼，天未光之前，\n我同守望小牧犬忠信都會一直喺門口守住你。", "char_count": 116, "sha256_16": "f2be1140786fc9a1", "created_at": "2026-12-29T10:01:15+08:00"}, {"script_id": "HERO_H04", "channel": "COMPANION_8", "channel_zh": "八大夥伴・營火晚安私語", "tragedy_code": "COMP_H04_AIDA", "title_zh": "艾妲婆婆・肯行入嚟坐下已經好乖", "speaker_id": "H04", "speaker_zh": "艾妲・大賢者婆婆", "voice_id": "V_F16", "era_idx": 4, "acoustic_preset": "SHEEP_BELL_CELLO", "acoustic_desc": "老木屋爐火＋溫暖中提琴與茶杯輕放聲", "bible_anchor": "以賽亞書 66:13（母親怎樣安慰兒子，我就照樣安慰你們）", "cultural_note_27": "跨文化慈母／祖母級無條件接納溫暖原型", "text_yue_br": "返嚟啦細路？<br>睇你眼底啲倦意，今日喺出面一定受咗唔少氣、<br>行咗唔少冤枉路。嚟，<br>婆婆煲好咗壺甘菊無花果熱茶，<br>趁暖飲兩啖潤下喉嚨先。<br>唔使急住檢討自己邊度做得唔夠好，<br>能夠平平安安捱完今日行入嚟坐低，<br>婆婆已經覺得你好叻、好值得錫喇。", "seq": 38, "text_yue_plain": "返嚟啦細路？\n睇你眼底啲倦意，今日喺出面一定受咗唔少氣、\n行咗唔少冤枉路。嚟，\n婆婆煲好咗壺甘菊無花果熱茶，\n趁暖飲兩啖潤下喉嚨先。\n唔使急住檢討自己邊度做得唔夠好，\n能夠平平安安捱完今日行入嚟坐低，\n婆婆已經覺得你好叻、好值得錫喇。", "char_count": 110, "sha256_16": "a38fbc7034494537", "created_at": "2026-12-29T10:01:15+08:00"}, {"script_id": "HERO_H05", "channel": "COMPANION_8", "channel_zh": "八大夥伴・營火晚安私語", "tragedy_code": "COMP_H05_ENYA", "title_zh": "恩雅・睇唔見嘅內傷最需要輕手包裹", "speaker_id": "H05", "speaker_zh": "恩雅・光之沒藥師", "voice_id": "V_F13", "era_idx": 4, "acoustic_preset": "CELLO_MYRRH_WARM", "acoustic_desc": "清泉滴水＋木豎琴與大提琴溫暖共鳴", "bible_anchor": "耶利米書 8:22 / 路加福音 4:18（醫好傷心的人）", "cultural_note_27": "以聖經沒藥乳香草本意象溫柔承接隱形心理創傷", "text_yue_br": "跌親流血嘅傷口人人都睇得到，<br>但心入面俾說話割傷、俾失望凍傷嘅內傷，<br>往往只有自己半夜先至摸得到。<br>我喺小銅爐度溫熱咗少少乳香同<br>沒藥香膏，陣味好清、好柔和。<br>今晚唔好再揭開個傷口問點解喇，<br>俾呢陣暖香慢慢包住你個心，<br>痛楚會一日比一日淡落嚟嘅。", "seq": 39, "text_yue_plain": "跌親流血嘅傷口人人都睇得到，\n但心入面俾說話割傷、俾失望凍傷嘅內傷，\n往往只有自己半夜先至摸得到。\n我喺小銅爐度溫熱咗少少乳香同\n沒藥香膏，陣味好清、好柔和。\n今晚唔好再揭開個傷口問點解喇，\n俾呢陣暖香慢慢包住你個心，\n痛楚會一日比一日淡落嚟嘅。", "char_count": 116, "sha256_16": "68039fc37de13108", "created_at": "2026-12-29T10:01:15+08:00"}, {"script_id": "HERO_H06", "channel": "COMPANION_8", "channel_zh": "八大夥伴・營火晚安私語", "tragedy_code": "COMP_H06_QILUO", "title_zh": "祁洛・大霧入面跟住一盞燈就夠", "speaker_id": "H06", "speaker_zh": "祁洛・心之護航員", "voice_id": "V_YM03", "era_idx": 5, "acoustic_preset": "GROUNDED_WOOD_STREAM", "acoustic_desc": "平靜湖浪＋清澈木吉他分解和弦", "bible_anchor": "詩篇 107:29-30（使狂風止息，波浪就平靜，引他們到所願去的海口）", "cultural_note_27": "為迷茫與資訊過載者減法降噪，只看腳下一步", "text_yue_br": "當水面起大霧、前面十幾樣嘢一齊湧過嚟嗰陣，<br>邊個都會覺得心慌唔知點揀好。<br>同祁洛一齊做個減法啦，<br>將聽日以後未發生嘅擔憂全部撥開先。<br>行夜船唔使一次過睇晒成個海，<br>只要望實船頭呢一盞暖琥珀燈，穩住呢一槳，<br>行慢少少都唔緊要，我一定帶你平安靠岸。", "seq": 40, "text_yue_plain": "當水面起大霧、前面十幾樣嘢一齊湧過嚟嗰陣，\n邊個都會覺得心慌唔知點揀好。\n同祁洛一齊做個減法啦，\n將聽日以後未發生嘅擔憂全部撥開先。\n行夜船唔使一次過睇晒成個海，\n只要望實船頭呢一盞暖琥珀燈，穩住呢一槳，\n行慢少少都唔緊要，我一定帶你平安靠岸。", "char_count": 116, "sha256_16": "a811c06b9875da2f", "created_at": "2026-12-29T10:01:15+08:00"}, {"script_id": "HERO_H07", "channel": "COMPANION_8", "channel_zh": "八大夥伴・營火晚安私語", "tragedy_code": "COMP_H07_ASHI", "title_zh": "阿拾・半年後回頭已係一片星海", "speaker_id": "H07", "speaker_zh": "阿拾・廢墟聚光者", "voice_id": "V_YM03", "era_idx": 2, "acoustic_preset": "WALNUT_CHIME_SOFT", "acoustic_desc": "清脆木風鈴微響＋溫暖木豎琴", "bible_anchor": "撒迦利亞書 4:10（誰藐視這日的事為小呢）", "cultural_note_27": "呼應15-18個月長線伴讀成長曲線，肯定微小日常累積", "text_yue_br": "你睇我個布袋入面裝住嘅微光晶石，<br>每一粒都係由好不起眼嘅角落頭一粒粒執返嚟嘅。<br>每日聽一兩節古卷、淋一次花，好似好細微，<br>但當你唔催迫自己，一日一日靜靜儲落去，半年、<br>一年之後你回頭望，<br>就會發現昔日片荒地已經開滿晒果樹，<br>身後早就變成一片溫柔嘅星海。", "seq": 41, "text_yue_plain": "你睇我個布袋入面裝住嘅微光晶石，\n每一粒都係由好不起眼嘅角落頭一粒粒執返嚟嘅。\n每日聽一兩節古卷、淋一次花，好似好細微，\n但當你唔催迫自己，一日一日靜靜儲落去，半年、\n一年之後你回頭望，\n就會發現昔日片荒地已經開滿晒果樹，\n身後早就變成一片溫柔嘅星海。", "char_count": 120, "sha256_16": "682d6811e0485f53", "created_at": "2026-12-29T10:01:15+08:00"}, {"script_id": "HERO_H08", "channel": "COMPANION_8", "channel_zh": "八大夥伴・營火晚安私語", "tragedy_code": "COMP_H08_YANCHUAN", "title_zh": "晏川・疤痕係黑夜吞唔落你嘅印記", "speaker_id": "H08", "speaker_zh": "晏川・破碎重生者", "voice_id": "V_M01", "era_idx": 6, "acoustic_preset": "CAMPFIRE_CELLO_WARM", "acoustic_desc": "營火微啪＋深沉大提琴轉明亮破曉大三和弦", "bible_anchor": "哥林多後書 4:8-9（四面受敵卻不被困住，打倒了卻不至死亡）", "cultural_note_27": "由谷底倖存者視角發出最有說服力之同行盼望", "text_yue_br": "我以前都試過跌落伸手不見五指嘅深谷，<br>覺得自己成身傷痕，永遠唔配再企喺陽光下面。<br>直到有一束破曉嘅光伸落嚟拉住我，我先明白，<br>身上每一道疤痕都唔係羞恥，<br>而係證明黑夜曾經想吞噬你，<br>但佢最終失敗咗嘅勳章。<br>千祈唔好同自己講太遲，伸隻手出嚟，<br>晏川陪你一齊行返出去。", "seq": 42, "text_yue_plain": "我以前都試過跌落伸手不見五指嘅深谷，\n覺得自己成身傷痕，永遠唔配再企喺陽光下面。\n直到有一束破曉嘅光伸落嚟拉住我，我先明白，\n身上每一道疤痕都唔係羞恥，\n而係證明黑夜曾經想吞噬你，\n但佢最終失敗咗嘅勳章。\n千祈唔好同自己講太遲，伸隻手出嚟，\n晏川陪你一齊行返出去。", "char_count": 125, "sha256_16": "45629c4669a4ff68", "created_at": "2026-12-29T10:01:15+08:00"}, {"script_id": "PLANT_01", "channel": "LIMBIC_PLANTS_12", "channel_zh": "真蘋果邊緣系統・十二聖果心靈短箋", "tragedy_code": "PLANT_WHEAT", "title_zh": "迦南金小麥・泥土黑暗中孕育嘅飽足", "speaker_id": "H01", "speaker_zh": "林曦・莊園草本筆記", "voice_id": "V_M01", "era_idx": 8, "acoustic_preset": "HARP_SPRING_DEW", "acoustic_desc": "微風吹拂金麥浪沙沙聲＋木吉他泛音", "bible_anchor": "約翰福音 12:24 / 詩篇 147:14（用上好的麥子使你滿足）", "cultural_note_27": "暖烘焙麥香喚起全人類最原始之溫飽安全感與副交感放鬆", "text_yue_br": "你聞唔聞到陽光曬過金小麥嗰陣<br>暖烘烘好似新鮮麵包咁嘅香氣？<br>每一粒麥種喺發芽之前，<br>都曾經孤單咁埋喺黑漆漆嘅泥土下面捱過寒冬。<br>如果你而家覺得自己好似俾黑暗掩埋住，唔好灰心，<br>你唔係被埋葬，你只係喺泥土入面<br>靜靜生緊根，等春風一吹，<br>就會結出飽滿金黃嘅麥穗。", "seq": 43, "text_yue_plain": "你聞唔聞到陽光曬過金小麥嗰陣\n暖烘烘好似新鮮麵包咁嘅香氣？\n每一粒麥種喺發芽之前，\n都曾經孤單咁埋喺黑漆漆嘅泥土下面捱過寒冬。\n如果你而家覺得自己好似俾黑暗掩埋住，唔好灰心，\n你唔係被埋葬，你只係喺泥土入面\n靜靜生緊根，等春風一吹，\n就會結出飽滿金黃嘅麥穗。", "char_count": 122, "sha256_16": "8075f1ed07ce5f0c", "created_at": "2026-12-29T10:01:15+08:00"}, {"script_id": "PLANT_02", "channel": "LIMBIC_PLANTS_12", "channel_zh": "真蘋果邊緣系統・十二聖果心靈短箋", "tragedy_code": "PLANT_BARLEY", "title_zh": "初熟青大麥・五個小餅嘅微小奇蹟", "speaker_id": "H07", "speaker_zh": "阿拾・莊園草本筆記", "voice_id": "V_YM03", "era_idx": 5, "acoustic_preset": "HARP_SPRING_DEW", "acoustic_desc": "清泉流水＋輕快柔和木豎琴", "bible_anchor": "約翰福音 6:9-13（五個大麥餅分給眾人飽足有餘）", "cultural_note_27": "大麥為平民粗糧，肯定平凡人手中微小資源之祝福力量", "text_yue_br": "大麥係最樸素、最唔起眼嘅莊稼，<br>連窮苦人家嘅小朋友都帶得起五個小小嘅大麥餅。<br>有陣時你望住自己手頭上僅有嘅少少力氣同本錢，<br>會覺得咁少嘢點夠應付前面嘅難關。<br>但只要肯安心擺喺恩典嘅手入面，<br>最平凡微小嘅五個大麥餅，<br>都夠餵飽成片草地嘅飢渴，仲有滿滿嘅剩餘。", "seq": 44, "text_yue_plain": "大麥係最樸素、最唔起眼嘅莊稼，\n連窮苦人家嘅小朋友都帶得起五個小小嘅大麥餅。\n有陣時你望住自己手頭上僅有嘅少少力氣同本錢，\n會覺得咁少嘢點夠應付前面嘅難關。\n但只要肯安心擺喺恩典嘅手入面，\n最平凡微小嘅五個大麥餅，\n都夠餵飽成片草地嘅飢渴，仲有滿滿嘅剩餘。", "char_count": 122, "sha256_16": "1b0520f540388507", "created_at": "2026-12-29T10:01:15+08:00"}, {"script_id": "PLANT_03", "channel": "LIMBIC_PLANTS_12", "channel_zh": "真蘋果邊緣系統・十二聖果心靈短箋", "tragedy_code": "PLANT_FIG", "title_zh": "蜜甜無花果・唔使開花爭艷嘅內斂甘甜", "speaker_id": "H04", "speaker_zh": "艾妲婆婆・莊園草本筆記", "voice_id": "V_F16", "era_idx": 5, "acoustic_preset": "SHEEP_BELL_CELLO", "acoustic_desc": "果園午後微風＋溫暖大提琴與羊鈴", "bible_anchor": "彌迦書 4:4（人人都要坐在自己葡萄樹下和無花果樹下，無人驚嚇）", "cultural_note_27": "無花果花藏果內，安慰內向、默默耕耘不善炫耀之人", "text_yue_br": "無花果樹好特別，<br>佢從來唔會開出搶眼嘅大花去同人爭風頭，<br>而係將所有花蕊靜靜藏喺果實入面，<br>釀成最溫潤蜜甜嘅滋味。<br>就算你性格內向、唔識得喺人前表現自己，<br>一啲都唔緊要。<br>坐喺呢棵寬大嘅無花果樹蔭下面安歇啦，<br>無人會再驚嚇你，你心入面嘅善良自會結出甘甜。", "seq": 45, "text_yue_plain": "無花果樹好特別，\n佢從來唔會開出搶眼嘅大花去同人爭風頭，\n而係將所有花蕊靜靜藏喺果實入面，\n釀成最溫潤蜜甜嘅滋味。\n就算你性格內向、唔識得喺人前表現自己，\n一啲都唔緊要。\n坐喺呢棵寬大嘅無花果樹蔭下面安歇啦，\n無人會再驚嚇你，你心入面嘅善良自會結出甘甜。", "char_count": 120, "sha256_16": "6dd2cf99447a93b7", "created_at": "2026-12-29T10:01:15+08:00"}, {"script_id": "PLANT_04", "channel": "LIMBIC_PLANTS_12", "channel_zh": "真蘋果邊緣系統・十二聖果心靈短箋", "tragedy_code": "PLANT_OLIVE", "title_zh": "和平青橄欖・風雨過後第一枝嫩綠平安", "speaker_id": "H02", "speaker_zh": "瑟芙・莊園草本筆記", "voice_id": "V_F13", "era_idx": 3, "acoustic_preset": "DONGXIAO_OCEAN_18", "acoustic_desc": "橄欖林風聲＋洞簫與十弦木豎琴", "bible_anchor": "創世記 8:11 / 詩篇 52:8（白鴿嘴裏叼著一個新擰下來的橄欖葉子）", "cultural_note_27": "白鴿與青橄欖枝為全球27語跨越國界之洪水退去平安象徵", "text_yue_br": "當漫長嘅洪水終於開始減退，<br>白鴿平安飛返嚟嗰陣，<br>嘴入面銜住嘅就係一塊帶住露水嘅新橄欖嫩葉。<br>而清澈嘅橄欖油，既可以塗抹傷口，<br>亦可以點亮黑夜入面唔滅嘅油燈。<br>無論你啱啱捱過幾大場人生風雨，<br>見到呢抹青綠就放寬心啦，洪水已經退緊，<br>平安嘅乾地就喺前面。", "seq": 46, "text_yue_plain": "當漫長嘅洪水終於開始減退，\n白鴿平安飛返嚟嗰陣，\n嘴入面銜住嘅就係一塊帶住露水嘅新橄欖嫩葉。\n而清澈嘅橄欖油，既可以塗抹傷口，\n亦可以點亮黑夜入面唔滅嘅油燈。\n無論你啱啱捱過幾大場人生風雨，\n見到呢抹青綠就放寬心啦，洪水已經退緊，\n平安嘅乾地就喺前面。", "char_count": 119, "sha256_16": "8fb317bcf1e045bb", "created_at": "2026-12-29T10:01:15+08:00"}, {"script_id": "PLANT_05", "channel": "LIMBIC_PLANTS_12", "channel_zh": "真蘋果邊緣系統・十二聖果心靈短箋", "tragedy_code": "PLANT_GRAPE", "title_zh": "晨露紫葡萄・連於枝子唔使孤單結果", "speaker_id": "H05", "speaker_zh": "恩雅・莊園草本筆記", "voice_id": "V_F13", "era_idx": 8, "acoustic_preset": "HARP_SPRING_DEW", "acoustic_desc": "清晨露珠滴落葉面＋木豎琴柔和琶音", "bible_anchor": "約翰福音 15:5（我是葡萄樹，你們是枝子）", "cultural_note_27": "天然果酯清香直通邊緣系統，解除『凡事靠自己硬撐』之倦怠", "text_yue_br": "清晨掛滿露珠嘅紫葡萄串，<br>散發住好似真蘋果一樣清甜微酸嘅天然果香，<br>一聞到就令人眉頭鬆開。你有冇留意，<br>一截葡萄枝從來唔使自己咬實牙關夾硬擠出果實嚟，<br>佢唯一要做嘅，<br>只係安安靜靜連喺主幹上面吸取養分。<br>唔好再一個人死撐喇，靠住源頭抖下氣，<br>喜樂自會慢慢熟透。", "seq": 47, "text_yue_plain": "清晨掛滿露珠嘅紫葡萄串，\n散發住好似真蘋果一樣清甜微酸嘅天然果香，\n一聞到就令人眉頭鬆開。你有冇留意，\n一截葡萄枝從來唔使自己咬實牙關夾硬擠出果實嚟，\n佢唯一要做嘅，\n只係安安靜靜連喺主幹上面吸取養分。\n唔好再一個人死撐喇，靠住源頭抖下氣，\n喜樂自會慢慢熟透。", "char_count": 123, "sha256_16": "0c8b1147eca21496", "created_at": "2026-12-29T10:01:15+08:00"}, {"script_id": "PLANT_06", "channel": "LIMBIC_PLANTS_12", "channel_zh": "真蘋果邊緣系統・十二聖果心靈短箋", "tragedy_code": "PLANT_POMEGRANATE", "title_zh": "紅寶石石榴・粗糙外殼入面嘅晶瑩豐盛", "speaker_id": "H07", "speaker_zh": "阿拾・莊園草本筆記", "voice_id": "V_F02", "era_idx": 3, "acoustic_preset": "WALNUT_CHIME_SOFT", "acoustic_desc": "溫潤胡桃木琴＋清泉微流", "bible_anchor": "出埃及記 28:33 / 雅歌 4:13（衣底金鈴鐺與石榴相間）", "cultural_note_27": "肯定外表滄桑疲憊但內心依然懷抱赤誠良善之人", "text_yue_br": "石榴嘅外皮睇落粗糙，有時仲會俾太陽曬出裂紋，<br>但只要輕輕掰開，<br>入面卻藏住一粒粒好似紅寶石咁晶瑩剔透嘅果籽。<br>生活嘅風霜可能令你外表睇落好倦、好滄桑，<br>但你心入面嗰份對人嘅真誠同溫柔，<br>依然好似石榴籽咁清甜閃亮。每行一步，<br>都有平安嘅金鈴聲陪住你。", "seq": 48, "text_yue_plain": "石榴嘅外皮睇落粗糙，有時仲會俾太陽曬出裂紋，\n但只要輕輕掰開，\n入面卻藏住一粒粒好似紅寶石咁晶瑩剔透嘅果籽。\n生活嘅風霜可能令你外表睇落好倦、好滄桑，\n但你心入面嗰份對人嘅真誠同溫柔，\n依然好似石榴籽咁清甜閃亮。每行一步，\n都有平安嘅金鈴聲陪住你。", "char_count": 118, "sha256_16": "da5c65d3d12bd7a2", "created_at": "2026-12-29T10:01:15+08:00"}, {"script_id": "PLANT_07", "channel": "LIMBIC_PLANTS_12", "channel_zh": "真蘋果邊緣系統・十二聖果心靈短箋", "tragedy_code": "PLANT_HYSSOP", "title_zh": "清心牛膝草・洗去內疚重擔比雪更白", "speaker_id": "H05", "speaker_zh": "恩雅・莊園草本筆記", "voice_id": "V_F13", "era_idx": 2, "acoustic_preset": "GROUNDED_WOOD_STREAM", "acoustic_desc": "山澗清泉洗滌聲＋木豎琴清澈泛音", "bible_anchor": "詩篇 51:7（求你用牛膝草潔淨我，我就乾淨；求你洗滌我，我就比雪更白）", "cultural_note_27": "薄荷草本清新嗅覺想像，釋放長期罪咎感與往事悔恨", "text_yue_br": "生喺石縫牆角嘅細小牛膝草，<br>揉開塊葉會有一陣好似薄荷咁清涼乾淨嘅草本香氣。<br>如果你心入面一直記掛住以前做錯嘅決定、講錯嘅說話，<br>日日背住內疚抬唔起頭，<br>讓呢滴沾滿清泉嘅牛膝草露水，<br>輕輕洗去晒過去嘅污漬啦。<br>喺赦免與恩典入面，<br>你可以比初雪更加潔白咁重新出發。", "seq": 49, "text_yue_plain": "生喺石縫牆角嘅細小牛膝草，\n揉開塊葉會有一陣好似薄荷咁清涼乾淨嘅草本香氣。\n如果你心入面一直記掛住以前做錯嘅決定、講錯嘅說話，\n日日背住內疚抬唔起頭，\n讓呢滴沾滿清泉嘅牛膝草露水，\n輕輕洗去晒過去嘅污漬啦。\n喺赦免與恩典入面，\n你可以比初雪更加潔白咁重新出發。", "char_count": 123, "sha256_16": "f0304e0091db8a99", "created_at": "2026-12-29T10:01:15+08:00"}, {"script_id": "PLANT_08", "channel": "LIMBIC_PLANTS_12", "channel_zh": "真蘋果邊緣系統・十二聖果心靈短箋", "tragedy_code": "PLANT_ALOE", "title_zh": "曠野翠蘆薈・乾旱焦土上嘅清涼鎮痛", "speaker_id": "H06", "speaker_zh": "祁洛・莊園草本筆記", "voice_id": "V_YM03", "era_idx": 2, "acoustic_preset": "GROUNDED_WOOD_STREAM", "acoustic_desc": "綠洲夜風＋溫潤木吉他慢彈", "bible_anchor": "民數記 24:6 / 約翰福音 19:39（如耶和華所栽的沉香蘆薈）", "cultural_note_27": "為怒火、焦躁與灼痛情緒降溫鎮靜", "text_yue_br": "越係喺烈日暴曬嘅乾旱曠野，<br>翠綠厚實嘅蘆薈葉入面，<br>反而儲住最清涼透明嘅凝膠。<br>當你俾人激到心口發滾、<br>或者俾焦慮煎熬到好似燙傷咁痛嗰陣，<br>想像一下將呢份清涼純淨嘅草<br>本甘露敷喺額頭同心口上面。<br>燥熱會慢慢退落嚟，就算身處曠野，<br>你入面依然保有一片清泉。", "seq": 50, "text_yue_plain": "越係喺烈日暴曬嘅乾旱曠野，\n翠綠厚實嘅蘆薈葉入面，\n反而儲住最清涼透明嘅凝膠。\n當你俾人激到心口發滾、\n或者俾焦慮煎熬到好似燙傷咁痛嗰陣，\n想像一下將呢份清涼純淨嘅草\n本甘露敷喺額頭同心口上面。\n燥熱會慢慢退落嚟，就算身處曠野，\n你入面依然保有一片清泉。", "char_count": 119, "sha256_16": "f3740e8970f9f081", "created_at": "2026-12-29T10:01:15+08:00"}, {"script_id": "PLANT_09", "channel": "LIMBIC_PLANTS_12", "channel_zh": "真蘋果邊緣系統・十二聖果心靈短箋", "tragedy_code": "PLANT_MYRRH", "title_zh": "琥珀暖沒藥・樹皮流淚凝成嘅醫治香膏", "speaker_id": "H05", "speaker_zh": "恩雅・莊園草本筆記", "voice_id": "V_F02", "era_idx": 4, "acoustic_preset": "CELLO_MYRRH_WARM", "acoustic_desc": "深沉溫暖大提琴＋微弱松木爐火", "bible_anchor": "馬太福音 2:11 / 詩篇 45:8（黃金、乳香、沒藥的馨香）", "cultural_note_27": "沒藥樹脂由樹皮裂口流出凝成琥珀，將苦難昇華為醫治他人之香氣", "text_yue_br": "你知道琥珀色嘅沒藥香膏係點嚟㗎嗎？<br>係沒藥樹嘅樹皮受過割傷之後，<br>流出一滴一滴好似眼淚咁嘅樹脂，<br>凝結而成嘅珍寶。<br>初初聞落去帶少少微苦，<br>跟住就會散發出最深沉安神嘅木質暖香。<br>你捱過嘅苦難同眼淚一滴都冇白流，<br>時間會將佢哋凝結成醫治你自己、<br>亦都能夠安慰人嘅琥珀香膏。", "seq": 51, "text_yue_plain": "你知道琥珀色嘅沒藥香膏係點嚟㗎嗎？\n係沒藥樹嘅樹皮受過割傷之後，\n流出一滴一滴好似眼淚咁嘅樹脂，\n凝結而成嘅珍寶。\n初初聞落去帶少少微苦，\n跟住就會散發出最深沉安神嘅木質暖香。\n你捱過嘅苦難同眼淚一滴都冇白流，\n時間會將佢哋凝結成醫治你自己、\n亦都能夠安慰人嘅琥珀香膏。", "char_count": 127, "sha256_16": "0e29ec7a67301ca9", "created_at": "2026-12-29T10:01:15+08:00"}, {"script_id": "PLANT_10", "channel": "LIMBIC_PLANTS_12", "channel_zh": "真蘋果邊緣系統・十二聖果心靈短箋", "tragedy_code": "PLANT_FRANKINCENSE", "title_zh": "晨曦白乳香・化作輕煙升上天際嘅嘆息", "speaker_id": "H02", "speaker_zh": "瑟芙・莊園草本筆記", "voice_id": "V_F13", "era_idx": 6, "acoustic_preset": "DONGXIAO_OCEAN_18", "acoustic_desc": "18次呼吸洞簫泛音＋空靈木豎琴", "bible_anchor": "詩篇 141:2 / 啟示錄 8:4（願我的禱告如香陳列在你面前）", "cultural_note_27": "乳香乙酸辛酯經實驗證實可透過邊緣系統TRPV3通道抗焦慮降皮質醇", "text_yue_br": "乳白色嘅乳香珠遇著微溫，<br>就會化作一縷潔白柔和、<br>帶住淡淡檸檬松木清香嘅輕煙，慢慢升上天際。<br>現代腦科學都發現，<br>乳香嘅天然氣息能夠直接安撫大腦深處嘅焦慮中樞。<br>當你攰到連一句完整祈禱都講唔出嗰陣，<br>唔使勉強搵字句，你心底每一聲無言嘅嘆息，<br>都已經好似馨香咁被垂聽接納。", "seq": 52, "text_yue_plain": "乳白色嘅乳香珠遇著微溫，\n就會化作一縷潔白柔和、\n帶住淡淡檸檬松木清香嘅輕煙，慢慢升上天際。\n現代腦科學都發現，\n乳香嘅天然氣息能夠直接安撫大腦深處嘅焦慮中樞。\n當你攰到連一句完整祈禱都講唔出嗰陣，\n唔使勉強搵字句，你心底每一聲無言嘅嘆息，\n都已經好似馨香咁被垂聽接納。", "char_count": 128, "sha256_16": "1875e3bd234b47bb", "created_at": "2026-12-29T10:01:15+08:00"}, {"script_id": "PLANT_11", "channel": "LIMBIC_PLANTS_12", "channel_zh": "真蘋果邊緣系統・十二聖果心靈短箋", "tragedy_code": "PLANT_CEDAR", "title_zh": "高山香柏木・風雪越急越挺拔嘅木香", "speaker_id": "H03", "speaker_zh": "羅恩・莊園草本筆記", "voice_id": "V_M01", "era_idx": 6, "acoustic_preset": "CAMPFIRE_CELLO_WARM", "acoustic_desc": "高山松風微響＋厚實木大提琴", "bible_anchor": "詩篇 92:12-14（如黎巴嫩的香柏樹生長，年老仍結果子）", "cultural_note_27": "雪松醇（Cedrol）具顯著活化副交感神經、減慢心率降血壓之實證效果", "text_yue_br": "高山上面嘅香柏木，扎根喺岩石深處，<br>出面風雪越急，佢嘅木質就越結實，<br>散發出令人心定嘅沉穩雪松木香。<br>棟樑之材從來唔係喺溫室入面幾日長成嘅，<br>而係一年一年喺風雨入面慢慢加添年輪。<br>挨住呢棵大樹深呼吸一下啦，<br>你比你自己想像中更加堅韌，風雪吹唔倒你。", "seq": 53, "text_yue_plain": "高山上面嘅香柏木，扎根喺岩石深處，\n出面風雪越急，佢嘅木質就越結實，\n散發出令人心定嘅沉穩雪松木香。\n棟樑之材從來唔係喺溫室入面幾日長成嘅，\n而係一年一年喺風雨入面慢慢加添年輪。\n挨住呢棵大樹深呼吸一下啦，\n你比你自己想像中更加堅韌，風雪吹唔倒你。", "char_count": 118, "sha256_16": "5a194d323880240d", "created_at": "2026-12-29T10:01:15+08:00"}, {"script_id": "PLANT_12", "channel": "LIMBIC_PLANTS_12", "channel_zh": "真蘋果邊緣系統・十二聖果心靈短箋", "tragedy_code": "PLANT_TREE_OF_LIFE", "title_zh": "生命樹十二果・醫治萬民再無眼淚嘅終點", "speaker_id": "H01", "speaker_zh": "林曦與全員・聖城河畔夜話", "voice_id": "V_M01", "era_idx": 7, "acoustic_preset": "DONGXIAO_OCEAN_18", "acoustic_desc": "生命水晶河柔波＋洞簫、木豎琴與大提琴溫暖合奏", "bible_anchor": "啟示錄 22:1-2（在河這邊與那邊有生命樹，結十二樣果子，葉子乃為醫治萬民）", "cultural_note_27": "《曙光》全作最高終局意象：十二聖果匯聚生命河畔，27語萬民同得醫治", "text_yue_br": "當你喺莊園種齊晒所有草木，<br>行到水晶河兩岸嗰陣，<br>就會見到呢棵按月結出十二樣甘果嘅生命樹。<br>好似當初房入面嗰隻真蘋果嘅清香一樣，<br>樹上每一片葉子都散發住醫治萬民嘅溫暖氣息。<br>無論你帶住邊一種傷痕行入嚟，<br>喺呢道生命活水旁邊，黑夜終必過去，<br>　神嘅晨光會永遠照亮你。", "seq": 54, "text_yue_plain": "當你喺莊園種齊晒所有草木，\n行到水晶河兩岸嗰陣，\n就會見到呢棵按月結出十二樣甘果嘅生命樹。\n好似當初房入面嗰隻真蘋果嘅清香一樣，\n樹上每一片葉子都散發住醫治萬民嘅溫暖氣息。\n無論你帶住邊一種傷痕行入嚟，\n喺呢道生命活水旁邊，黑夜終必過去，\n　神嘅晨光會永遠照亮你。", "char_count": 124, "sha256_16": "a73ac3ea228eb9f8", "created_at": "2026-12-29T10:01:15+08:00"}];
+
+const ERA_IMAGES = [
+  "../assets/img/world_atlas_7eras.webp",
+  "../assets/img/era1_genesis_spring_village.webp",
+  "../assets/img/era2_manna_oasis_camp.webp",
+  "../assets/img/era3_olive_citadel_city.webp",
+  "../assets/img/era4_watchtower_myrrh_town.webp",
+  "../assets/img/era5_galilee_grace_harbor.webp",
+  "../assets/img/era6_sanctuary_fortress_abyss.webp",
+  "../assets/img/era7_eternal_dawn_holy_city.webp",
+  "../assets/img/homestead_t10_grand_estate.webp"
+];
+
+const HERO_IMAGES = {
+  "H01": "../assets/img/hero_v2_H01_linxi.webp",
+  "H02": "../assets/img/hero_v2_H02_sefu.webp",
+  "H03": "../assets/img/hero_v2_H03_luoen.webp",
+  "H04": "../assets/img/hero_v2_H04_aida.webp",
+  "H05": "../assets/img/hero_v2_H05_enya.webp",
+  "H06": "../assets/img/hero_v2_H06_qiluo.webp",
+  "H07": "../assets/img/hero_v2_H07_ashi.webp",
+  "H08": "../assets/img/hero_v2_H08_yanchuan.webp"
+};
+
+const CHANNELS = [
+  { code: "ORIGIN", label: "曙光初衷・制作者獨白（10 篇）" },
+  { code: "TRAGEDY_12", label: "十二民間處境・深夜醫治（24 篇）" },
+  { code: "COMPANION_8", label: "八大夥伴・營火晚安（8 篇）" },
+  { code: "LIMBIC_PLANTS_12", label: "真蘋果邊緣系統・十二聖果（12 篇）" }
+];
+
+let curChannel = "ORIGIN";
+let curGlobalIdx = 0;
+let dewScore = 18;
+let autoTimer = null;
+
+/* ==================== Web Audio 思覺失調安全・18共振海浪與溫潤竹洞簫合成器 ====================
+   - 100% 置中溫暖單聲源擴散（嚴禁雙耳異頻節拍、嚴禁忽左忽右耳語、嚴禁高頻病房電子音）
+   - 1/f 粉紅/棕噪柔浪濾波：每 ~3.5 秒至 5 秒緩慢潮汐起伏（12-17 次/分自然海浪呼吸）
+   - 溫潤 F 調竹洞簫開管泛音（F4=349.23Hz + C5=523.25Hz 低音量暖木墊底 + 5Hz 極微腹震音）
+=========================================================================================== */
+let audioCtx = null;
+let soundRunning = false;
+let masterBedGain = null;
+let waveTimer = null;
+
+function ensureAudio() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+}
+
+function playGentleChime(freq = 528) {
+  try {
+    ensureAudio();
+    const osc = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    g.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.028, audioCtx.currentTime + 0.09);
+    g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.5);
+    osc.connect(g); g.connect(audioCtx.destination);
+    osc.start(); osc.stop(audioCtx.currentTime + 1.55);
+  } catch (_) {}
+}
+
+function startOceanDongxiaoBed() {
+  ensureAudio();
+  masterBedGain = audioCtx.createGain();
+  masterBedGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+  masterBedGain.gain.linearRampToValueAtTime(0.85, audioCtx.currentTime + 2.2);
+  masterBedGain.connect(audioCtx.destination);
+
+  // 1. 生成 6 秒無縫 1/f 柔和海浪棕粉噪 Buffer
+  const bufLen = audioCtx.sampleRate * 6;
+  const noiseBuf = audioCtx.createBuffer(1, bufLen, audioCtx.sampleRate);
+  const out = noiseBuf.getChannelData(0);
+  let lastOut = 0.0;
+  for (let i = 0; i < bufLen; i++) {
+    const white = Math.random() * 2 - 1;
+    out[i] = (lastOut + (0.022 * white)) / 1.022;
+    lastOut = out[i];
+    out[i] *= 2.4;
+  }
+  const noiseSrc = audioCtx.createBufferSource();
+  noiseSrc.buffer = noiseBuf;
+  noiseSrc.loop = true;
+
+  const waveFilter = audioCtx.createBiquadFilter();
+  waveFilter.type = 'lowpass';
+  waveFilter.frequency.setValueAtTime(240, audioCtx.currentTime);
+  waveFilter.Q.setValueAtTime(0.7, audioCtx.currentTime);
+
+  const waveGain = audioCtx.createGain();
+  waveGain.gain.setValueAtTime(0.025, audioCtx.currentTime);
+
+  noiseSrc.connect(waveFilter);
+  waveFilter.connect(waveGain);
+  waveGain.connect(masterBedGain);
+  noiseSrc.start();
+
+  // 2. 溫潤 F 調竹洞簫長音暖墊（174.6Hz F3 + 349.2Hz F4 + 523.25Hz C5 + 5Hz 輕微腹震音）
+  const fluteFilter = audioCtx.createBiquadFilter();
+  fluteFilter.type = 'lowpass';
+  fluteFilter.frequency.setValueAtTime(620, audioCtx.currentTime);
+  fluteFilter.connect(masterBedGain);
+
+  const freqs = [174.61, 349.23, 523.25];
+  const gains = [0.016, 0.014, 0.007];
+  const oscs = [];
+  freqs.forEach((f, idx) => {
+    const o = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    o.type = idx === 1 ? 'triangle' : 'sine';
+    o.frequency.setValueAtTime(f, audioCtx.currentTime);
+    g.gain.setValueAtTime(gains[idx], audioCtx.currentTime);
+
+    // 5Hz Theta 腹震音微調（極柔和 +/- 0.8Hz）
+    const vib = audioCtx.createOscillator();
+    const vibG = audioCtx.createGain();
+    vib.frequency.setValueAtTime(4.8, audioCtx.currentTime);
+    vibG.gain.setValueAtTime(0.75, audioCtx.currentTime);
+    vib.connect(vibG);
+    vibG.connect(o.frequency);
+    vib.start();
+
+    o.connect(g);
+    g.connect(fluteFilter);
+    o.start();
+    oscs.push(o, vib);
+  });
+
+  // 3. 海浪拍岸呼吸包絡（約 3.8 秒一浪 ≈ 15.8 次/分，溫柔承接人體靜息呼吸）
+  function scheduleWaveCycle() {
+    if (!soundRunning || !audioCtx) return;
+    const now = audioCtx.currentTime;
+    waveGain.gain.cancelScheduledValues(now);
+    waveFilter.frequency.cancelScheduledValues(now);
+
+    waveGain.gain.setValueAtTime(waveGain.gain.value, now);
+    waveGain.gain.linearRampToValueAtTime(0.058, now + 1.75);
+    waveGain.gain.linearRampToValueAtTime(0.018, now + 3.85);
+
+    waveFilter.frequency.setValueAtTime(waveFilter.frequency.value, now);
+    waveFilter.frequency.linearRampToValueAtTime(430, now + 1.75);
+    waveFilter.frequency.linearRampToValueAtTime(195, now + 3.85);
+
+    waveTimer = setTimeout(scheduleWaveCycle, 3900);
+  }
+  scheduleWaveCycle();
+
+  masterBedGain._cleanup = () => {
+    clearTimeout(waveTimer);
+    try { noiseSrc.stop(); } catch (_) {}
+    oscs.forEach(o => { try { o.stop(); } catch (_) {} });
+  };
+}
+
+function toggleOceanDongxiao(ev) {
+  const btn = document.getElementById('btnSoundscape');
+  if (!soundRunning) {
+    soundRunning = true;
+    startOceanDongxiaoBed();
+    btn.classList.add('sound-btn-on');
+    btn.textContent = '✦ 18 共振海浪與洞簫暖音播放中（輕觸可靜音）';
+    spawnRipple(ev, '✦ 海浪與洞簫 18 次呼吸共振開啟', 528);
+  } else {
+    soundRunning = false;
+    if (masterBedGain && audioCtx) {
+      const g = masterBedGain;
+      g.gain.linearRampToValueAtTime(0.0001, audioCtx.currentTime + 0.6);
+      setTimeout(() => { if (g._cleanup) g._cleanup(); }, 680);
+    }
+    btn.classList.remove('sound-btn-on');
+    btn.textContent = '✦ 開啟 18 共振海浪與洞簫暖音（思覺失調安全置中聲場）';
+    spawnRipple(ev, '✦ 已轉為靜謐默想模式', 440);
+  }
+}
+
+function spawnRipple(ev, tagTxt, freq = 528) {
+  dewScore += 1;
+  document.getElementById('dewVal').textContent = dewScore;
+  playGentleChime(freq);
+
+  const x = (ev && ev.clientX) ? ev.clientX : window.innerWidth * 0.45;
+  const y = (ev && ev.clientY) ? ev.clientY : window.innerHeight * 0.45;
+  const layer = document.getElementById('rippleLayer');
+  const r = document.createElement('div');
+  r.className = 'dopamine-ripple';
+  r.style.left = x + 'px'; r.style.top = y + 'px';
+  layer.appendChild(r);
+
+  if (tagTxt) {
+    const t = document.createElement('div');
+    t.className = 'dopamine-float-tag';
+    t.style.left = x + 'px'; t.style.top = (y - 12) + 'px';
+    t.textContent = tagTxt;
+    layer.appendChild(t);
+    setTimeout(() => t.remove(), 1880);
+  }
+  setTimeout(() => r.remove(), 1420);
+}
+
+function renderChannelTabs() {
+  const wrap = document.getElementById('channelTabs');
+  wrap.innerHTML = '';
+  CHANNELS.forEach(ch => {
+    const b = document.createElement('button');
+    b.className = 'channel-pill' + (ch.code === curChannel ? ' active' : '');
+    b.textContent = '✦ ' + ch.label;
+    b.onclick = (ev) => {
+      curChannel = ch.code;
+      const firstIdx = SCRIPTS.findIndex(s => s.channel === curChannel);
+      if (firstIdx >= 0) selectScript(firstIdx, ev);
+      renderChannelTabs();
+      renderScriptStones();
+    };
+    wrap.appendChild(b);
+  });
+}
+
+function renderScriptStones() {
+  const wrap = document.getElementById('scriptStones');
+  wrap.innerHTML = '';
+  SCRIPTS.forEach((s, idx) => {
+    if (s.channel !== curChannel) return;
+    const b = document.createElement('button');
+    b.className = 'script-stone' + (idx === curGlobalIdx ? ' active' : '');
+    b.textContent = s.title_zh.split('・')[0];
+    b.title = s.title_zh;
+    b.onclick = (ev) => selectScript(idx, ev);
+    wrap.appendChild(b);
+  });
+}
+
+function selectScript(idx, ev) {
+  curGlobalIdx = (idx + SCRIPTS.length) % SCRIPTS.length;
+  const s = SCRIPTS[curGlobalIdx];
+  if (s.channel !== curChannel) {
+    curChannel = s.channel;
+    renderChannelTabs();
+  }
+  renderScriptStones();
+
+  const cloud = document.getElementById('soulCloud');
+  const heroIm = document.getElementById('djHeroImg');
+  const bgIm = document.getElementById('bgEraImg');
+
+  cloud.style.opacity = '0.28';
+  heroIm.style.opacity = '0.32';
+
+  setTimeout(() => {
+    document.getElementById('uiChannelBadge').textContent =
+      `${s.channel_zh} ｜ 第 ${s.seq} / ${SCRIPTS.length} 篇（${s.script_id}・${s.char_count} 字）`;
+    const tParts = s.title_zh.split('・');
+    const catEl = document.getElementById('uiTitleCat');
+    if (tParts.length > 1) {
+      catEl.style.display = 'block';
+      catEl.textContent = tParts[0];
+      document.getElementById('uiTitle').textContent = tParts.slice(1).join('・');
+    } else {
+      catEl.style.display = 'none';
+      document.getElementById('uiTitle').textContent = s.title_zh;
+    }
+    document.getElementById('uiSpeakerMeta').textContent =
+      `✦ ${s.speaker_zh} ｜ 預定真人聲線 ${s.voice_id}`;
+    const indentedLines = s.text_yue_br.split('<br>').map((ln, li) => li === 0 ? `「${ln}` : `　${ln}`).join('<br>') + '」';
+    document.getElementById('uiLines').innerHTML = indentedLines;
+    document.getElementById('uiPrescription').innerHTML =
+      `<strong>聲學與邊緣系統處方：</strong>${s.acoustic_desc}<br>` +
+      `<strong>潛移默化古卷微光：</strong>${s.bible_anchor}<br>` +
+      `<strong>廿七語文化調適：</strong>${s.cultural_note_27}`;
+
+    const targetHero = HERO_IMAGES[s.speaker_id] || HERO_IMAGES["H01"];
+    if (!heroIm.src.endsWith(targetHero.split('/').pop())) {
+      heroIm.src = targetHero;
+    }
+    const targetEra = ERA_IMAGES[s.era_idx] || ERA_IMAGES[1];
+    if (!bgIm.src.endsWith(targetEra.split('/').pop())) {
+      bgIm.style.opacity = '0.25';
+      setTimeout(() => { bgIm.src = targetEra; bgIm.style.opacity = '0.76'; }, 240);
+    }
+
+    cloud.style.opacity = '1';
+    heroIm.style.opacity = '1';
+  }, 220);
+
+  if (ev) spawnRipple(ev, '✦ 傾聽夜話 ・ 暖露 +1', 528);
+}
+
+function stepScript(delta, ev) {
+  selectScript(curGlobalIdx + delta, ev);
+}
+
+function toggleAutoCruise(ev) {
+  const btn = document.getElementById('btnAutoCruise');
+  if (!autoTimer) {
+    autoTimer = setInterval(() => stepScript(1, null), 18000);
+    btn.classList.add('active');
+    btn.textContent = '✦ 自動慢讀巡播中（每 18 秒換篇・輕觸暫停）';
+    spawnRipple(ev, '✦ 開啟 18 秒無壓慢讀巡播', 587);
+  } else {
+    clearInterval(autoTimer);
+    autoTimer = null;
+    btn.classList.remove('active');
+    btn.textContent = '✦ 自動慢讀巡播（每 18 秒）';
+    spawnRipple(ev, '✦ 已停駐當前夜話', 495);
+  }
+}
+
+(function boot() {
+  renderChannelTabs();
+  selectScript(0, null);
+
+  /* 極慢舒心晨露微塵（置於文字底下 z-index:10，零閃爍） */
+  const cvs = document.getElementById('dewCanvas');
+  const ctx = cvs.getContext('2d');
+  let W = 0, H = 0;
+  function resize() { W = cvs.width = window.innerWidth; H = cvs.height = window.innerHeight; }
+  window.addEventListener('resize', resize); resize();
+
+  const motes = Array.from({ length: 24 }, () => ({
+    x: Math.random() * W, y: Math.random() * H,
+    r: 1.4 + Math.random() * 2.1,
+    vy: -0.05 - Math.random() * 0.09,
+    vx: (Math.random() - 0.5) * 0.07,
+    ph: Math.random() * Math.PI * 2
+  }));
+
+  function tick() {
+    ctx.clearRect(0, 0, W, H);
+    for (const m of motes) {
+      m.ph += 0.0055;
+      m.x += m.vx + Math.sin(m.ph) * 0.05;
+      m.y += m.vy;
+      if (m.y < -12) { m.y = H + 12; m.x = Math.random() * W; }
+      const a = 0.16 + 0.22 * (0.5 + 0.5 * Math.sin(m.ph));
+      const g = ctx.createRadialGradient(m.x, m.y, 0, m.x, m.y, m.r * 4.2);
+      g.addColorStop(0, `rgba(254, 249, 195, ${a})`);
+      g.addColorStop(0.45, `rgba(251, 191, 36, ${a * 0.36})`);
+      g.addColorStop(1, 'rgba(251, 191, 36, 0)');
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(m.x, m.y, m.r * 4.2, 0, Math.PI * 2); ctx.fill();
+    }
+    requestAnimationFrame(tick);
+  }
+  tick();
+})();
+</script>
+
+<style>@media (max-width:480px){ h1, .hero-title, .opening-title { font-size: clamp(19px, 5.2vw, 26px) !important; } }</style>
+<div style="position:fixed;left:8px;bottom:8px;z-index:99999;display:flex;gap:6px;align-items:center;font-family:'Microsoft JhengHei',sans-serif;">
+  <a href="index.html" style="text-decoration:none;padding:6px 11px;border-radius:999px;background:rgba(24,16,10,0.92);color:#FDE68A;border:1px solid rgba(253,230,138,0.35);font-size:12px;font-weight:700;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,0.65);">📜 版本館（v2.5 深夜心靈電台原版）</a>
+  <a href="../index.html?v=6" style="text-decoration:none;padding:6px 11px;border-radius:999px;background:rgba(68,45,25,0.94);color:#FFFBEB;border:1px solid rgba(253,230,138,0.45);font-size:12px;font-weight:700;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,0.65);">回 v6 主版 ▸</a>
+</div>
+
+</body>
+</html>

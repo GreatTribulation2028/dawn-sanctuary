@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>曙光聖殿・無界破曉沉浸體驗（心理學 0.1Hz 舒心慢呼吸・零閃穩定版）</title>
+<style>
+  :root {
+    --bg-deep: #120C07;
+    --cream-gold: #FEF08A;     /* 高明度暖奶金：取代暗橙字，杜絕與金麥田撞色 */
+    --warm-gold: #FBBF24;
+    --emerald-soft: #6EE7B7;
+    --ivory-pure: #FFFDF7;
+  }
+  * {
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  html, body {
+    margin: 0; padding: 0; width: 100%; min-height: 100vh;
+    background: radial-gradient(ellipse 125% 95% at 50% 18%, #26190F 0%, #150E09 60%, #0C0805 100%);
+    color: var(--ivory-pure);
+    font-family: "Microsoft JhengHei", "PingFang HK", "Noto Sans TC", sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ==================== 心理學四層視覺架構 ====================
+     L0 天地安定層 (z=2)  : 16秒 (0.0625Hz) 極微幅 <=1.2% 慢呼吸，1280px 超清靜圖，零閃爍、零壓迫感
+     L1 晨曦暖光層 (z=6)  : 18秒極慢柔光，置於所有文字底下，絕不干擾字體穩定度
+     L2 陪伴共振層 (z=14) : 10秒 (0.10Hz HRV 心率變異度副交感共振週期) 僅 3px 輕柔起伏
+     L3 多巴胺微回饋與清晰文字層 (z=24) : 100% 靜態零抖動文字＋深焙茶色柔雲托底＋輕觸暖金漣漪回饋
+  ============================================================= */
+
+  .god-rays {
+    position: fixed; inset: -15%; pointer-events: none; z-index: 4;
+    background:
+      conic-gradient(from 206deg at 52% -10%,
+        transparent 0deg,
+        rgba(254, 240, 138, 0.08) 16deg,
+        transparent 34deg,
+        rgba(251, 191, 36, 0.07) 50deg,
+        transparent 72deg);
+    filter: blur(34px);
+    animation: rayCalm 18s ease-in-out infinite alternate;
+  }
+  @keyframes rayCalm {
+    0%   { opacity: 0.72; transform: rotate(-1deg); }
+    100% { opacity: 0.96; transform: rotate(1deg); }
+  }
+
+  /* 晨露微粒退居文字層之下 (z-index: 10)，速度放慢 70%，絕不閃爍遮字 */
+  #dewCanvas {
+    position: fixed; inset: 0; width: 100vw; height: 100vh;
+    pointer-events: none; z-index: 10;
+  }
+
+  /* 多巴胺溫柔水波漣漪容器（點擊任意處或夥伴時綻放柔和金光圈） */
+  #rippleLayer {
+    position: fixed; inset: 0; pointer-events: none; z-index: 40; overflow: hidden;
+  }
+  .dopamine-ripple {
+    position: absolute; border-radius: 50%;
+    transform: translate(-50%, -50%) scale(0.2);
+    width: 150px; height: 150px;
+    background: radial-gradient(circle, rgba(254,240,138,0.45) 0%, rgba(245,158,11,0.18) 45%, transparent 72%);
+    animation: rippleBloom 1.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  @keyframes rippleBloom {
+    0%   { opacity: 0.95; transform: translate(-50%, -50%) scale(0.18); }
+    100% { opacity: 0;    transform: translate(-50%, -50%) scale(2.1); }
+  }
+  .dopamine-float-tag {
+    position: absolute; transform: translate(-50%, -50%);
+    font-size: 14px; font-weight: 700; letter-spacing: 0.12em;
+    color: var(--cream-gold);
+    text-shadow: 0 2px 8px rgba(0,0,0,0.95), 0 0 16px rgba(245,158,11,0.6);
+    white-space: nowrap;
+    animation: floatUpCalm 1.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  @keyframes floatUpCalm {
+    0%   { opacity: 0; transform: translate(-50%, 0px); }
+    20%  { opacity: 1; }
+    100% { opacity: 0; transform: translate(-50%, -44px); }
+  }
+
+  /* 右上角無框溫柔微獎勵計數（正向多巴胺累積錨點，零壓迫） */
+  .gentle-dew-counter {
+    position: fixed; top: 22px; right: 28px; z-index: 32;
+    padding: 12px 24px;
+    background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(16, 10, 6, 0.82) 0%, rgba(16, 10, 6, 0.45) 62%, transparent 98%);
+    font-size: 14px; font-weight: 600; letter-spacing: 0.12em;
+    color: var(--cream-gold);
+    text-shadow: 0 2px 8px #000;
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .gentle-dew-counter span { color: var(--emerald-soft); font-weight: 700; margin-left: 4px; }
+
+  /* ==================== 第一幕：無邊界 12 秒慢呼吸破曉開場 ==================== */
+  #introVeil {
+    position: fixed; inset: 0; z-index: 80;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: radial-gradient(circle at 50% 45%, #24170D 0%, #110B06 74%, #090604 100%);
+    transition: opacity 1.6s cubic-bezier(0.22, 1, 0.36, 1), visibility 1.6s;
+    cursor: pointer;
+  }
+  #introVeil.melted { opacity: 0; visibility: hidden; pointer-events: none; }
+
+  .intro-aura {
+    position: absolute; width: min(76vw, 760px); height: min(52vh, 460px);
+    background: radial-gradient(ellipse at center, rgba(245, 158, 11, 0.28) 0%, rgba(251, 146, 60, 0.09) 50%, transparent 76%);
+    filter: blur(44px);
+  }
+  .intro-vision-wrap {
+    position: relative; width: min(84vw, 800px); aspect-ratio: 16 / 9;
+    /* 12 秒極慢舒心呼吸，幅度僅 1%，零急促縮放 */
+    animation: slowSanctuaryBreath 12s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+  @keyframes slowSanctuaryBreath {
+    0%   { transform: translate3d(0, 3px, 0) scale(0.994); }
+    100% { transform: translate3d(0, -3px, 0) scale(1.006); }
+  }
+  .intro-vision-img {
+    width: 100%; height: 100%; object-fit: cover;
+    -webkit-mask-image: radial-gradient(ellipse 50% 49% at 50% 50%, #000 36%, rgba(0,0,0,0.74) 58%, rgba(0,0,0,0.20) 78%, transparent 96%);
+    mask-image: radial-gradient(ellipse 50% 49% at 50% 50%, #000 36%, rgba(0,0,0,0.74) 58%, rgba(0,0,0,0.20) 78%, transparent 96%);
+    transition: opacity 1.1s ease;
+  }
+  .intro-whisper {
+    position: relative; margin-top: -12px; text-align: center; z-index: 2;
+    padding: 18px 36px;
+    background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(14, 9, 5, 0.78) 0%, rgba(14, 9, 5, 0.35) 62%, transparent 98%);
+  }
+  .intro-whisper h1 {
+    font-family: "PMingLiU", "Noto Serif TC", serif;
+    font-size: clamp(24px, 3.8vw, 36px); font-weight: 600; letter-spacing: 0.18em;
+    color: var(--cream-gold); margin: 0 0 12px 0;
+    text-shadow: 0 3px 16px #000;
+  }
+  .intro-whisper p {
+    font-size: clamp(15px, 1.8vw, 17px); letter-spacing: 0.10em; line-height: 1.75;
+    color: var(--ivory-pure); margin: 0 0 20px 0;
+    text-shadow: 0 2px 12px #000;
+  }
+  .intro-switcher-dots {
+    display: flex; gap: 16px; justify-content: center; align-items: center; margin-bottom: 16px;
+  }
+  .dew-pill {
+    background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(245, 158, 11, 0.34) 0%, rgba(245, 158, 11, 0.10) 58%, transparent 96%);
+    border: none; color: var(--cream-gold); padding: 11px 24px; font-size: 14px; font-weight: 600;
+    letter-spacing: 0.14em; cursor: pointer;
+    text-shadow: 0 2px 8px #000;
+    transition: transform 0.4s ease, color 0.4s ease;
+  }
+  .dew-pill:hover, .dew-pill.active { color: #FFF; transform: translateY(-2px) scale(1.05); }
+  .enter-ripple {
+    font-size: 15px; font-weight: 600; letter-spacing: 0.22em; color: var(--emerald-soft);
+    text-shadow: 0 2px 12px #000;
+    animation: calmPrompt 4s ease-in-out infinite alternate;
+  }
+  @keyframes calmPrompt {
+    0%   { opacity: 0.72; }
+    100% { opacity: 1.0; }
+  }
+
+  /* ==================== 第二幕：零閃穩定・四層立體景深聖殿主舞台 ==================== */
+  #sanctuaryWorld {
+    position: relative; width: 100vw; min-height: 100vh;
+    overflow: hidden;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .stage-viewport {
+    position: relative; width: 100%; height: calc(100vh - 148px); min-height: 520px;
+  }
+
+  /* L0 遠景天地：1280px 超清靜圖 + 16 秒極慢 1.1% 微呼吸（徹底消除快速放大縮小壓迫與閃爍！） */
+  .horizon-layer {
+    position: absolute; inset: -3% -4%;
+    z-index: 2; pointer-events: none;
+    will-change: transform;
+  }
+  .horizon-breath-inner {
+    width: 100%; height: 100%;
+    animation: horizonCalm16s 16s ease-in-out infinite alternate;
+  }
+  @keyframes horizonCalm16s {
+    0%   { transform: scale(1.000); }
+    100% { transform: scale(1.012); }
+  }
+  #activeEraImg {
+    width: 100%; height: 100%; object-fit: cover;
+    -webkit-mask-image: radial-gradient(ellipse 64% 58% at 50% 47%, #000 44%, rgba(0,0,0,0.78) 68%, rgba(0,0,0,0.18) 87%, transparent 99%);
+    mask-image: radial-gradient(ellipse 64% 58% at 50% 47%, #000 44%, rgba(0,0,0,0.78) 68%, rgba(0,0,0,0.18) 87%, transparent 99%);
+    transition: opacity 0.85s ease;
+  }
+
+  /* 左上紀元標題與詩意短句：深焙柔雲托底＋高明度奶金＋手工詩意斷句，100% 穩定零閃爍 */
+  .floating-era-title {
+    position: absolute; top: 3.5vh; left: 4.5vw; z-index: 24;
+    padding: 26px 38px 28px 34px;
+    background: radial-gradient(ellipse 50% 50% at 46% 50%, rgba(15, 9, 5, 0.86) 0%, rgba(15, 9, 5, 0.62) 55%, rgba(15, 9, 5, 0.18) 80%, transparent 98%);
+    pointer-events: none;
+  }
+  .floating-era-title .era-tag {
+    font-size: 13px; font-weight: 700; letter-spacing: 0.22em;
+    color: var(--emerald-soft);
+    text-shadow: 0 2px 8px #000;
+    display: block; margin-bottom: 6px;
+  }
+  .floating-era-title h2 {
+    font-family: "PMingLiU", "Noto Serif TC", serif;
+    margin: 0; font-size: clamp(26px, 3.1vw, 38px); font-weight: 700;
+    color: var(--cream-gold); letter-spacing: 0.12em;
+    text-shadow: 0 3px 14px #000, 0 1px 3px #000;
+  }
+  .floating-era-title p {
+    margin: 10px 0 0 0; font-size: 15px; font-weight: 500;
+    color: var(--ivory-pure);
+    line-height: 1.85; letter-spacing: 0.05em;
+    text-shadow: 0 2px 10px #000, 0 1px 3px #000;
+  }
+
+  /* L2 中景同行夥伴：10 秒 (0.1Hz HRV 副交感共振頻率) 僅 3.5px 溫柔起伏，超清靜圖零閃動 */
+  .companion-3d-anchor {
+    position: absolute; right: 6.5vw; bottom: 8vh;
+    width: clamp(235px, 24vw, 355px); aspect-ratio: 3 / 4;
+    z-index: 18; cursor: pointer;
+    will-change: transform;
+  }
+  .companion-hrv-breath {
+    width: 100%; height: 100%; position: relative;
+    animation: hrvResonance10s 5s ease-in-out infinite alternate; /* 往返共 10 秒 = 0.10 Hz HRV 共振 */
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes hrvResonance10s {
+    0%   { transform: translate3d(0, 2px, 0); }
+    100% { transform: translate3d(0, -3px, 0); }
+  }
+  .companion-3d-anchor:hover .companion-hrv-breath {
+    transform: translate3d(0, -7px, 0) scale(1.025);
+  }
+  .companion-halo {
+    position: absolute; inset: 10% 8%;
+    background: radial-gradient(ellipse at 50% 45%, rgba(254, 240, 138, 0.34) 0%, rgba(245, 158, 11, 0.12) 54%, transparent 78%);
+    filter: blur(28px); z-index: -1;
+  }
+  #activeHeroImg {
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: 50% 10%;
+    -webkit-mask-image: radial-gradient(ellipse 46% 47% at 50% 47%, #000 38%, rgba(0,0,0,0.80) 58%, rgba(0,0,0,0.22) 77%, transparent 95%);
+    mask-image: radial-gradient(ellipse 46% 47% at 50% 47%, #000 38%, rgba(0,0,0,0.80) 58%, rgba(0,0,0,0.22) 77%, transparent 95%);
+    transition: opacity 0.55s ease;
+  }
+
+  /* 漂浮共情安慰話語：深焙暖茶柔雲高對比托底（WCAG AAA >10:1）＋高明度奶金名牌＋手工詩意斷句！ */
+  .comfort-air-whisper {
+    position: absolute;
+    right: calc(6.5vw + clamp(215px, 22vw, 325px));
+    bottom: 20vh;
+    min-width: 320px; max-width: 440px;
+    z-index: 25; pointer-events: none;
+    /* 中心 0->56% 濃郁深焙茶色確保疊在金麥田上依然 100% 清晰，外圍 56%->98% 無框柔邊消融 */
+    background: radial-gradient(ellipse 50% 50% at 50% 50%,
+      rgba(16, 10, 6, 0.92) 0%,
+      rgba(16, 10, 6, 0.84) 48%,
+      rgba(16, 10, 6, 0.46) 70%,
+      transparent 97%);
+    padding: 36px 46px;
+    transition: opacity 0.55s ease, transform 0.55s ease;
+  }
+  .comfort-air-whisper .who {
+    font-size: 15px; font-weight: 700;
+    color: var(--cream-gold);
+    letter-spacing: 0.15em; margin-bottom: 10px;
+    text-shadow: 0 2px 6px #000, 0 0 12px rgba(0,0,0,0.95);
+  }
+  .comfort-air-whisper .who::before {
+    content: "✦ "; color: var(--emerald-soft);
+  }
+  .comfort-air-whisper .line {
+    font-size: 16.5px; font-weight: 500;
+    line-height: 1.9; letter-spacing: 0.04em;
+    color: var(--ivory-pure);
+    text-shadow: 0 2px 8px #000, 0 1px 3px #000;
+  }
+
+  /* 近景聖經萌寵：10 秒慢呼吸＋雙行置中工整名牌（零括號孤字斷行！） */
+  .pet-3d-anchor {
+    position: absolute; left: 6.5vw; bottom: 9vh;
+    width: clamp(165px, 16.5vw, 235px);
+    z-index: 20; cursor: pointer;
+    will-change: transform;
+  }
+  .pet-img-box {
+    width: 100%; aspect-ratio: 1 / 1; position: relative;
+    animation: hrvResonance10s 5.4s ease-in-out infinite alternate;
+    transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .pet-3d-anchor:hover .pet-img-box {
+    transform: translate3d(0, -6px, 0) scale(1.04);
+  }
+  .pet-halo {
+    position: absolute; inset: 6%;
+    background: radial-gradient(circle, rgba(110, 231, 183, 0.24) 0%, rgba(245, 158, 11, 0.12) 56%, transparent 78%);
+    filter: blur(20px); z-index: -1;
+  }
+  #activePetImg {
+    width: 100%; height: 100%; object-fit: cover;
+    -webkit-mask-image: radial-gradient(ellipse 46% 46% at 50% 49%, #000 36%, rgba(0,0,0,0.75) 58%, rgba(0,0,0,0.16) 78%, transparent 95%);
+    mask-image: radial-gradient(ellipse 46% 46% at 50% 49%, #000 36%, rgba(0,0,0,0.75) 58%, rgba(0,0,0,0.16) 78%, transparent 95%);
+    transition: opacity 0.5s ease;
+  }
+  .pet-caption {
+    margin-top: -4px; padding: 12px 18px;
+    text-align: center;
+    background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(15, 9, 5, 0.86) 0%, rgba(15, 9, 5, 0.52) 58%, transparent 96%);
+  }
+  .pet-caption .pet-main {
+    display: block; font-size: 14.5px; font-weight: 700;
+    color: var(--cream-gold); letter-spacing: 0.12em;
+    text-shadow: 0 2px 6px #000;
+    white-space: nowrap;
+  }
+  .pet-caption .pet-sub {
+    display: block; font-size: 12.5px; font-weight: 500;
+    color: rgba(255, 253, 247, 0.88); letter-spacing: 0.08em; margin-top: 3px;
+    text-shadow: 0 2px 6px #000;
+    white-space: nowrap;
+  }
+
+  /* ==================== 底部無框星軌溪石導航與圓融光球召喚 ==================== */
+  .floating-controls-mist {
+    position: relative; z-index: 26;
+    padding: 16px 4vw 34px;
+    background: radial-gradient(ellipse 78% 58% at 50% 55%, rgba(14, 9, 5, 0.82) 0%, rgba(14, 9, 5, 0.35) 64%, transparent 98%);
+    display: flex; flex-direction: column; align-items: center; gap: 14px;
+  }
+  .era-stepping-stones {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 16px;
+  }
+  .stone-node {
+    background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(245, 158, 11, 0.20) 0%, transparent 92%);
+    border: none; color: rgba(255, 251, 235, 0.86);
+    padding: 9px 16px; font-size: 13.5px; font-weight: 600; letter-spacing: 0.10em;
+    cursor: pointer; white-space: nowrap;
+    text-shadow: 0 2px 8px #000;
+    transition: transform 0.35s ease, color 0.35s ease;
+  }
+  .stone-node::before { content: "✦ "; color: var(--warm-gold); opacity: 0.75; }
+  .stone-node:hover, .stone-node.active {
+    color: #FFF; transform: translateY(-2px) scale(1.05);
+    background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(245, 158, 11, 0.52) 0%, rgba(251, 146, 60, 0.18) 58%, transparent 95%);
+  }
+  .stone-node.active::before { color: var(--emerald-soft); opacity: 1; }
+
+  .halo-summon-row {
+    display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px;
+  }
+  .halo-orb {
+    width: 50px; height: 50px; padding: 0; border: none; background: transparent;
+    cursor: pointer; position: relative;
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.35s ease;
+  }
+  .halo-orb img {
+    width: 100%; height: 100%; object-fit: cover; object-position: 50% 14%;
+    -webkit-mask-image: radial-gradient(circle closest-side at 50% 50%, #000 52%, rgba(0,0,0,0.58) 78%, transparent 100%);
+    mask-image: radial-gradient(circle closest-side at 50% 50%, #000 52%, rgba(0,0,0,0.58) 78%, transparent 100%);
+  }
+  .halo-orb:hover, .halo-orb.active {
+    transform: translateY(-4px) scale(1.18);
+    filter: drop-shadow(0 0 12px rgba(254, 240, 138, 0.90));
+  }
+  .orb-divider {
+    width: 24px; height: 1px;
+    background: radial-gradient(circle, rgba(254,240,138,0.55), transparent);
+  }
+
+  /* ==================== 第三幕：無框雲海立體懸浮長卷（超清靜態無閃版＋柔和滑鼠傾斜） ==================== */
+  .cloud-scroll-sanctuary {
+    position: relative; z-index: 16;
+    padding: 50px 6vw 110px;
+    max-width: 1440px; margin: 0 auto;
+  }
+  .cloud-section-heading {
+    text-align: center; margin: 48px 0 44px;
+  }
+  .cloud-section-heading h3 {
+    font-family: "PMingLiU", "Noto Serif TC", serif;
+    font-size: clamp(22px, 2.5vw, 31px); color: var(--cream-gold);
+    font-weight: 700; letter-spacing: 0.16em; margin: 0 0 10px;
+    text-shadow: 0 3px 16px #000;
+  }
+  .cloud-section-heading p {
+    font-size: 14.5px; color: rgba(255, 253, 247, 0.82); letter-spacing: 0.08em; margin: 0;
+    text-shadow: 0 2px 10px #000;
+  }
+  .organic-river-flow {
+    display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+    gap: 52px 46px;
+  }
+  .floating-vision {
+    position: relative;
+    width: clamp(300px, 42vw, 510px);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    cursor: pointer;
+  }
+  .floating-vision.tall-vision { width: clamp(210px, 20vw, 270px); }
+  .floating-vision:nth-child(even) { margin-top: 34px; }
+  .floating-vision .back-glow {
+    position: absolute; inset: 12%;
+    background: radial-gradient(ellipse at center, rgba(245, 158, 11, 0.24) 0%, rgba(52, 211, 153, 0.07) 54%, transparent 78%);
+    filter: blur(26px); z-index: -1;
+  }
+  .floating-vision img {
+    width: 100%; display: block;
+    object-fit: cover; object-position: 50% 10%;
+    -webkit-mask-image: radial-gradient(ellipse 48% 47% at 50% 50%, #000 38%, rgba(0,0,0,0.76) 60%, rgba(0,0,0,0.18) 80%, transparent 96%);
+    mask-image: radial-gradient(ellipse 48% 47% at 50% 50%, #000 38%, rgba(0,0,0,0.76) 60%, rgba(0,0,0,0.18) 80%, transparent 96%);
+  }
+  .floating-vision.tabletop-3d img {
+    transform: perspective(950px) rotateX(13deg) rotateZ(-1.5deg);
+  }
+  .floating-vision .vision-poetic-label {
+    text-align: center; margin-top: -2px; padding: 8px 16px;
+    background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(15, 9, 5, 0.78) 0%, transparent 94%);
+    font-size: 15px; font-weight: 600; letter-spacing: 0.12em; color: var(--cream-gold);
+    text-shadow: 0 2px 10px #000;
+  }
+
+  @media (max-width: 900px) {
+    .comfort-air-whisper {
+      right: 5vw; left: 5vw; bottom: 43vh; min-width: 0; max-width: none; text-align: center;
+    }
+    .companion-3d-anchor { right: 4vw; width: 44vw; bottom: 11vh; }
+    .pet-3d-anchor { left: 4vw; width: 34vw; bottom: 11vh; }
+    .floating-vision:nth-child(even) { margin-top: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="god-rays"></div>
+<canvas id="dewCanvas"></canvas>
+<div id="rippleLayer"></div>
+<div class="gentle-dew-counter" id="dewCounter">✦ 晨曦暖露 <span id="dewCountVal">12</span></div>
+
+<!-- ==================== 第一幕：12 秒極慢舒心破曉開場 ==================== -->
+<section id="introVeil" onclick="enterSanctuary(event)">
+  <div class="intro-aura"></div>
+  <div class="intro-vision-wrap">
+    <img id="introMainImg" class="intro-vision-img" src="../assets/img/intro_01_morning_dew_sprout.webp" alt="晨露破曉">
+  </div>
+  <div class="intro-whisper">
+    <h1>廢墟裡，用思考點亮微光</h1>
+    <p id="introSubLine">第一滴晨露落下嘅時候，<br>乾渴嘅焦土，就已經開始靜靜甦醒。</p>
+    <div class="intro-switcher-dots" onclick="event.stopPropagation()">
+      <button class="dew-pill active" onclick="switchIntro(0, this, event)">晨露破曉</button>
+      <button class="dew-pill" onclick="switchIntro(1, this, event)">木琴麻雀</button>
+      <button class="dew-pill" onclick="switchIntro(2, this, event)">古卷微光</button>
+    </div>
+    <div class="enter-ripple">輕觸晨光 ・ 步入無界聖殿</div>
+  </div>
+</section>
+
+<!-- ==================== 第二幕：零閃穩定・四層心理學慢呼吸聖殿舞台 ==================== -->
+<main id="sanctuaryWorld">
+  <div class="stage-viewport" id="stageViewport">
+    <!-- L0 遠景天地（1280px 超清靜圖＋16秒極慢 1.2% 微呼吸，徹底消除急促縮放與閃爍） -->
+    <div class="horizon-layer" id="parallaxHorizon">
+      <div class="horizon-breath-inner">
+        <img id="activeEraImg" src="../assets/img/era1_genesis_spring_village.webp" alt="當前聖經紀元天地">
+      </div>
+    </div>
+
+    <!-- 左上漂浮紀元詩題（深焙柔雲高對比托底＋手工詩意斷句） -->
+    <div class="floating-era-title" id="parallaxTitle">
+      <span class="era-tag" id="eraTagTxt">紀元 I ・ 創世晨光</span>
+      <h2 id="eraTitleTxt">晨曦泉源村落</h2>
+      <p id="eraDescTxt">石拱湧出第一道活水清泉，<br>橄欖嫩枝與麥穗在微風中慢慢呼吸。<br>輕觸身旁嘅夥伴或小綿羊，收下今日嘅安慰。</p>
+    </div>
+
+    <!-- 漂浮共情安慰話語（濃郁深焙茶色柔雲托底・高明度奶金名牌・零孤字手工詩意斷句） -->
+    <div class="comfort-air-whisper" id="comfortWhisper">
+      <div class="who" id="comfortWho">林曦 ・ 心靈建築師</div>
+      <div class="line" id="comfortLine">「今日砌唔到一堵牆唔緊要，<br>　我哋淨係放好呢一塊磚就夠。<br>　坐低抖下，風吹唔入嚟。」</div>
+    </div>
+
+    <!-- L2 中景同行夥伴（10秒 0.1Hz HRV 副交感慢呼吸・零閃超清立繪） -->
+    <div class="companion-3d-anchor" id="parallaxHero" onclick="speakNextComfort(event)" title="輕觸夥伴聽共情安慰">
+      <div class="companion-hrv-breath">
+        <div class="companion-halo"></div>
+        <img id="activeHeroImg" src="../assets/img/hero_v2_H01_linxi.webp" alt="同行夥伴">
+      </div>
+    </div>
+
+    <!-- L2 近景聖經溫馴萌寵（雙行工整名牌，零括號孤字斷行） -->
+    <div class="pet-3d-anchor" id="parallaxPet" onclick="petBounceComfort(event)" title="輕撫萌寵">
+      <div class="pet-img-box">
+        <div class="pet-halo"></div>
+        <img id="activePetImg" src="../assets/img/pet_01_lamb_snowball.webp" alt="同行萌寵">
+      </div>
+      <div class="pet-caption">
+        <span class="pet-main" id="activePetName">小綿羊 ・ 雪球</span>
+        <span class="pet-sub">全自動牧養 ・ 溫柔同行中</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 底部無框星軌溪石導航與圓融光球召喚 -->
+  <nav class="floating-controls-mist">
+    <div class="era-stepping-stones" id="eraStones"></div>
+    <div class="halo-summon-row" id="summonOrbs"></div>
+  </nav>
+</main>
+
+<!-- ==================== 第三幕：無框雲海立體懸浮長卷 ==================== -->
+<section class="cloud-scroll-sanctuary" id="cloudScroll">
+  <div class="cloud-section-heading">
+    <h3>漫步七大紀元 ・ 無界天地長卷</h3>
+    <p>每一幅天地與莊園皆以柔邊融於晨霧，滑鼠輕移即可感受柔和立體景深</p>
+  </div>
+  <div class="organic-river-flow" id="flowWorlds"></div>
+
+  <div class="cloud-section-heading">
+    <h3>八大同行夥伴 ・ 溫柔守望光影</h3>
+    <p>輕觸任意夥伴，即回到主舞台與你並肩同行並傾訴安慰</p>
+  </div>
+  <div class="organic-river-flow" id="flowHeroes"></div>
+
+  <div class="cloud-section-heading">
+    <h3>五大聖經萌寵 ＆ 3D 懸浮胡桃木琥珀台</h3>
+    <p>缺席永不餓死嘅全自動牧養萌寵，以及無倒數壓力嘅胡桃木琥珀棋盤</p>
+  </div>
+  <div class="organic-river-flow" id="flowPetsAndBoard"></div>
+</section>
+
+<script>
+/* 全劇本人工廣東話詩意呼吸斷句（零拆雙字詞、零 1-2 字孤字尾！） */
+const INTROS = [
+  {
+    src: "../assets/img/intro_01_morning_dew_sprout.webp",
+    sub: "第一滴晨露落下嘅時候，<br>乾渴嘅焦土，就已經開始靜靜甦醒。"
+  },
+  {
+    src: "../assets/img/intro_08_sparrow_wooden_harp.webp",
+    sub: "凌晨未瞓得著唔緊要，<br>木豎琴同小麻雀，靜靜陪你等天光。"
+  },
+  {
+    src: "../assets/img/intro_12_ancient_scroll_glow.webp",
+    sub: "千年古卷記住咗每一滴眼淚，<br>你今日受過嘅苦，從來冇被忘記。"
+  }
+];
+
+const ERAS = [
+  {
+    tag: "七大紀元 ・ 古卷總覽",
+    name: "聖經七紀元宏大版圖",
+    src: "../assets/img/world_atlas_7eras.webp",
+    desc: "由左下晨曦泉源村出發，走過甘露綠洲與橄欖山石城，<br>經微光守望鎮、靜海漁港與守望要塞，<br>直達右上水晶河畔嘅永恆曙光聖城。"
+  },
+  {
+    tag: "紀元 I ・ 創世晨光",
+    name: "晨曦泉源村落",
+    src: "../assets/img/era1_genesis_spring_village.webp",
+    desc: "石拱湧出第一道活水清泉，<br>橄欖嫩枝與麥穗在微風中慢慢呼吸。<br>輕觸身旁嘅夥伴或小綿羊，收下今日嘅安慰。"
+  },
+  {
+    tag: "紀元 II ・ 曠野同行",
+    name: "甘露綠洲營鎮",
+    src: "../assets/img/era2_manna_oasis_camp.webp",
+    desc: "乾旱曠野中心湧出翡翠清泉與晨露嗎哪，<br>皂莢木營帳旁邊，時刻燃起不滅嘅同行暖火。"
+  },
+  {
+    tag: "紀元 III ・ 詩歌安息",
+    name: "橄欖山石城",
+    src: "../assets/img/era3_olive_citadel_city.webp",
+    desc: "暖白石砌山城佇立喺翠綠橄欖林間，<br>木豎琴工坊露台，隨風飄來大衛清心嘅琴音。"
+  },
+  {
+    tag: "紀元 IV ・ 黑夜守望",
+    name: "微光守望鎮",
+    src: "../assets/img/era4_watchtower_myrrh_town.webp",
+    desc: "暖琥珀燈塔在暮色迷霧中點亮歸途，<br>街角沒藥醫館窗內，透出醫治裹傷嘅溫潤金光。"
+  },
+  {
+    tag: "紀元 V ・ 平靜風浪",
+    name: "靜海漁港恩典城",
+    src: "../assets/img/era5_galilee_grace_harbor.webp",
+    desc: "晨光溫柔鋪滿平靜湖面，木漁舟安穩靠岸，<br>碼頭石階擺滿新鮮無花果與五餅豐盛市集。"
+  },
+  {
+    tag: "紀元 VI ・ 警醒得勝",
+    name: "守望聖殿要塞",
+    src: "../assets/img/era6_sanctuary_fortress_abyss.webp",
+    desc: "暖金火炬城牆堅立喺破雲曙光之下，<br>安穩而堅定地，為你擋住遠方深淵嘅迷霧。"
+  },
+  {
+    tag: "紀元 VII ・ 新天新地",
+    name: "永恆曙光聖城",
+    src: "../assets/img/era7_eternal_dawn_holy_city.webp",
+    desc: "清澈生命水晶河貫穿聖城大道，兩岸十二果樹按月結實，<br>白鴿飛越十二寶石暖彩拱門，再無眼淚與嘆息。"
+  },
+  {
+    tag: "微觀層 T10 ・ 12×12 滿階擴張",
+    name: "聖經植物與心靈放牧大莊園",
+    src: "../assets/img/homestead_t10_grand_estate.webp",
+    desc: "由廢墟一角 3×3 小花圃肉眼可見向外拉闊，<br>長成木風車、暖光溫室、十二聖果梯田與溪畔牧羊草坡。"
+  }
+];
+
+const HEROES = [
+  {
+    code: "H01", name: "林曦 ・ 心靈建築師",
+    src: "../assets/img/hero_v2_H01_linxi.webp",
+    lines: [
+      "「今日砌唔到一堵牆唔緊要，<br>　我哋淨係放好呢一塊磚就夠。<br>　坐低抖下，風吹唔入嚟。」",
+      "「你冇輸，你只係行到好攰。<br>　棟屋就算塌過，<br>　唔代表你唔值得再有一個家。」"
+    ]
+  },
+  {
+    code: "H02", name: "瑟芙 ・ 靈魂樂師",
+    src: "../assets/img/hero_v2_H02_sefu.webp",
+    lines: [
+      "「凌晨三點仲未瞓得著？<br>　唔使逼自己即刻好返，<br>　聽完呢段輕琴聲，我陪你等天光。」",
+      "「喊出嚟從來都唔係軟弱，<br>　係你個心，終於肯放低啲重擔。」"
+    ]
+  },
+  {
+    code: "H03", name: "羅恩 ・ 生命守望者",
+    src: "../assets/img/hero_v2_H03_luoen.webp",
+    lines: [
+      "「辛苦你一個人頂咗咁耐。<br>　今日唔使再硬撐，<br>　呢段路我企前面，你行後面抖啖氣。」",
+      "「蝕咗嘅時間同心血係好痛，<br>　但只要條命仲喺、個心未死，<br>　就一定仲有翻身嘅一日。」"
+    ]
+  },
+  {
+    code: "H04", name: "艾妲 ・ 大賢者婆婆",
+    src: "../assets/img/hero_v2_H04_aida.webp",
+    lines: [
+      "「返嚟啦？坐低飲啖熱茶先，<br>　唔使急住怪自己做得唔夠好。<br>　你今日肯行入嚟，已經好叻。」",
+      "「呢卷古羊皮卷記住咗幾千年嘅眼淚，<br>　細路，你今日受嘅苦，從來冇被忘記。」"
+    ]
+  },
+  {
+    code: "H05", name: "恩雅 ・ 光之沒藥師",
+    src: "../assets/img/hero_v2_H05_enya.webp",
+    lines: [
+      "「冇人睇見嘅內傷係最痛嘅，<br>　我幫你敷少少暖沒藥香膏，<br>　今日唔好再責怪自己喇。」",
+      "「就算塊地以前寸草不生，<br>　只要肯慢慢淋水淨化，<br>　總有一日會開返花。」"
+    ]
+  },
+  {
+    code: "H06", name: "祁洛 ・ 心之護航員",
+    src: "../assets/img/hero_v2_H06_qiluo.webp",
+    lines: [
+      "「個腦太亂唔知點算好？<br>　我同你一齊刪走晒啲雜音，<br>　今日淨係做眼前呢一件細事。」",
+      "「你並冇迷路，只係前面霧太大。<br>　跟住我盞暖燈，行慢啲都唔會甩隊。」"
+    ]
+  },
+  {
+    code: "H07", name: "阿拾 ・ 廢墟聚光者",
+    src: "../assets/img/hero_v2_H07_ashi.webp",
+    lines: [
+      "「每日靜靜執起一粒微光，<br>　半年之後回頭望，<br>　原來身後已經係一片星海。」",
+      "「你手頭上剩低嘅一切唔係垃圾，<br>　全部都係重新開始嘅本錢。」"
+    ]
+  },
+  {
+    code: "H08", name: "晏川 ・ 破碎重生者",
+    src: "../assets/img/hero_v2_H08_yanchuan.webp",
+    lines: [
+      "「千祈唔好同自己講太遲。<br>　我由比呢度更黑嘅谷底爬返出嚟，<br>　你今日肯伸手，就一定仲有得救。」",
+      "「過去嘅疤痕唔係羞恥，<br>　係證明你冇俾黑夜吞噬嘅印記。<br>　行啦，我陪你重新嚟過。」"
+    ]
+  }
+];
+
+const PETS = [
+  {
+    name: "小綿羊 ・ 雪球",
+    src: "../assets/img/pet_01_lamb_snowball.webp",
+    msg: "「雪球搖響古銅小羊鈴，<br>　軟綿綿咁挨住你腳邊，送來一團暖意。」"
+  },
+  {
+    name: "橄欖白鴿 ・ 平安",
+    src: "../assets/img/pet_02_dove_peace.webp",
+    msg: "「白鴿平安銜住帶晨露嘅嫩橄欖枝，<br>　安安靜靜咁停喺你掌心陪住你。」"
+  },
+  {
+    name: "曠野小鹿 ・ 晨蹄",
+    src: "../assets/img/pet_03_fawn_morning.webp",
+    msg: "「小鹿晨蹄眨住清澈溫馴嘅大眼，<br>　帶你去清泉溪邊，靜聽流水聲。」"
+  },
+  {
+    name: "守望小牧犬 ・ 忠信",
+    src: "../assets/img/pet_04_shepherd_dog_loyal.webp",
+    msg: "「小牧犬忠信開心地輕搖尾巴，<br>　今晚坐喺門口，幫你守住一夜安睡。」"
+  },
+  {
+    name: "迦南小毛驢 ・ 溫良",
+    src: "../assets/img/pet_05_donkey_gentle.webp",
+    msg: "「小毛驢溫良背住無花果同麥穗木籃，<br>　陪你一步步慢慢行，絕唔催促你。」"
+  }
+];
+
+let curEra = 1, curHero = 0, curLine = 0, curPet = 0, dewPoints = 12;
+
+/* 多巴胺溫柔正向微回饋：指尖綻放暖金水波＋柔和清泉泛音＋暖露累積 */
+let audioCtx = null;
+function playGentleHarmonic(freq = 528) {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.035, audioCtx.currentTime + 0.08);
+    gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.4);
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.start(); osc.stop(audioCtx.currentTime + 1.45);
+  } catch (_) {}
+}
+
+function triggerDopamineRipple(ev, labelTxt = "✦ 晨曦暖露 +1", freq = 528) {
+  dewPoints += 1;
+  const counterEl = document.getElementById('dewCountVal');
+  if (counterEl) counterEl.textContent = dewPoints;
+  const pill = document.getElementById('dewCounter');
+  if (pill) {
+    pill.style.transform = 'scale(1.08)';
+    setTimeout(() => { pill.style.transform = 'scale(1)'; }, 320);
+  }
+  playGentleHarmonic(freq);
+
+  const x = (ev && ev.clientX) ? ev.clientX : window.innerWidth * 0.5;
+  const y = (ev && ev.clientY) ? ev.clientY : window.innerHeight * 0.5;
+  const layer = document.getElementById('rippleLayer');
+  const r = document.createElement('div');
+  r.className = 'dopamine-ripple';
+  r.style.left = x + 'px'; r.style.top = y + 'px';
+  layer.appendChild(r);
+
+  if (labelTxt) {
+    const t = document.createElement('div');
+    t.className = 'dopamine-float-tag';
+    t.style.left = x + 'px'; t.style.top = (y - 14) + 'px';
+    t.textContent = labelTxt;
+    layer.appendChild(t);
+    setTimeout(() => t.remove(), 1850);
+  }
+  setTimeout(() => r.remove(), 1400);
+}
+
+function switchIntro(idx, btn, ev) {
+  const im = document.getElementById('introMainImg');
+  im.style.opacity = '0.3';
+  setTimeout(() => {
+    im.src = INTROS[idx].src;
+    document.getElementById('introSubLine').innerHTML = INTROS[idx].sub;
+    im.style.opacity = '1';
+  }, 320);
+  document.querySelectorAll('.dew-pill').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  triggerDopamineRipple(ev, "✦ 靜賞晨光 +1", 440 + idx * 66);
+}
+
+function enterSanctuary(ev) {
+  document.getElementById('introVeil').classList.add('melted');
+  triggerDopamineRipple(ev, "✦ 步入聖殿 ・ 平安同在", 528);
+}
+
+function selectEra(idx, ev) {
+  curEra = idx;
+  const e = ERAS[idx];
+  const im = document.getElementById('activeEraImg');
+  im.style.opacity = '0.35';
+  setTimeout(() => {
+    im.src = e.src;
+    document.getElementById('eraTagTxt').textContent = e.tag;
+    document.getElementById('eraTitleTxt').textContent = e.name;
+    document.getElementById('eraDescTxt').innerHTML = e.desc;
+    im.style.opacity = '1';
+  }, 280);
+  document.querySelectorAll('.stone-node.era-btn').forEach((el, i) => el.classList.toggle('active', i === idx));
+  if (ev) triggerDopamineRipple(ev, "✦ 抵達 " + e.name, 495);
+}
+
+function selectHero(idx, ev) {
+  curHero = idx; curLine = 0;
+  const h = HEROES[idx];
+  const im = document.getElementById('activeHeroImg');
+  im.style.opacity = '0.3';
+  setTimeout(() => {
+    im.src = h.src;
+    document.getElementById('comfortWho').textContent = h.name;
+    document.getElementById('comfortLine').innerHTML = h.lines[0];
+    im.style.opacity = '1';
+  }, 240);
+  document.querySelectorAll('.hero-orb').forEach((el, i) => el.classList.toggle('active', i === idx));
+  if (ev) triggerDopamineRipple(ev, "✦ 同行夥伴 ・ " + h.name.split(' ')[0], 587);
+}
+
+function speakNextComfort(ev) {
+  const h = HEROES[curHero];
+  curLine = (curLine + 1) % h.lines.length;
+  const w = document.getElementById('comfortWhisper');
+  w.style.opacity = '0.25';
+  setTimeout(() => {
+    document.getElementById('comfortWho').textContent = h.name;
+    document.getElementById('comfortLine').innerHTML = h.lines[curLine];
+    w.style.opacity = '1';
+  }, 220);
+  triggerDopamineRipple(ev, "✦ 暖心傾聽 +1", 660);
+}
+
+function selectPet(idx, ev) {
+  curPet = idx;
+  const p = PETS[idx];
+  const im = document.getElementById('activePetImg');
+  im.style.opacity = '0.3';
+  setTimeout(() => {
+    im.src = p.src;
+    document.getElementById('activePetName').textContent = p.name;
+    document.getElementById('comfortWho').textContent = p.name + " ・ 溫柔依偎";
+    document.getElementById('comfortLine').innerHTML = p.msg;
+    im.style.opacity = '1';
+  }, 220);
+  document.querySelectorAll('.pet-orb').forEach((el, i) => el.classList.toggle('active', i === idx));
+  if (ev) triggerDopamineRipple(ev, "✦ 輕撫萌寵 +1", 698);
+}
+
+function petBounceComfort(ev) {
+  selectPet(curPet, ev);
+}
+
+(function initSanctuary() {
+  const stonesWrap = document.getElementById('eraStones');
+  ERAS.forEach((e, i) => {
+    const b = document.createElement('button');
+    b.className = 'stone-node era-btn' + (i === curEra ? ' active' : '');
+    b.textContent = e.name;
+    b.onclick = (ev) => selectEra(i, ev);
+    stonesWrap.appendChild(b);
+  });
+
+  const orbsWrap = document.getElementById('summonOrbs');
+  HEROES.forEach((h, i) => {
+    const b = document.createElement('button');
+    b.className = 'halo-orb hero-orb' + (i === curHero ? ' active' : '');
+    b.title = h.name;
+    b.innerHTML = `<img src="${h.src}" alt="${h.name}">`;
+    b.onclick = (ev) => selectHero(i, ev);
+    orbsWrap.appendChild(b);
+  });
+
+  const div = document.createElement('div');
+  div.className = 'orb-divider';
+  orbsWrap.appendChild(div);
+
+  PETS.forEach((p, i) => {
+    const b = document.createElement('button');
+    b.className = 'halo-orb pet-orb' + (i === curPet ? ' active' : '');
+    b.title = p.name;
+    b.innerHTML = `<img src="${p.src}" alt="${p.name}">`;
+    b.onclick = (ev) => selectPet(i, ev);
+    orbsWrap.appendChild(b);
+  });
+
+  const replayBtn = document.createElement('button');
+  replayBtn.className = 'stone-node';
+  replayBtn.textContent = '重溫破曉開場';
+  replayBtn.onclick = (ev) => {
+    document.getElementById('introVeil').classList.remove('melted');
+    triggerDopamineRipple(ev, "✦ 重回破曉晨光", 528);
+  };
+  orbsWrap.appendChild(replayBtn);
+
+  function addVision(containerId, src, label, extraCls, onClickFn) {
+    const wrap = document.getElementById(containerId);
+    const el = document.createElement('div');
+    el.className = 'floating-vision' + (extraCls ? ' ' + extraCls : '');
+    el.innerHTML = `<div class="back-glow"></div><img src="${src}" alt="${label}" loading="lazy"><div class="vision-poetic-label">${label}</div>`;
+    el.addEventListener('mousemove', (ev) => {
+      const r = el.getBoundingClientRect();
+      const nx = ((ev.clientX - r.left) / r.width - 0.5) * 2;
+      const ny = ((ev.clientY - r.top) / r.height - 0.5) * 2;
+      el.style.transform = `perspective(1000px) rotateY(${nx * 6}deg) rotateX(${-ny * 5}deg) translateY(-4px)`;
+    });
+    el.addEventListener('mouseleave', () => {
+      el.style.transform = 'perspective(1000px) rotateY(0deg) rotateX(0deg) translateY(0px)';
+    });
+    if (onClickFn) el.onclick = onClickFn;
+    wrap.appendChild(el);
+  }
+
+  ERAS.forEach((e, i) => addVision('flowWorlds', e.src, e.name, '', (ev) => { selectEra(i, ev); window.scrollTo({ top: 0, behavior: 'smooth' }); }));
+  HEROES.forEach((h, i) => addVision('flowHeroes', h.src, h.name, 'tall-vision', (ev) => { selectHero(i, ev); window.scrollTo({ top: 0, behavior: 'smooth' }); }));
+  PETS.forEach((p, i) => addVision('flowPetsAndBoard', p.src, p.name, 'tall-vision', (ev) => { selectPet(i, ev); window.scrollTo({ top: 0, behavior: 'smooth' }); }));
+  addVision('flowPetsAndBoard', '../assets/img/minigame_ui_walnut_amber_kit.webp', '13 款療癒小遊戲 ・ 3D 懸浮胡桃木琥珀台', 'tabletop-3d', (ev) => triggerDopamineRipple(ev, "✦ 零倒數無壓棋盤", 587));
+
+  /* 零閃爍 2D GPU 阻尼平移視差（只平移圖像層、絕不旋轉文字層；滑鼠停定即完全靜止 0 抖動！） */
+  const elHorizon = document.getElementById('parallaxHorizon');
+  const elHero = document.getElementById('parallaxHero');
+  const elPet = document.getElementById('parallaxPet');
+  let tx = 0, ty = 0, cx = 0, cy = 0, rafId = null;
+
+  function stepParallax() {
+    cx += (tx - cx) * 0.045;
+    cy += (ty - cy) * 0.045;
+    elHorizon.style.transform = `translate3d(${(-cx * 11).toFixed(2)}px, ${(-cy * 7).toFixed(2)}px, 0)`;
+    elHero.style.transform    = `translate3d(${(cx * 9).toFixed(2)}px, ${(cy * 5).toFixed(2)}px, 0)`;
+    elPet.style.transform     = `translate3d(${(cx * 15).toFixed(2)}px, ${(cy * 8).toFixed(2)}px, 0)`;
+    if (Math.abs(tx - cx) > 0.002 || Math.abs(ty - cy) > 0.002) {
+      rafId = requestAnimationFrame(stepParallax);
+    } else {
+      rafId = null; /* 滑鼠停定即徹底停幀，100% 零亞像素閃動！ */
+    }
+  }
+
+  window.addEventListener('mousemove', (e) => {
+    tx = (e.clientX / window.innerWidth - 0.5) * 2;
+    ty = (e.clientY / window.innerHeight - 0.5) * 2;
+    if (!rafId) rafId = requestAnimationFrame(stepParallax);
+  });
+})();
+
+/* 極慢舒心晨露浮塵（置於文字層底下 z-index:10，如清晨陽光下緩慢浮升嘅微塵，零刺眼閃爍） */
+(function initCalmDewMotes() {
+  const cvs = document.getElementById('dewCanvas');
+  const ctx = cvs.getContext('2d');
+  let W = 0, H = 0;
+  function resize() { W = cvs.width = window.innerWidth; H = cvs.height = window.innerHeight; }
+  window.addEventListener('resize', resize); resize();
+
+  const motes = Array.from({ length: 28 }, () => ({
+    x: Math.random() * W, y: Math.random() * H,
+    r: 1.4 + Math.random() * 2.2,
+    vy: -0.06 - Math.random() * 0.11,   /* 放慢 70%，極致柔和無壓 */
+    vx: (Math.random() - 0.5) * 0.08,
+    ph: Math.random() * Math.PI * 2
+  }));
+
+  function tick() {
+    ctx.clearRect(0, 0, W, H);
+    for (const m of motes) {
+      m.ph += 0.006; /* 呼吸週期拉長至 ~17 秒，絕不閃眼 */
+      m.x += m.vx + Math.sin(m.ph) * 0.06;
+      m.y += m.vy;
+      if (m.y < -12) { m.y = H + 12; m.x = Math.random() * W; }
+      const a = 0.18 + 0.24 * (0.5 + 0.5 * Math.sin(m.ph));
+      const g = ctx.createRadialGradient(m.x, m.y, 0, m.x, m.y, m.r * 4.2);
+      g.addColorStop(0, `rgba(254, 249, 195, ${a})`);
+      g.addColorStop(0.45, `rgba(251, 191, 36, ${a * 0.38})`);
+      g.addColorStop(1, 'rgba(251, 191, 36, 0)');
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(m.x, m.y, m.r * 4.2, 0, Math.PI * 2); ctx.fill();
+    }
+    requestAnimationFrame(tick);
+  }
+  tick();
+})();
+</script>
+
+<style>@media (max-width:480px){ h1, .hero-title, .opening-title { font-size: clamp(19px, 5.2vw, 26px) !important; } }</style>
+<div style="position:fixed;left:8px;bottom:8px;z-index:99999;display:flex;gap:6px;align-items:center;font-family:'Microsoft JhengHei',sans-serif;">
+  <a href="index.html" style="text-decoration:none;padding:6px 11px;border-radius:999px;background:rgba(24,16,10,0.92);color:#FDE68A;border:1px solid rgba(253,230,138,0.35);font-size:12px;font-weight:700;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,0.65);">📜 版本館（v2 黑底小嫩芽破曉原版）</a>
+  <a href="../index.html?v=6" style="text-decoration:none;padding:6px 11px;border-radius:999px;background:rgba(68,45,25,0.94);color:#FFFBEB;border:1px solid rgba(253,230,138,0.45);font-size:12px;font-weight:700;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,0.65);">回 v6 主版 ▸</a>
+</div>
+
+</body>
+</html>
