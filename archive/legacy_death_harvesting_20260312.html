@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>兩層樓拆卸工程 — 新手必讀安全指引</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Noto Sans TC',sans-serif; background:#f0f2f5; color:#1a1a2e; line-height:1.7; }
+
+  /* ── Hero ── */
+  .hero { background:linear-gradient(135deg,#0f2027,#203a43,#2c5364); color:#fff; padding:60px 24px 50px; text-align:center; position:relative; overflow:hidden; }
+  .hero::after { content:''; position:absolute; bottom:-40px; left:0; width:100%; height:80px; background:#f0f2f5; border-radius:50% 50% 0 0; }
+  .hero h1 { font-size:2.2rem; font-weight:900; margin-bottom:12px; letter-spacing:1px; }
+  .hero p { font-size:1.05rem; opacity:.85; max-width:640px; margin:0 auto; }
+  .badge { display:inline-block; background:rgba(255,255,255,.15); border:1px solid rgba(255,255,255,.3); border-radius:20px; padding:4px 14px; font-size:.8rem; margin-bottom:18px; }
+
+  /* ── Container ── */
+  .container { max-width:960px; margin:0 auto; padding:0 20px 60px; }
+
+  /* ── Section Card ── */
+  .card { background:#fff; border-radius:16px; box-shadow:0 2px 12px rgba(0,0,0,.06); margin-top:32px; overflow:hidden; }
+  .card-header { display:flex; align-items:center; gap:14px; padding:22px 28px 0; }
+  .card-header .icon { font-size:2rem; width:52px; height:52px; border-radius:14px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .card-header h2 { font-size:1.25rem; font-weight:700; }
+  .card-body { padding:16px 28px 28px; }
+
+  /* icon bg colors */
+  .bg-blue   { background:#dbeafe; }
+  .bg-red    { background:#fee2e2; }
+  .bg-green  { background:#d1fae5; }
+  .bg-amber  { background:#fef3c7; }
+  .bg-purple { background:#ede9fe; }
+  .bg-cyan   { background:#cffafe; }
+  .bg-orange { background:#ffedd5; }
+
+  /* ── Flow Steps ── */
+  .flow { display:flex; flex-wrap:wrap; gap:16px; margin-top:12px; }
+  .flow-step { flex:1 1 200px; background:linear-gradient(135deg,#e0f2fe,#f0f9ff); border-left:4px solid #0284c7; border-radius:10px; padding:18px; position:relative; }
+  .flow-step .num { display:inline-block; background:#0284c7; color:#fff; font-weight:700; font-size:.85rem; width:28px; height:28px; line-height:28px; text-align:center; border-radius:50%; margin-bottom:8px; }
+  .flow-step h4 { font-size:1rem; margin-bottom:4px; }
+  .flow-step p { font-size:.88rem; color:#475569; }
+
+  /* ── Danger Box ── */
+  .danger-box { background:#fef2f2; border:2px solid #fca5a5; border-radius:12px; padding:20px 24px; margin-top:14px; display:flex; align-items:flex-start; gap:14px; }
+  .danger-box .d-icon { font-size:1.8rem; flex-shrink:0; }
+  .danger-box ul { list-style:none; }
+  .danger-box li { position:relative; padding-left:20px; margin-bottom:6px; font-size:.92rem; }
+  .danger-box li::before { content:'✖'; position:absolute; left:0; color:#dc2626; font-weight:700; }
+
+  /* ── OK Box ── */
+  .ok-box { background:#f0fdf4; border:2px solid #86efac; border-radius:12px; padding:20px 24px; margin-top:14px; display:flex; align-items:flex-start; gap:14px; }
+  .ok-box .d-icon { font-size:1.8rem; flex-shrink:0; }
+  .ok-box ul { list-style:none; }
+  .ok-box li { position:relative; padding-left:20px; margin-bottom:6px; font-size:.92rem; }
+  .ok-box li::before { content:'✔'; position:absolute; left:0; color:#16a34a; font-weight:700; }
+
+  /* ── Compare Grid ── */
+  .compare { display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; margin-top:14px; }
+  .compare-item { border-radius:12px; padding:18px; text-align:center; }
+  .compare-item .emoji { font-size:2.4rem; margin-bottom:8px; }
+  .compare-item h4 { font-size:.95rem; margin-bottom:4px; }
+  .compare-item p { font-size:.82rem; color:#475569; }
+  .c-green { background:#d1fae5; border:2px solid #34d399; }
+  .c-yellow { background:#fef9c3; border:2px solid #facc15; }
+  .c-red { background:#fee2e2; border:2px solid #f87171; }
+
+  /* ── Info List ── */
+  .info-list { margin-top:10px; }
+  .info-list li { padding:8px 0; border-bottom:1px solid #f1f5f9; font-size:.92rem; }
+  .info-list li:last-child { border:none; }
+  .info-list .label { font-weight:700; color:#0f172a; }
+
+  /* ── Checklist ── */
+  .checklist { margin-top:10px; }
+  .checklist li { display:flex; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid #f1f5f9; font-size:.92rem; }
+  .checklist .chk { width:20px; height:20px; border:2px solid #94a3b8; border-radius:4px; flex-shrink:0; }
+
+  /* ── Section Images ── */
+  .section-img { width:100%; height:200px; object-fit:cover; border-radius:12px; margin:14px 0; }
+  .hero-banner { width:100%; height:220px; object-fit:cover; border-radius:16px; margin-top:32px; box-shadow:0 2px 12px rgba(0,0,0,.08); }
+  .img-caption { text-align:center; font-size:.75rem; color:#94a3b8; margin-top:6px; }
+  /* ── Case Card ── */
+  .case { background:#fffbeb; border-left:4px solid #f59e0b; border-radius:10px; padding:18px; margin-top:14px; }
+  .case h4 { color:#92400e; font-size:1rem; margin-bottom:6px; }
+  .case p { font-size:.88rem; color:#78350f; margin-bottom:4px; }
+  .case .money { font-size:1.3rem; font-weight:900; color:#dc2626; }
+
+  /* ── References ── */
+  .ref-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:14px; }
+  .ref-card { display:flex; align-items:center; gap:12px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:14px; text-decoration:none; color:#1e293b; transition:box-shadow .2s; }
+  .ref-card:hover { box-shadow:0 4px 16px rgba(0,0,0,.1); }
+  .ref-card .r-icon { font-size:1.5rem; flex-shrink:0; }
+  .ref-card .r-text { font-size:.85rem; font-weight:500; }
+
+  /* ── Footer ── */
+  footer { text-align:center; padding:40px 20px; color:#94a3b8; font-size:.8rem; }
+
+  @media(max-width:640px){
+    .hero h1 { font-size:1.5rem; }
+    .compare { grid-template-columns:1fr; }
+    .ref-grid { grid-template-columns:1fr; }
+    .flow-step { flex:1 1 100%; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ====== HERO ====== -->
+<div class="hero">
+  <div class="badge">📋 安全指引 · 入門版</div>
+  <h1>🏗️ 兩層樓拆卸工程<br>新手必讀安全指引</h1>
+  <p>用最簡單的方式，幫你搞懂拆一棟兩層樓建築的標準流程和安全要求。</p>
+</div>
+
+<div class="container">
+
+  <img class="hero-banner" src="https://upload.wikimedia.org/wikipedia/commons/c/c8/Caterpillar_349EL_at_a_demolition_site_in_Sunnyvale.jpg" alt="挖掘機拆卸建築物現場" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'">
+  <p class="img-caption">▲ 挖掘機進行建築物拆卸作業（示意圖）</p>
+  <!-- ====== 核心原則 ====== -->
+  <div class="card">
+    <div class="card-header">
+      <div class="icon bg-blue">🔑</div>
+      <h2>記住一個最重要的原則</h2>
+    </div>
+    <div class="card-body">
+      <p style="font-size:1.3rem;font-weight:900;color:#0369a1;text-align:center;padding:16px 0;">
+        「由上而下拆，跟建造的順序反過來。」
+      </p>
+      <p style="text-align:center;color:#64748b;font-size:.92rem;">蓋樓是由下往上建，拆樓就是由上往下拆 — 先拆天台，再拆二樓，最後拆一樓。</p>
+    </div>
+  </div>
+
+  <!-- ====== 拆之前要做什麼 ====== -->
+  <div class="card">
+    <div class="card-header">
+      <div class="icon bg-purple">📝</div>
+      <h2>拆之前要做什麼？</h2>
+    </div>
+    <div class="card-body">
+      <ul class="checklist">
+        <li><div class="chk"></div><span><span class="label">勘察建築物</span> — 搞清楚用什麼材料蓋的、哪些是承重牆</span></li>
+        <li><div class="chk"></div><span><span class="label">交圖則給屋宇署批</span> — 沒有批准不能開工</span></li>
+        <li><div class="chk"></div><span><span class="label">斷水斷電斷煤氣</span> — 所有管線要先終止</span></li>
+        <li><div class="chk"></div><span><span class="label">搭好棚架和圍板</span> — 保護途人和工人自己</span></li>
+        <li><div class="chk"></div><span><span class="label">搬走危險物質</span> — 石棉等有害材料要先處理</span></li>
+        <li><div class="chk"></div><span><span class="label">全體安全培訓</span> — 人人都要知道逃生路線和緊急程序</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ====== 拆卸步驟 ====== -->
+  <div class="card">
+    <div class="card-header">
+      <div class="icon bg-cyan">🪜</div>
+      <h2>兩層樓怎麼拆？（9 步流程）</h2>
+    </div>
+    <div class="card-body">
+      <div class="flow">
+        <div class="flow-step">
+          <div class="num">1</div>
+          <h4>拆天台蓋頂</h4>
+          <p>防水層、隔熱層等非結構的東西先拆走。</p>
+        </div>
+        <div class="flow-step">
+          <div class="num">2</div>
+          <h4>拆天台結構板</h4>
+          <p>如果用機械，要先驗算樓板能不能承受重量。</p>
+        </div>
+        <div class="flow-step">
+          <div class="num">3</div>
+          <h4>拆 2/F 懸臂結構</h4>
+          <p>簷篷、露台要先做臨時支撐再拆。</p>
+        </div>
+        <div class="flow-step">
+          <div class="num">4</div>
+          <h4>拆 2/F 牆壁</h4>
+          <p>先拆間隔牆（非承重），承重牆最後才拆。</p>
+        </div>
+        <div class="flow-step">
+          <div class="num">5</div>
+          <h4>拆 2/F 橫樑</h4>
+          <p>外樑先拆，內樑後拆；可預先削弱再拉倒。</p>
+        </div>
+        <div class="flow-step">
+          <div class="num">6</div>
+          <h4>拆 2/F 樓板</h4>
+          <p>由外向內逐段拆，碎料不能堆太多。</p>
+        </div>
+        <div class="flow-step">
+          <div class="num">7</div>
+          <h4>拆 2/F 柱子</h4>
+          <p>確認上面荷載全部卸掉後才能拆。</p>
+        </div>
+        <div class="flow-step">
+          <div class="num">8</div>
+          <h4>拆 1/F 結構</h4>
+          <p>重複步驟 3–7，從上到下處理。</p>
+        </div>
+        <div class="flow-step">
+          <div class="num">9</div>
+          <h4>處理地面及地基</h4>
+          <p>按需要拆除地面層和地基結構。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== 怎麼上去拆 ====== -->
+  <div class="card">
+    <div class="card-header">
+      <div class="icon bg-amber">🏗️</div>
+      <h2>怎麼上二樓天面去拆？</h2>
+    </div>
+    <div class="card-body">
+      <img class="section-img" src="https://upload.wikimedia.org/wikipedia/commons/e/e9/Bamboo_scaffolding_on_a_building_in_Hong_Kong_-_detail.JPG" alt="香港竹棚架" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'">
+      <p class="img-caption">▲ 香港建築物外的竹棚架（CC BY-SA 3.0 Clément Bucco-Lechat）</p>
+      <p style="margin-bottom:14px;color:#64748b;">很多新人問：「是不是搬把梯子上去就行？」答案是 <strong>不行</strong>。以下是三種方式的比較：</p>
+      <div class="compare">
+        <div class="compare-item c-green">
+          <div class="emoji">🪜🔧</div>
+          <h4>棚架（竹 / 金屬）</h4>
+          <p><strong>✅ 最推薦</strong><br>提供穩固工作平台 + 邊緣防護 + 護網接碎料。拆卸工程的首選。</p>
+        </div>
+        <div class="compare-item c-yellow">
+          <div class="emoji">🚜</div>
+          <h4>升降車 (PEWP)</h4>
+          <p><strong>⚠️ 有條件可用</strong><br>地面要夠平、工作範圍小、短期作業才適合。需合資格操作員。</p>
+        </div>
+        <div class="compare-item c-red">
+          <div class="emoji">🪜</div>
+          <h4>梯子</h4>
+          <p><strong>🚫 只能上落</strong><br>法例規定：梯子只能用來上上下下，絕不能站在上面做拆卸。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== 機械 ====== -->
+  <div class="card">
+    <div class="card-header">
+      <div class="icon bg-orange">🚜</div>
+      <h2>可以用小型挖掘機 (Backhoe) 嗎？</h2>
+    </div>
+    <div class="card-body">
+      <img class="section-img" src="https://upload.wikimedia.org/wikipedia/commons/d/d4/Kobelco_compact_excavator_%2804%29.jpg" alt="小型挖掘機" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'">
+      <p class="img-caption">▲ 小型挖掘機用於拆卸工地（CC BY-SA 4.0 Classiccardinal）</p>
+      <p>可以！但有嚴格條件：</p>
+      <ul class="info-list">
+        <li>🏗️ <span class="label">要用吊機吊上天面</span> — 確認吊機安全工作負荷 (SWL) 足夠</li>
+        <li>🧮 <span class="label">結構工程師要驗算</span> — 樓板能不能撐住機械的重量</li>
+        <li>🔩 <span class="label">要加臨時鋼撐桿</span> — 在樓板下方支撐，分散重量</li>
+        <li>📜 <span class="label">操作員要持牌</span> — 必須有有效機械操作證書</li>
+        <li>🚧 <span class="label">保持安全距離</span> — 非必要人員通通撤離</li>
+      </ul>
+      <div class="danger-box" style="margin-top:18px;">
+        <div class="d-icon">⚠️</div>
+        <div>
+          <p style="font-weight:700;margin-bottom:6px;">兩層樓的特別注意：</p>
+          <p style="font-size:.88rem;">根據守則，如果天面設計活負荷不到 7.5 kPa，撐桿需要支撐的樓層數可能超過建築物本身的層數。所以一定要由結構工程師另行計算是否可行！</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== 嚴禁事項 ====== -->
+  <div class="card">
+    <div class="card-header">
+      <div class="icon bg-red">🚫</div>
+      <h2>絕對不能做的事</h2>
+    </div>
+    <div class="card-body">
+      <img class="section-img" src="https://upload.wikimedia.org/wikipedia/commons/4/4a/Construction_workers_not_wearing_fall_protection_equipment.jpg" alt="高處工作未佩戴安全帶的工人" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'">
+      <p class="img-caption">▲ 反面教材：高處工作未佩戴防墮裝備（Public Domain, NIOSH）</p>
+      <div class="danger-box">
+        <div class="d-icon">🚫</div>
+        <ul>
+          <li>從高處直接拋擲碎料下去</li>
+          <li>在梯子上進行拆卸作業</li>
+          <li>2 米以上高處工作不戴安全帶</li>
+          <li>碎料堆積在樓板上不清理（會壓塌樓板）</li>
+          <li>不按順序亂拆（可能導致結構突然倒塌）</li>
+          <li>沒有圍板就開工（會傷及途人）</li>
+        </ul>
+      </div>
+      <div class="ok-box">
+        <div class="d-icon">✅</div>
+        <ul>
+          <li>用廢物槽 (chute) 或吊運方式運走碎料</li>
+          <li>所有高處工作人員佩戴安全帶並繫穩</li>
+          <li>每日檢查棚架和臨時支撐</li>
+          <li>按圖則從上到下、依序拆卸</li>
+          <li>定期清除碎料，保持通道暢通</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== 真實案例 ====== -->
+  <div class="card">
+    <div class="card-header">
+      <div class="icon bg-red">💀</div>
+      <h2>真實案例 — 別讓悲劇重演</h2>
+    </div>
+    <div class="card-body">
+      <img class="section-img" src="https://upload.wikimedia.org/wikipedia/commons/3/3f/Demolition_with_Excavator.jpg" alt="挖掘機拆卸現場" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'">
+      <p class="img-caption">▲ 挖掘機拆卸建築物（CC0 Public Domain）</p>
+      <div class="case">
+        <h4>案例 1：搭棚工人墮下 — 賠 $240 萬</h4>
+        <p>工人拆卸竹棚時從 <strong>2–3 米</strong> 高處墮下，多處受傷，永遠無法再做搭棚工作。</p>
+        <p>判決賠償：<span class="money">$2,408,646</span></p>
+        <p style="color:#92400e;">⚡ 教訓：就算只有兩三米高，摔下來後果可以很嚴重。</p>
+      </div>
+      <div class="case">
+        <h4>案例 2：村屋拆卸樓板倒塌 — 工人死亡</h4>
+        <p>2023 年 11 月，工人在村屋一樓拆卸時樓板突然倒塌，被廢料壓斃。</p>
+        <p style="color:#92400e;">⚡ 教訓：拆之前一定要做好結構評估和臨時支撐。</p>
+      </div>
+      <div class="case">
+        <h4>案例 3：無防護孔洞墮下 — 9 米身亡</h4>
+        <p>2023 年 3 月，管工從沒有圍護的樓層孔洞墮下 9 米死亡。</p>
+        <p style="color:#92400e;">⚡ 教訓：所有開口都要加護欄或蓋板。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== 參考文件 ====== -->
+  <div class="card">
+    <div class="card-header">
+      <div class="icon bg-green">📚</div>
+      <h2>想學更多？看這些文件</h2>
+    </div>
+    <div class="card-body">
+      <div class="ref-grid">
+        <a class="ref-card" href="https://www.bd.gov.hk/doc/tc/resources/codes-and-references/code-and-design-manuals/Demolition_c2004.pdf" target="_blank">
+          <div class="r-icon">🏛️</div>
+          <div class="r-text">屋宇署《建築物拆卸作業守則 2004》</div>
+        </a>
+        <a class="ref-card" href="https://www.oshc.org.hk/oshc_data/files/greencross/2023/GXOCT-DEC2023-8.pdf" target="_blank">
+          <div class="r-icon">📋</div>
+          <div class="r-text">職安局《拆卸小型建築物安全要點》2023</div>
+        </a>
+        <a class="ref-card" href="https://www.oshc.org.hk/oshc_data/files/greencross/2021/July%202021%20%E2%80%93%209_%20%20Occupational%20Safety%20and%20Health%20in%20Demolition%20Works.pdf" target="_blank">
+          <div class="r-icon">📋</div>
+          <div class="r-text">職安局《拆卸工程職安健要點》2021</div>
+        </a>
+        <a class="ref-card" href="https://hkie-st.org/wp-content/uploads/2022/06/95_Demolition-Handbook-Year-2004.pdf" target="_blank">
+          <div class="r-icon">📘</div>
+          <div class="r-text">HKIE 拆卸作業手冊 2004</div>
+        </a>
+        <a class="ref-card" href="https://www.labour.gov.hk/tc/public/pdf/os/B/MS.pdf" target="_blank">
+          <div class="r-icon">🔧</div>
+          <div class="r-text">勞工處《金屬棚架安全守則》</div>
+        </a>
+        <a class="ref-card" href="https://const-infobank.org/wp-content/uploads/2020/10/Demolition-works-HK-cases.pdf" target="_blank">
+          <div class="r-icon">⚖️</div>
+          <div class="r-text">香港拆卸工程案例集</div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  📅 編製日期：2026 年 3 月 12 日 ｜ 本指引僅供參考，實際作業須遵從屋宇署批核圖則及註冊結構工程師指示。
+</footer>
+
+</body>
+</html>
