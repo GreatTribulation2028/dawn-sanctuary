@@ -3,18 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>曙光探索物語・無界聖殿與萌寵放牧完全體 v4.0</title>
+<title>曙光聖殿・手機舒心完全體</title>
 <style>
+  /* 單一溫潤暖琥珀奶金調色：零刺眼撞色、零混亂漸變 */
   :root {
-    --bg-deep: #120C07;
-    --wood-dark: #1E130B;
-    --wood-mid: #2C1C10;
-    --wood-warm: #422916;
-    --cream-gold: #FEF08A;
-    --warm-gold: #FBBF24;
-    --amber-glow: #F59E0B;
-    --emerald-soft: #6EE7B7;
-    --ivory-pure: #FFFDF7;
+    --bg-night: #120C07;
+    --bg-panel: #1C130C;
+    --bg-button: #2E1F13;
+    --bg-button-active: #4A301A;
+    --gold-title: #FDE68A;
+    --ivory-text: #FAF5EB;
+    --warm-muted: #D6C4B0;
+    --amber-soft: #D99B4E;
   }
   * {
     box-sizing: border-box;
@@ -23,634 +23,484 @@
     -webkit-font-smoothing: antialiased;
   }
   html, body {
-    margin: 0; padding: 0; width: 100%; height: 100%;
-    background: radial-gradient(ellipse 130% 100% at 50% 15%, #281A0F 0%, #140D08 62%, #0B0704 100%);
-    color: var(--ivory-pure);
-    font-family: "Microsoft JhengHei", "PingFang HK", "Noto Sans TC", sans-serif;
-    overflow: hidden;
+    margin: 0; padding: 0; width: 100%; min-height: 100%;
+    background: radial-gradient(ellipse 120% 100% at 50% 10%, #23170E 0%, #120C07 72%, #0B0704 100%);
+    color: var(--ivory-text);
+    font-family: "PingFang HK", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+    overflow-x: hidden;
   }
 
-  /* ==================== 老闆離手隱身便條（一按或 Esc 即切換，0.01秒靜音防尷尬！） ==================== */
-  #bossStealthScreen {
-    position: fixed; inset: 0; z-index: 200;
+  /* 手機優先居中容器：手機 100% 滿屏自然直排，電腦居中如溫潤古卷 */
+  .mobile-sanctuary-shell {
+    width: 100%;
+    max-width: 470px;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 12px 16px 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+
+  /* ==================== 老闆／離手日常工作備忘頁（零尷尬瞬切） ==================== */
+  #bossMemoScreen {
+    position: fixed; inset: 0; z-index: 300;
     background: #F8FAFC; color: #334155;
-    font-family: "Segoe UI", "Microsoft JhengHei", sans-serif;
-    padding: 36px 48px;
-    display: none;
-    user-select: text;
+    padding: 28px 22px; display: none; user-select: text;
   }
-  #bossStealthScreen.active { display: block; }
-  .memo-box {
-    max-width: 680px; margin: 0 auto;
-    background: #FFFFFF; padding: 28px 34px; border-radius: 8px;
-    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  #bossMemoScreen.active { display: block; }
+  .memo-sheet {
+    max-width: 460px; margin: 0 auto; background: #FFFFFF;
+    padding: 24px; border-radius: 10px; box-shadow: 0 1px 4px rgba(0,0,0,0.08);
   }
 
-  /* ==================== 頂部常駐列（真音樂電台 ＋ 一秒防清Cookie存檔 ＋ 老闆離手鍵） ==================== */
-  .global-top-bar {
-    position: fixed; top: 0; left: 0; right: 0; height: 48px; z-index: 75;
-    padding: 0 12px;
-    background: linear-gradient(180deg, rgba(14,9,5,0.95) 0%, rgba(14,9,5,0.75) 82%, transparent 100%);
-    display: flex; align-items: center; justify-content: space-between; gap: 6px;
-  }
-  .top-grp { display: flex; align-items: center; gap: 6px; overflow-x: auto; scrollbar-width: none; }
-  .top-grp::-webkit-scrollbar { display: none; }
-  .t-btn {
-    border: none; cursor: pointer; white-space: nowrap;
-    padding: 6px 12px; border-radius: 999px;
-    background: rgba(34, 21, 12, 0.92);
-    box-shadow: inset 0 0 10px rgba(254, 240, 138, 0.12), 0 2px 8px rgba(0,0,0,0.6);
-    color: var(--cream-gold); font-size: 12.5px; font-weight: 700;
-    display: inline-flex; align-items: center; gap: 4px;
-    transition: transform 0.2s ease, background 0.2s ease;
-  }
-  .t-btn:hover { transform: translateY(-1px); background: rgba(58, 36, 18, 0.96); color: #FFF; }
-  .t-btn.playing { background: rgba(16, 85, 62, 0.92); color: #ECFDF5; box-shadow: 0 0 14px rgba(110,231,183,0.35); }
-  .t-btn.save-highlight { background: linear-gradient(135deg, rgba(180,83,9,0.92), rgba(16,105,76,0.92)); color: #FFF; }
-  .t-btn.boss-btn { background: rgba(55, 42, 32, 0.92); color: #FDE68A; }
-
-  /* ==================== 第一層：破曉嫩芽 3 段開花互動 COVER ==================== */
-  #coverVeil {
-    position: fixed; inset: 0; z-index: 90;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    background: radial-gradient(circle at 50% 44%, #25180E 0%, #110B06 74%, #080503 100%);
-    transition: opacity 0.9s ease, visibility 0.9s ease;
-    padding: 16px;
-  }
-  #coverVeil.melted { opacity: 0; visibility: hidden; pointer-events: none; }
-  .cover-stage-wrap {
-    position: relative; width: min(86vw, 700px); aspect-ratio: 16 / 9; cursor: pointer;
-    animation: slowBreath 12s ease-in-out infinite alternate;
-  }
-  @keyframes slowBreath {
-    0%   { transform: scale(0.994); }
-    100% { transform: scale(1.006); }
-  }
-  #coverMainImg {
-    width: 100%; height: 100%; object-fit: cover;
-    -webkit-mask-image: radial-gradient(ellipse 50% 49% at 50% 50%, #000 38%, rgba(0,0,0,0.75) 60%, rgba(0,0,0,0.18) 80%, transparent 97%);
-    mask-image: radial-gradient(ellipse 50% 49% at 50% 50%, #000 38%, rgba(0,0,0,0.75) 60%, rgba(0,0,0,0.18) 80%, transparent 97%);
-    transition: opacity 0.55s ease;
-  }
-  #coverFxCanvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-  .sprout-beacon {
-    position: absolute; left: 53%; top: 52%; transform: translate(-50%, -50%);
-    pointer-events: none; display: flex; flex-direction: column; align-items: center; gap: 5px;
-  }
-  .beacon-orb {
-    width: 48px; height: 48px; border-radius: 50%;
-    background: radial-gradient(circle, rgba(254,240,138,0.88) 0%, rgba(110,231,183,0.36) 46%, transparent 74%);
-    animation: orbPulse 2.6s ease-in-out infinite;
-  }
-  @keyframes orbPulse {
-    0%, 100% { transform: scale(0.85); opacity: 0.72; }
-    50%      { transform: scale(1.25); opacity: 1.0; }
-  }
-  .beacon-pill {
-    padding: 5px 14px; border-radius: 999px; background: rgba(16,10,6,0.88);
-    color: var(--cream-gold); font-size: 12.5px; font-weight: 700; white-space: nowrap;
-  }
-  .cover-text-area { text-align: center; margin-top: -6px; max-width: 640px; }
-  .cover-text-area h1 {
-    font-family: "PMingLiU", "Noto Serif TC", serif;
-    font-size: clamp(22px, 3.3vw, 33px); color: var(--cream-gold); margin: 0 0 8px; letter-spacing: 0.14em;
-  }
-  .cover-text-area p { font-size: 14.5px; line-height: 1.7; margin: 0 0 14px; color: var(--ivory-pure); }
-  .pill-cta {
-    border: none; cursor: pointer; padding: 10px 22px; border-radius: 999px; margin: 4px;
-    background: linear-gradient(135deg, rgba(245,158,11,0.58), rgba(16,120,88,0.58));
-    color: #FFF; font-size: 14px; font-weight: 700; letter-spacing: 0.08em;
-    box-shadow: 0 4px 18px rgba(0,0,0,0.6);
-  }
-  .pill-cta:hover { transform: translateY(-1px) scale(1.03); }
-
-  /* ==================== 核心主視圖（FAQ 1=A：三段式萌寵放牧 ＋ 木架二合一升階 ＋ 下屏六分頁） ==================== */
-  #pastureConsoleShell {
-    position: fixed; inset: 48px 0 0 0; z-index: 30;
-    display: flex; justify-content: center; align-items: stretch;
-    padding: 4px 8px 8px;
-  }
-  #pastureConsoleShell.hidden { display: none; }
-
-  .sanctuary-console {
-    width: 100%; max-width: 960px; height: 100%;
-    display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
-    border-radius: 24px;
-    background: radial-gradient(ellipse 110% 100% at 50% 0%, rgba(36, 23, 14, 0.94) 0%, rgba(18, 12, 7, 0.96) 100%);
-    box-shadow: 0 16px 50px rgba(0,0,0,0.88), inset 0 0 24px rgba(254,240,138,0.07);
+  /* ==================== 雙圖層 2.4 秒絲滑疊化純淨畫窗（100% 零字擋圖、零壓縮閃爍！） ==================== */
+  .pure-art-window {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
     overflow: hidden;
-    padding: 8px 10px 8px;
-  }
-
-  /* 1. 資源與關卡狀態條 */
-  .res-header-strip {
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px;
-    padding: 6px 12px; border-radius: 16px;
-    background: rgba(12, 8, 5, 0.78);
-  }
-  .res-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; }
-  .r-tag { color: var(--cream-gold); }
-  .r-tag span { color: var(--emerald-soft); margin-left: 3px; }
-  .stage-banner-chip {
-    font-size: 12.5px; font-weight: 700; color: var(--cream-gold);
-    background: rgba(245, 158, 11, 0.18); padding: 4px 12px; border-radius: 999px;
-  }
-
-  /* 2. 上半屏：全自動萌寵放牧巡行舞台 (約 33% 高度) */
-  .upper-pasture-stage {
-    position: relative; flex: 0 0 32%; min-height: 165px;
-    border-radius: 20px; overflow: hidden;
-    background: #1A1109;
-    box-shadow: inset 0 0 28px rgba(0,0,0,0.75);
-  }
-  #pastureBgImg {
-    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.86;
-    animation: horizonCalm16s 16s ease-in-out infinite alternate;
-  }
-  @keyframes horizonCalm16s {
-    0%   { transform: scale(1.00); }
-    100% { transform: scale(1.02); }
-  }
-  .pasture-top-overlay {
-    position: absolute; top: 8px; left: 12px; right: 12px; z-index: 5;
-    display: flex; justify-content: space-between; align-items: center; pointer-events: none;
-  }
-  .stage-progress-box {
-    background: rgba(14, 9, 5, 0.84); padding: 5px 14px; border-radius: 999px;
-    display: flex; align-items: center; gap: 10px; pointer-events: auto;
-  }
-  .mini-prog-track { width: 110px; height: 8px; border-radius: 99px; background: rgba(255,255,255,0.16); overflow: hidden; }
-  .mini-prog-fill  { height: 100%; width: 40%; background: linear-gradient(90deg, #FBBF24, #34D399); transition: width 0.35s ease; }
-
-  /* 巡牧同行小隊與飄來迷霧 */
-  .pasture-team-parade {
-    position: absolute; left: 4%; bottom: 8px; z-index: 6;
-    display: flex; align-items: flex-end; gap: 6px;
-  }
-  .parade-hero {
-    width: clamp(66px, 9vh, 92px); aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 10%;
-    -webkit-mask-image: radial-gradient(ellipse 47% 48% at 50% 48%, #000 44%, rgba(0,0,0,0.75) 68%, transparent 98%);
-    mask-image: radial-gradient(ellipse 47% 48% at 50% 48%, #000 44%, rgba(0,0,0,0.75) 68%, transparent 98%);
-    animation: walkBob 2.6s ease-in-out infinite alternate;
+    border-radius: 22px;
     cursor: pointer;
+    /* 柔和外暈，無生硬邊線 */
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.72);
+    background: #150E08;
   }
-  .parade-pet {
-    width: clamp(46px, 6.8vh, 66px); aspect-ratio: 1 / 1; object-fit: cover;
-    -webkit-mask-image: radial-gradient(circle closest-side at 50% 50%, #000 54%, rgba(0,0,0,0.7) 78%, transparent 99%);
-    mask-image: radial-gradient(circle closest-side at 50% 50%, #000 54%, rgba(0,0,0,0.7) 78%, transparent 99%);
-    animation: walkBob 2.1s ease-in-out infinite alternate;
-    cursor: pointer;
+  .art-breath-stage {
+    position: relative; width: 100%; height: 100%;
+    /* 22 秒極慢 0.9% 靜息微呼吸：慢如海邊平靜深呼吸，絕對零快搖、零閃動！ */
+    animation: calmBreath22s 22s ease-in-out infinite alternate;
   }
-  .parade-pet:nth-child(odd) { animation-delay: 0.45s; }
-  @keyframes walkBob {
-    0%   { transform: translateY(2px); }
-    100% { transform: translateY(-4px); }
+  @keyframes calmBreath22s {
+    0%   { transform: scale(1.000); }
+    100% { transform: scale(1.009); }
   }
-
-  .pasture-target-spot {
-    position: absolute; right: 7%; bottom: 16px; z-index: 6;
-    width: clamp(68px, 9.5vh, 94px); aspect-ratio: 1 / 1;
-    cursor: pointer;
-    transition: transform 0.2s ease, opacity 0.25s ease;
-  }
-  .pasture-target-spot img {
+  .art-layer {
+    position: absolute; inset: 0;
     width: 100%; height: 100%; object-fit: cover;
-    -webkit-mask-image: radial-gradient(circle closest-side at 50% 50%, #000 50%, rgba(0,0,0,0.68) 78%, transparent 99%);
-    mask-image: radial-gradient(circle closest-side at 50% 50%, #000 50%, rgba(0,0,0,0.68) 78%, transparent 99%);
+    -webkit-mask-image: radial-gradient(ellipse 68% 66% at 50% 50%, #000 58%, rgba(0,0,0,0.82) 82%, transparent 100%);
+    mask-image: radial-gradient(ellipse 68% 66% at 50% 50%, #000 58%, rgba(0,0,0,0.82) 82%, transparent 100%);
+    /* 2.4 秒雙圖層微光絲滑融接轉場 */
+    transition: opacity 2.4s cubic-bezier(0.37, 0, 0.63, 1), filter 2.4s ease;
+    will-change: opacity;
   }
-  .light-arc-shot {
-    position: absolute; left: 26%; bottom: 42px; width: 18px; height: 18px; border-radius: 50%;
-    background: radial-gradient(circle, #FFFDF7 0%, #FEF08A 45%, rgba(110,231,183,0) 100%);
-    box-shadow: 0 0 16px #FBBF24; z-index: 7; pointer-events: none;
-    animation: shootRight 0.58s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  /* 轉場時極細膩晨霧暖光過渡層（平時透明，轉場瞬間輕柔漫過） */
+  .transition-mist-veil {
+    position: absolute; inset: 0; pointer-events: none; z-index: 4;
+    background: radial-gradient(circle at 52% 55%, rgba(253, 230, 138, 0.22) 0%, rgba(217, 155, 78, 0.08) 52%, transparent 82%);
+    opacity: 0;
+    transition: opacity 1.3s ease;
   }
-  @keyframes shootRight {
-    0%   { left: 24%; bottom: 38px; transform: scale(0.7); opacity: 0.95; }
-    50%  { bottom: 68px; transform: scale(1.2); }
-    100% { left: 84%; bottom: 44px; transform: scale(1.5); opacity: 0; }
+  .transition-mist-veil.glowing { opacity: 1; }
+
+  /* 畫窗外下方：6 點靜謐進度珠（不閃不跳，置於圖外絕不擋畫） */
+  .quiet-dots-row {
+    display: flex; justify-content: center; align-items: center; gap: 9px;
+    margin: 12px 0 6px;
+  }
+  .q-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: rgba(214, 196, 176, 0.24);
+    transition: background 1.1s ease, transform 1.1s ease;
+  }
+  .q-dot.lit {
+    background: var(--gold-title);
+    transform: scale(1.22);
   }
 
-  /* 3. 中層：胡桃木 12 格聖果與甘露二合一升階木架（對應截圖中層排箭木帶，100% 純淨聖經聖果！） */
-  .middle-walnut-rack {
-    flex: 0 0 auto;
-    padding: 7px 10px; border-radius: 16px;
-    background: linear-gradient(180deg, #472C18 0%, #2B1A0E 100%);
-    box-shadow: inset 0 1px 0 rgba(254,240,138,0.25), 0 4px 12px rgba(0,0,0,0.6);
-    display: flex; flex-direction: column; gap: 5px;
+  /* ==================== 黃金四拍單行呼吸排版（說明 ➔ 功能 ➔ 說明 ➔ 進入，每句必單行！） ==================== */
+  .rhythm-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    margin-top: 6px;
   }
-  .rack-header {
-    display: flex; justify-content: space-between; align-items: center; font-size: 12px;
+  .one-line-note {
+    width: 100%;
+    text-align: center;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--warm-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin: 4px 0 0;
+    transition: opacity 0.8s ease;
   }
-  .rack-slots-12 {
-    display: grid; grid-template-columns: repeat(12, 1fr); gap: 5px;
+  .one-line-note.primary-note {
+    font-family: "PMingLiU", "Noto Serif TC", serif;
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--gold-title);
+    letter-spacing: 0.10em;
+    margin-top: 6px;
   }
-  .rack-slot {
-    position: relative; aspect-ratio: 1 / 1; border-radius: 10px;
-    background: rgba(14, 9, 5, 0.68);
-    box-shadow: inset 0 0 8px rgba(0,0,0,0.8);
-    display: flex; align-items: center; justify-content: center;
+  .one-line-btn {
+    box-sizing: border-box;
+    display: block;
+    margin: 0 auto;
+    width: 100%;
+    max-width: 340px;
+    padding: 13px 20px;
+    border: none;
+    border-radius: 999px;
+    background: var(--bg-button);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(253, 230, 138, 0.16);
+    color: var(--gold-title);
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-align: center;
+    white-space: nowrap;
     cursor: pointer;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    transition: background 0.45s ease, transform 0.35s ease;
   }
-  .rack-slot.selected {
-    box-shadow: 0 0 0 2px #6EE7B7, 0 0 14px rgba(110,231,183,0.75);
-    transform: translateY(-2px) scale(1.06);
+  .one-line-btn:active, .one-line-btn:hover {
+    background: var(--bg-button-active);
+    transform: translateY(-1px);
   }
-  .rack-slot img {
-    width: 82%; height: 82%; object-fit: cover; border-radius: 8px;
-  }
-  .slot-lv {
-    position: absolute; right: 2px; bottom: 1px;
-    font-size: 10px; font-weight: 800; color: var(--cream-gold);
-    background: rgba(12, 7, 4, 0.88); padding: 0 4px; border-radius: 6px;
+  .one-line-btn.soft-secondary {
+    background: rgba(46, 31, 19, 0.62);
+    color: var(--ivory-text);
+    font-size: 15px;
   }
 
-  /* 4. 下半屏：六大無壓養成／荒島全自動／靈寵成長／聖印共鳴內容面板 */
-  .lower-panel-viewport {
-    flex: 1 1 auto; overflow-y: auto; padding: 6px 4px;
-    scrollbar-width: thin;
-  }
-  .lower-panel-viewport::-webkit-scrollbar { width: 5px; }
-  .lower-panel-viewport::-webkit-scrollbar-thumb { background: rgba(254,240,138,0.25); border-radius: 99px; }
+  /* ==================== 主聖殿（手機直向單欄：頂部三短鍵 ＋ 純淨無字畫窗 ＋ 單行節奏區 ＋ 底欄四分頁） ==================== */
+  #coverScreen { display: flex; flex-direction: column; justify-content: center; min-height: calc(100vh - 38px); }
+  #coverScreen.hidden { display: none; }
 
-  .cards-grid-2 {
-    display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;
-  }
-  .warm-item-row {
-    padding: 10px 14px; border-radius: 16px;
-    background: rgba(34, 22, 13, 0.85);
-    box-shadow: inset 0 0 14px rgba(254,240,138,0.05);
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  }
-  .w-info h4 { margin: 0 0 3px; font-size: 13.5px; color: var(--cream-gold); }
-  .w-info p  { margin: 0; font-size: 11.5px; color: rgba(255,253,247,0.75); line-height: 1.45; }
-  .act-gold-btn {
-    border: none; cursor: pointer; white-space: nowrap;
-    padding: 8px 14px; border-radius: 12px;
-    background: linear-gradient(135deg, rgba(245,158,11,0.48), rgba(180,83,9,0.52));
-    color: #FFF; font-size: 12.5px; font-weight: 700;
-    transition: transform 0.2s ease, background 0.2s ease;
-  }
-  .act-gold-btn:hover { transform: scale(1.04); background: linear-gradient(135deg, rgba(16,140,100,0.75), rgba(245,158,11,0.65)); }
+  #mainSanctuaryScreen { display: none; flex-direction: column; gap: 10px; padding-bottom: 66px; }
+  #mainSanctuaryScreen.active { display: flex; }
 
-  /* 5. 底欄 6 大清晰分頁（對應截圖底部 6 格導航，100% 溫暖聖經主題！） */
-  .bottom-six-nav {
-    flex: 0 0 auto;
-    display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px;
-    padding-top: 4px;
+  .top-calm-3bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    width: 100%;
   }
-  .nav6-tab {
-    border: none; cursor: pointer;
-    padding: 8px 4px; border-radius: 14px;
-    background: rgba(28, 18, 10, 0.92);
-    color: rgba(255, 251, 235, 0.78);
-    display: flex; flex-direction: column; align-items: center; gap: 3px;
-    font-size: 12px; font-weight: 700;
-    transition: background 0.25s ease, color 0.25s ease, transform 0.2s ease;
+  .top-short-btn {
+    border: none; border-radius: 999px; cursor: pointer;
+    padding: 9px 6px;
+    background: var(--bg-button);
+    box-shadow: inset 0 1px 0 rgba(253, 230, 138, 0.14);
+    color: var(--warm-muted);
+    font-size: 13.5px; font-weight: 700; letter-spacing: 0.06em;
+    text-align: center; white-space: nowrap;
+    transition: background 0.4s ease, color 0.4s ease;
   }
-  .nav6-tab .ico { font-size: 17px; }
-  .nav6-tab.active {
-    background: linear-gradient(180deg, rgba(217, 119, 6, 0.88) 0%, rgba(146, 64, 14, 0.92) 100%);
-    color: #FFF;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
+  .top-short-btn.on {
+    background: var(--bg-button-active);
+    color: var(--gold-title);
   }
 
-  /* ==================== 全屏多遊戲天地（無框七紀元賞景 ＋ A撥雲 ＋ B種果摸羊 ＋ C守城） ==================== */
-  #fullscreenPlayground {
-    position: fixed; inset: 48px 0 0 0; z-index: 35;
-    display: none; overflow: hidden;
-  }
-  #fullscreenPlayground.active { display: block; }
-  #pgBgImg {
-    position: absolute; inset: -2%; width: 104%; height: 104%; object-fit: cover;
-    animation: horizonCalm16s 16s ease-in-out infinite alternate;
-  }
-  .pg-top-strip {
-    position: absolute; top: 10px; left: 2.5vw; right: 2.5vw; z-index: 25;
-    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
-  }
-  .pg-bottom-dock {
-    position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 25;
-    display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
-    padding: 8px 16px; border-radius: 999px; background: rgba(14,9,5,0.90);
-    width: max-content; max-width: 96vw;
-  }
-
-  /* A撥雲、B種果、C守城共用元件 */
-  .cloud-sky-grid {
-    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
-    width: min(88vw, 720px); height: min(56vh, 420px);
-    display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr);
-    gap: 12px; place-items: center; z-index: 15;
-  }
-  .sky-well {
-    width: clamp(100px, 18vw, 165px); height: clamp(95px, 15vh, 135px);
-    display: flex; align-items: center; justify-content: center;
-    background: radial-gradient(ellipse 50% 35% at 50% 78%, rgba(254,240,138,0.16) 0%, transparent 86%);
-    cursor: pointer;
-  }
-  .cloud-sprite {
-    width: 86%; height: 86%; object-fit: contain;
-    -webkit-mask-image: radial-gradient(circle closest-side at 50% 50%, #000 52%, rgba(0,0,0,0.65) 76%, transparent 98%);
-    mask-image: radial-gradient(circle closest-side at 50% 50%, #000 52%, rgba(0,0,0,0.65) 76%, transparent 98%);
-    opacity: 0; transform: scale(0.55); transition: opacity 0.38s ease, transform 0.4s ease;
+  /* 主畫窗內同行夥伴與小綿羊（16秒極慢靜息，零跳動、零字牌擋畫！） */
+  .quiet-companions-row {
+    position: absolute; left: 5%; right: 5%; bottom: 4px; z-index: 3;
+    display: flex; justify-content: space-between; align-items: flex-end;
     pointer-events: none;
   }
-  .sky-well.has-cloud .cloud-sprite, .sky-well.blooming .cloud-sprite { opacity: 1; transform: scale(1); }
-
-  .farm-flex {
-    position: absolute; left: 50%; top: 52%; transform: translate(-50%, -50%);
-    width: min(92vw, 960px); z-index: 15;
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 20px;
+  .quiet-pet-fig {
+    width: 24%; max-width: 96px; aspect-ratio: 1 / 1; object-fit: cover;
+    -webkit-mask-image: radial-gradient(circle closest-side at 50% 50%, #000 54%, rgba(0,0,0,0.72) 78%, transparent 100%);
+    mask-image: radial-gradient(circle closest-side at 50% 50%, #000 54%, rgba(0,0,0,0.72) 78%, transparent 100%);
+    animation: slowRest16s 16s ease-in-out infinite alternate;
+    transition: opacity 1.4s ease;
   }
-  .plots-6 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; width: min(86vw, 540px); }
-  .soil-cell {
-    aspect-ratio: 1 / 0.9; cursor: pointer;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    background: radial-gradient(ellipse 52% 46% at 50% 62%, rgba(26,16,8,0.88) 0%, rgba(42,26,13,0.55) 60%, transparent 96%);
+  .quiet-hero-fig {
+    width: 28%; max-width: 112px; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 10%;
+    -webkit-mask-image: radial-gradient(ellipse 46% 48% at 50% 48%, #000 46%, rgba(0,0,0,0.75) 72%, transparent 100%);
+    mask-image: radial-gradient(ellipse 46% 48% at 50% 48%, #000 46%, rgba(0,0,0,0.75) 72%, transparent 100%);
+    animation: slowRest16s 18s ease-in-out infinite alternate;
+    transition: opacity 1.4s ease;
   }
-  .soil-cell img {
-    width: 74%; height: 74%; object-fit: cover;
-    -webkit-mask-image: radial-gradient(circle closest-side at 50% 50%, #000 54%, rgba(0,0,0,0.68) 78%, transparent 98%);
-    mask-image: radial-gradient(circle closest-side at 50% 50%, #000 54%, rgba(0,0,0,0.68) 78%, transparent 98%);
-  }
-  .cell-lbl {
-    font-size: 11.5px; font-weight: 700; color: var(--cream-gold);
-    background: rgba(14,9,5,0.88); padding: 3px 10px; border-radius: 999px; white-space: nowrap;
+  @keyframes slowRest16s {
+    0%   { transform: translateY(1px); }
+    100% { transform: translateY(-2px); }
   }
 
-  /* ==================== 彈出式「防清Cookie存檔盒」與「心語伴讀卷軸盒」 ==================== */
-  .modal-backdrop {
-    position: fixed; inset: 0; z-index: 110;
-    background: rgba(8, 5, 3, 0.62); backdrop-filter: blur(5px);
-    display: flex; align-items: center; justify-content: center; padding: 16px;
+  /* 畫窗外單行地點與暖露狀態列 */
+  .status-two-lines {
+    text-align: center;
+    padding: 2px 0;
   }
-  .modal-backdrop.closed { display: none; }
-  .warm-modal-card {
-    width: min(94vw, 850px); max-height: 86vh;
-    display: flex; flex-direction: column;
-    border-radius: 26px;
-    background: radial-gradient(ellipse 120% 110% at 50% 10%, rgba(36, 23, 14, 0.98) 0%, rgba(17, 11, 6, 0.99) 75%);
-    box-shadow: 0 20px 60px rgba(0,0,0,0.92), 0 0 32px rgba(245,158,11,0.22);
-    padding: 20px 24px; overflow: hidden;
+  .status-place-line {
+    font-family: "PMingLiU", "Noto Serif TC", serif;
+    font-size: 18px; font-weight: 700; color: var(--gold-title);
+    letter-spacing: 0.10em; white-space: nowrap;
   }
-  .modal-scroll-area { overflow-y: auto; flex: 1; padding-right: 6px; user-select: text; }
-  .transcript-seg {
-    padding: 12px 16px; border-radius: 14px; margin-bottom: 8px;
-    background: rgba(255,255,255,0.04); font-size: 16px; line-height: 1.88; color: rgba(255,253,247,0.80);
+  .status-res-line {
+    font-size: 13.5px; color: var(--warm-muted);
+    letter-spacing: 0.08em; margin-top: 4px; white-space: nowrap;
+  }
+
+  /* 手機大觸控 6 格胡桃木聖果合成架（一行 6 格大方塊，零擁擠、柔和慢光融合） */
+  .walnut-6rack {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 7px;
+    width: 100%;
+    padding: 10px;
+    border-radius: 18px;
+    background: var(--bg-panel);
+    box-shadow: inset 0 1px 0 rgba(253, 230, 138, 0.12);
+  }
+  .w6-slot {
+    position: relative; aspect-ratio: 1 / 1; border-radius: 12px;
+    background: rgba(12, 8, 5, 0.72);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    transition: box-shadow 0.6s ease;
+  }
+  .w6-slot.picked {
+    box-shadow: 0 0 0 2px var(--amber-soft);
+  }
+  .w6-slot img {
+    width: 82%; height: 82%; object-fit: cover; border-radius: 9px;
+    transition: opacity 0.9s ease;
+  }
+  .w6-lv {
+    position: absolute; right: 2px; bottom: 2px;
+    font-size: 10.5px; font-weight: 700; color: var(--gold-title);
+    background: rgba(18, 12, 7, 0.88); padding: 0 4px; border-radius: 5px;
+  }
+
+  /* 荒島與小遊戲柔和進度線（4秒平滑過渡，絕不一秒一跳！） */
+  .calm-bar-track {
+    width: 100%; max-width: 340px; height: 6px; border-radius: 99px;
+    background: rgba(255, 255, 255, 0.09); overflow: hidden;
+    margin: -2px auto 2px;
+  }
+  .calm-bar-fill {
+    height: 100%; width: 35%; border-radius: 99px;
+    background: var(--amber-soft);
+    transition: width 3.2s linear;
+  }
+
+  /* 小遊戲專屬無字互動盤（置於純淨畫窗下方） */
+  .gentle-3x2-pad {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+    width: 100%; max-width: 340px; margin: 4px auto;
+  }
+  .pad-cell {
+    aspect-ratio: 1 / 1; border-radius: 16px;
+    background: var(--bg-panel);
+    display: flex; align-items: center; justify-content: center;
     cursor: pointer;
   }
-  .transcript-seg.speaking {
-    background: radial-gradient(ellipse 90% 90% at 30% 50%, rgba(245,158,11,0.25) 0%, rgba(16,95,70,0.22) 100%);
-    color: var(--cream-gold); font-weight: 600; box-shadow: inset 3px 0 0 #6EE7B7;
+  .pad-cell img {
+    width: 78%; height: 78%; object-fit: cover; border-radius: 12px;
+    transition: opacity 0.9s ease, transform 0.9s ease;
   }
 
-  /* 浮動多巴胺數字層 */
-  #rippleLayer { position: fixed; inset: 0; pointer-events: none; z-index: 130; overflow: hidden; }
-  .float-num {
-    position: absolute; transform: translate(-50%, -50%);
-    font-size: 14px; font-weight: 800; color: var(--cream-gold);
-    text-shadow: 0 2px 8px #000, 0 0 14px rgba(245,158,11,0.65);
+  /* 底欄固定 4 大舒心分頁（手機單手拇指最舒服高度） */
+  .bottom-4nav {
+    position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 100%; max-width: 470px; z-index: 60;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+    padding: 8px 14px 12px;
+    background: linear-gradient(180deg, rgba(18,12,7,0.88) 0%, rgba(14,9,5,0.98) 40%);
+  }
+  .b4-tab {
+    border: none; border-radius: 14px; cursor: pointer;
+    padding: 10px 4px;
+    background: var(--bg-panel);
+    color: var(--warm-muted);
+    font-size: 14.5px; font-weight: 700; letter-spacing: 0.10em;
+    text-align: center; white-space: nowrap;
+    transition: background 0.4s ease, color 0.4s ease;
+  }
+  .b4-tab.active {
+    background: var(--bg-button-active);
+    color: var(--gold-title);
+    box-shadow: inset 0 1px 0 rgba(253, 230, 138, 0.24);
+  }
+
+  /* ==================== 一點才彈出・睇完即收起「柔邊卷軸盒」（存檔／真人伴讀／詩歌／54篇心語） ==================== */
+  .sheet-backdrop {
+    position: fixed; inset: 0; z-index: 150;
+    background: rgba(9, 6, 4, 0.72);
+    backdrop-filter: blur(4px);
+    display: flex; align-items: flex-end; justify-content: center;
+  }
+  .sheet-backdrop.closed { display: none; }
+  .warm-sheet {
+    width: 100%; max-width: 470px; max-height: 84vh;
+    background: #1A110A;
+    border-radius: 26px 26px 0 0;
+    box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.88), inset 0 1px 0 rgba(253, 230, 138, 0.18);
+    padding: 18px 20px 26px;
+    display: flex; flex-direction: column; gap: 10px;
+    overflow: hidden;
+  }
+  .sheet-top-row {
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .sheet-title {
+    font-size: 17px; font-weight: 700; color: var(--gold-title); letter-spacing: 0.08em;
+  }
+  .sheet-close-btn {
+    border: none; border-radius: 999px; cursor: pointer;
+    padding: 7px 16px; background: var(--bg-button);
+    color: var(--ivory-text); font-size: 13.5px; font-weight: 700;
+  }
+  .sheet-scroll {
+    overflow-y: auto; flex: 1; padding-right: 4px;
+    display: flex; flex-direction: column; gap: 10px;
+    user-select: text;
+  }
+  .voice-para {
+    padding: 13px 15px; border-radius: 14px;
+    background: rgba(255, 255, 255, 0.03);
+    font-size: 16px; line-height: 1.9; color: var(--warm-muted);
+    cursor: pointer;
+    transition: background 0.5s ease, color 0.5s ease;
+  }
+  .voice-para.active {
+    background: rgba(74, 48, 26, 0.65);
+    color: var(--gold-title);
+  }
+
+  /* 溫柔慢速微光提示（不刺眼、不亂跳） */
+  #calmToast {
+    position: fixed; bottom: 74px; left: 50%; transform: translateX(-50%);
+    z-index: 220; pointer-events: none;
+    padding: 9px 20px; border-radius: 999px;
+    background: rgba(28, 19, 12, 0.94);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.7), inset 0 1px 0 rgba(253,230,138,0.2);
+    color: var(--gold-title); font-size: 14px; font-weight: 600; letter-spacing: 0.08em;
     white-space: nowrap;
-    animation: floatUp 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    opacity: 0; transition: opacity 0.75s ease;
   }
-  @keyframes floatUp {
-    0%   { opacity: 0; transform: translate(-50%, 4px) scale(0.9); }
-    18%  { opacity: 1; transform: translate(-50%, -6px) scale(1.05); }
-    100% { opacity: 0; transform: translate(-50%, -42px) scale(1.0); }
-  }
-
-  @media (max-width: 720px) {
-    .rack-slots-12 { grid-template-columns: repeat(6, 1fr); }
-    .cards-grid-2  { grid-template-columns: 1fr; }
-    .nav6-tab { font-size: 11px; padding: 7px 2px; }
-  }
+  #calmToast.show { opacity: 1; }
 </style>
 </head>
 <body>
 
-<div id="rippleLayer"></div>
-
-<!-- preload="none" 確保任何舊手機與家用網絡首屏 0.4 秒極速開啟，點播邊首先流式載入邊首！ -->
 <audio id="bgmAudio" preload="none" loop></audio>
 <audio id="voiceAudio" preload="none"></audio>
+<div id="calmToast"></div>
 
-<!-- ==================== 老闆／即時離手隱身畫面（一按或 Esc 0.01秒靜音存檔並切換） ==================== -->
-<section id="bossStealthScreen">
-  <div class="memo-box">
-    <h3 style="margin:0 0 12px;color:#1E293B;">📋 今日工作待辦與休息備忘</h3>
-    <ul style="line-height:1.9;font-size:14.5px;color:#475569;">
-      <li>整理本週進度清單與文件歸檔核對</li>
-      <li>每工作 50 分鐘飲水一杯、放鬆肩頸與眼睛 2 分鐘</li>
-      <li>進度已自動寫入網址列（可按 Ctrl+D 存書籤，清 Cookie 亦不會遺失）</li>
-    </ul>
-    <div style="margin-top:24px;display:flex;gap:12px;">
-      <button onclick="downloadInstantSaveTxt()" style="padding:7px 14px;border:1px solid #CBD5E1;border-radius:6px;background:#F1F5F9;cursor:pointer;">下載備份 .txt</button>
-      <button onclick="toggleBossStealth(false)" style="padding:7px 14px;border:1px solid #CBD5E1;border-radius:6px;background:#FFFFFF;color:#64748B;cursor:pointer;">返回聖殿</button>
-    </div>
+<!-- ==================== 老闆／離手日常工作備忘頁（Esc 或點安心存檔內按鈕即切） ==================== -->
+<section id="bossMemoScreen">
+  <div class="memo-sheet">
+    <h3 style="margin:0 0 12px;color:#1E293B;">今日待辦與休息備忘</h3>
+    <p style="font-size:14.5px;line-height:1.85;color:#475569;margin:0 0 18px;">
+      1. 核對本週工作項目與文件歸檔<br>
+      2. 每小時飲暖水一杯，閉目養神兩分鐘<br>
+      3. 進度已自動記於網址書籤內
+    </p>
+    <button onclick="downloadSaveTxt()" style="width:100%;padding:11px;margin-bottom:10px;border:1px solid #CBD5E1;border-radius:8px;background:#F1F5F9;font-size:14px;cursor:pointer;">下載備份文字檔</button>
+    <button onclick="setBossMemo(false)" style="width:100%;padding:11px;border:1px solid #CBD5E1;border-radius:8px;background:#FFFFFF;color:#64748B;font-size:14px;cursor:pointer;">返回曙光聖殿</button>
   </div>
 </section>
 
-<!-- ==================== 頂部永久常駐功能列（任何畫面皆可一秒存書籤/.txt ＋ 老闆離手鍵） ==================== -->
-<header class="global-top-bar">
-  <div class="top-grp">
-    <button class="t-btn" id="topMusicBtn" onclick="toggleQuickMusic(event)">🎵 竹洞簫詩歌 <span id="topMusicHint" style="color:var(--emerald-soft);">播放</span></button>
-    <button class="t-btn" onclick="openRadioScroll('voice')">🎙️ 真人粵語電台</button>
-    <button class="t-btn" onclick="openRadioScroll('scripts54')">📜 54篇心語</button>
-  </div>
-  <div class="top-grp">
-    <button class="t-btn save-highlight" onclick="quickOneClickSave(event)" title="即時寫入網址防清Cookie並下載.txt存檔">💾 一秒存檔(防清Cookie)</button>
-    <button class="t-btn" onclick="openSaveManagerModal()">📂 讀檔/書籤</button>
-    <button class="t-btn boss-btn" onclick="toggleBossStealth(true)" title="快捷鍵 Esc：即刻靜音＋存檔＋切換備忘頁">💼 離手/老闆鍵</button>
-  </div>
-</header>
+<div class="mobile-sanctuary-shell">
 
-<!-- ==================== 第一層：破曉嫩芽 3 段開花互動 COVER ==================== -->
-<section id="coverVeil">
-  <div class="cover-stage-wrap" onclick="tapCoverSprout(event)">
-    <img id="coverMainImg" src="assets/img/intro_01_sprout_anim.webp" alt="破曉晨露嫩芽">
-    <canvas id="coverFxCanvas"></canvas>
-    <div class="sprout-beacon">
-      <div class="beacon-orb"></div>
-      <div class="beacon-pill" id="coverBeaconTxt">✦ 輕觸嫩芽・滴下晨露（1 / 3）</div>
-    </div>
-  </div>
-  <div class="cover-text-area">
-    <h1 id="coverTitle">廢墟裡，用思考點亮微光</h1>
-    <p id="coverSub">第一滴晨露落下嘅時候，乾渴嘅焦土就已經開始靜靜甦醒。<br><span style="font-size:12.5px;color:var(--emerald-soft);">（已啟用免 Cookie 網址自動記憶：隨時按 Ctrl+D 加入書籤，關機清 Cookie 都永不歸零）</span></p>
-    <div>
-      <button class="pill-cta" onclick="tapCoverSprout(event)">🌱 輕觸滋潤嫩芽（看長葉開花＋響起竹洞簫）</button>
-      <button class="pill-cta" style="background:rgba(255,255,255,0.14);" onclick="enterGameMain(event)">直接進入萌寵放牧主台 ▸</button>
-    </div>
-  </div>
-</section>
+  <!-- ==================== 第一幕：破曉 6 段細膩成長封面（100% 零字擋圖・2.4秒雙層融接・說明➔功能➔說明➔進入） ==================== -->
+  <section id="coverScreen">
 
-<!-- ==================== 核心主視圖（FAQ 1=A：三段式萌寵放牧 ＋ 胡桃木架二合一 ＋ 下屏六分頁） ==================== -->
-<main id="pastureConsoleShell">
-  <div class="sanctuary-console">
-
-    <!-- 1. 資源列 -->
-    <div class="res-header-strip">
-      <div class="res-badges">
-        <div class="r-tag">✦ 晨曦暖露 <span id="uiDew">50</span></div>
-        <div class="r-tag">💎 活水晶石 <span id="uiCrystal">12</span></div>
-        <div class="r-tag">🍎 聖果收成 <span id="uiFruit">3</span></div>
-        <div class="r-tag">⚡ 放牧秒產 <span id="uiDps">6</span>/秒</div>
-      </div>
-      <div class="stage-banner-chip" id="uiStageChip">STAGE 1 ・ 晨曦泉源草原</div>
-    </div>
-
-    <!-- 2. 上半屏：全自動聖經萌寵放牧同行舞台 -->
-    <section class="upper-pasture-stage" id="upperPastureStage" onclick="manualBoostPasture(event)">
-      <img id="pastureBgImg" src="assets/img/era1_spring_village.webp" alt="放牧草原">
-      <div class="pasture-top-overlay">
-        <div class="stage-progress-box">
-          <span style="font-size:12px;font-weight:700;color:var(--cream-gold);" id="uiWaveTxt">巡牧淨化 1 / 5</span>
-          <div class="mini-prog-track"><div class="mini-prog-fill" id="uiWaveBar"></div></div>
-        </div>
-        <button class="t-btn" style="pointer-events:auto;" onclick="event.stopPropagation();openPlaygroundMode('roam')">🏞️ 展開全屏賞景＆小遊戲</button>
-      </div>
-
-      <!-- 主角與聖經萌寵同行巡牧隊 -->
-      <div class="pasture-team-parade" id="paradeTeamBox"></div>
-
-      <!-- 右側待淨化煩惱煙霧／晨露甘露球（全自動發射暖光淨化，零壓力！） -->
-      <div class="pasture-target-spot" id="pastureTargetSpot">
-        <img id="pastureTargetImg" src="assets/img/gameC_mist_anim.webp" alt="待淨化迷霧">
-      </div>
-    </section>
-
-    <!-- 3. 中層：胡桃木 12 格聖果與甘露靈珠二合一升階架 -->
-    <section class="middle-walnut-rack">
-      <div class="rack-header">
-        <span style="color:var(--cream-gold);font-weight:700;">✦ 聖果甘露合成木架（最高階 Lv.<span id="uiMaxRackLv">2</span>｜全隊放牧加成 ×<span id="uiRackMult">1.4</span>）</span>
-        <div style="display:flex;gap:6px;align-items:center;">
-          <button class="t-btn" style="padding:3px 10px;font-size:11.5px;" onclick="spawnRackItemManual(event)">✨ 添一粒晨露</button>
-          <button class="t-btn playing" id="btnAutoMerge" style="padding:3px 10px;font-size:11.5px;" onclick="toggleAutoMerge()">⚙️ 全自動二合一：開</button>
-        </div>
-      </div>
-      <div class="rack-slots-12" id="rackSlots12"></div>
-    </section>
-
-    <!-- 4. 下半屏：六分頁動態內容區 -->
-    <section class="lower-panel-viewport" id="lowerTabViewport"></section>
-
-    <!-- 5. 底欄 6 大清晰分頁（100% 純淨聖經主題） -->
-    <nav class="bottom-six-nav">
-      <button class="nav6-tab active" id="nav6_upgrade" onclick="switchConsoleTab('upgrade')"><span class="ico">🌿</span><span>放牧升級</span></button>
-      <button class="nav6-tab" id="nav6_island" onclick="switchConsoleTab('island')"><span class="ico">🏝️</span><span>荒島全自動</span></button>
-      <button class="nav6-tab" id="nav6_pets" onclick="switchConsoleTab('pets')"><span class="ico">🐑</span><span>靈寵成長</span></button>
-      <button class="nav6-tab" id="nav6_seal" onclick="switchConsoleTab('seal')"><span class="ico">📜</span><span>聖印共鳴</span></button>
-      <button class="nav6-tab" id="nav6_games" onclick="switchConsoleTab('games')"><span class="ico">🌤️</span><span>多遊戲庫</span></button>
-      <button class="nav6-tab" id="nav6_radio" onclick="openRadioScroll('voice')"><span class="ico">🎙️</span><span>電台詩歌</span></button>
-    </nav>
-
-  </div>
-</main>
-
-<!-- ==================== 全屏無框賞景 ＆ A撥雲 ／ B種果摸羊 ／ C守城 互通天地 ==================== -->
-<section id="fullscreenPlayground">
-  <img id="pgBgImg" src="assets/img/era1_spring_village.webp" alt="全屏天地">
-
-  <div class="pg-top-strip">
-    <button class="pill-cta" style="margin:0;padding:8px 18px;" onclick="closePlaygroundToConsole()">⬅ 返回三段式萌寵放牧主台</button>
-    <div class="t-btn" id="pgStatusChip">🏞️ 七紀元無界賞景</div>
-  </div>
-
-  <!-- Roam 全屏賞景 -->
-  <div id="pgRoamBox" style="position:absolute;inset:0;z-index:12;">
-    <div style="position:absolute;left:6vw;bottom:18vh;width:clamp(145px,15vw,210px);text-align:center;cursor:pointer;" onclick="petSnowballCheer(event)">
-      <img id="pgLambImg" src="assets/img/pet_01_lamb.webp" loading="lazy" style="width:100%;aspect-ratio:1/1;object-fit:cover;-webkit-mask-image:radial-gradient(circle, #000 50%, transparent 96%);mask-image:radial-gradient(circle, #000 50%, transparent 96%);" alt="小綿羊">
-      <div class="cell-lbl" id="pgLambLbl">小綿羊・雪球（輕撫撒嬌）</div>
-    </div>
-    <div style="position:absolute;right:6vw;bottom:16vh;width:clamp(190px,19vw,285px);aspect-ratio:3/4;cursor:pointer;" onclick="openRadioScroll('scripts54')">
-      <img id="pgHeroImg" src="assets/img/hero_H01_linxi.webp" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:50% 10%;-webkit-mask-image:radial-gradient(ellipse 46% 47% at 50% 48%, #000 42%, transparent 96%);mask-image:radial-gradient(ellipse 46% 47% at 50% 48%, #000 42%, transparent 96%);" alt="同行夥伴">
-    </div>
-    <div id="pgEraPills" style="position:absolute;bottom:74px;left:50%;transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;gap:6px;width:92vw;"></div>
-  </div>
-
-  <!-- Game A 撥散烏雲 -->
-  <div id="pgGameABox" style="display:none;">
-    <div class="cloud-sky-grid" id="pgCloudGrid"></div>
-  </div>
-
-  <!-- Game B 溪畔種聖果摸小羊 -->
-  <div id="pgGameBBox" style="display:none;">
-    <div class="farm-flex">
-      <div class="plots-6" id="pgPlots6"></div>
-      <div style="width:clamp(180px,22vw,250px);text-align:center;cursor:pointer;" onclick="petSnowballCheer(event)">
-        <img id="pgFarmLamb" src="assets/img/pet_01_lamb.webp" loading="lazy" style="width:100%;aspect-ratio:1/1;object-fit:cover;-webkit-mask-image:radial-gradient(circle, #000 52%, transparent 96%);mask-image:radial-gradient(circle, #000 52%, transparent 96%);" alt="雪球">
-        <div class="cell-lbl" id="pgFarmLambLbl">💛 輕撫小綿羊雪球看瞇眼撒嬌</div>
+    <!-- 純淨無字美圖窗：雙圖層絲滑疊化，入面 0 文字、0 閃點！ -->
+    <div class="pure-art-window" onclick="nurtureSproutStep()">
+      <div class="art-breath-stage">
+        <img id="covImgA" class="art-layer" src="assets/img/cover_s1_dew.webp" alt="破曉晨露" style="opacity:1;z-index:2;">
+        <img id="covImgB" class="art-layer" src="assets/img/cover_s2_puddle.webp" alt="破曉演進" style="opacity:0;z-index:1;">
+        <div id="covMist" class="transition-mist-veil"></div>
       </div>
     </div>
-  </div>
 
-  <!-- Game C 50%按住守微光城 -->
-  <div id="pgGameCBox" style="display:none;position:absolute;inset:64px 2vw 74px;touch-action:none;" onclick="manualPurifyMistC(event)">
-    <div style="position:absolute;left:4vw;bottom:3vh;z-index:18;display:flex;align-items:flex-end;gap:12px;" onclick="event.stopPropagation()">
-      <img src="assets/img/hero_H03_luoen.webp" loading="lazy" style="width:130px;aspect-ratio:3/4;object-fit:cover;-webkit-mask-image:radial-gradient(ellipse 46% 47% at 50% 48%, #000 44%, transparent 96%);mask-image:radial-gradient(ellipse 46% 47% at 50% 48%, #000 44%, transparent 96%);" alt="羅恩">
-      <button class="pill-cta" id="btnHoldGuardC" style="touch-action:none;">🔥 按住／點此切換 50% 自動守望（或親手點迷霧享雙倍）</button>
+    <!-- 畫窗外下方：6 點靜謐進度珠 -->
+    <div class="quiet-dots-row" id="covDotsRow">
+      <span class="q-dot lit"></span>
+      <span class="q-dot"></span>
+      <span class="q-dot"></span>
+      <span class="q-dot"></span>
+      <span class="q-dot"></span>
+      <span class="q-dot"></span>
     </div>
-    <div id="pgMistArena" style="position:absolute;inset:0;pointer-events:auto;"></div>
-  </div>
 
-  <nav class="pg-bottom-dock">
-    <button class="t-btn" onclick="openPlaygroundMode('roam')">🏞️ 七紀元賞景</button>
-    <button class="t-btn" onclick="openPlaygroundMode('gameA')">🌤️ A. 撥雲露晨光</button>
-    <button class="t-btn" onclick="openPlaygroundMode('gameB')">🌿 B. 種聖果摸小羊</button>
-    <button class="t-btn" onclick="openPlaygroundMode('gameC')">🛡️ C. 50%按住守城</button>
-  </nav>
-</section>
+    <!-- 嚴格「說明 ➔ 功能 ➔ 說明 ➔ 進入」四拍單行結構（港人心讀順暢帶「可／會」，每句必單行！） -->
+    <div class="rhythm-stack">
+      <div class="one-line-note primary-note" id="covNote1">晨露初凝，焦土靜待甦醒</div>
 
-<!-- ==================== 彈出式「真人粵語電台 ＆ 9首竹洞簫詩歌 ＆ 54篇心語卷軸盒」 ==================== -->
-<div class="modal-backdrop closed" id="radioModal" onclick="if(event.target===this) closeRadioScroll()">
-  <div class="warm-modal-card">
-    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
-      <div style="display:flex;flex-wrap:wrap;gap:6px;">
-        <button class="t-btn" id="rTab_voice" onclick="switchRadioTab('voice')">🎙️ 真人廣東話伴讀（同步文稿）</button>
-        <button class="t-btn" id="rTab_music" onclick="switchRadioTab('music')">🎵 竹洞簫＆粵語詩歌（9首真MP3）</button>
-        <button class="t-btn" id="rTab_scripts54" onclick="switchRadioTab('scripts54')">📜 54篇初衷與十二處境心語</button>
+      <button class="one-line-btn" id="covBtnNurture" onclick="nurtureSproutStep()">輕觸可滋潤嫩芽</button>
+
+      <div class="one-line-note" id="covNote2">竹洞簫聲會隨晨光輕輕響起</div>
+
+      <button class="one-line-btn soft-secondary" onclick="enterSanctuaryMain()">步入曙光聖殿</button>
+    </div>
+
+  </section>
+
+  <!-- ==================== 第二幕：主聖殿（手機直向單欄・零字擋圖・每句一行・每功能一行） ==================== -->
+  <section id="mainSanctuaryScreen">
+
+    <!-- 頂部僅 3 粒清爽短鍵（單一溫潤色調，絕不折行） -->
+    <header class="top-calm-3bar">
+      <button class="top-short-btn" id="topBtnMusic" onclick="toggleCalmMusic()">竹洞簫樂</button>
+      <button class="top-short-btn" onclick="openSheet('radio')">粵語電台</button>
+      <button class="top-short-btn" onclick="openSheet('save')">安心存檔</button>
+    </header>
+
+    <!-- 上方純淨無字風景畫窗（雙圖層 2.4 秒柔和融接，入面 0 文字遮擋！） -->
+    <div class="pure-art-window" onclick="gentleTouchScene()">
+      <div class="art-breath-stage">
+        <img id="mainBgA" class="art-layer" src="assets/img/era1_spring_village.webp" alt="聖殿天地" style="opacity:1;z-index:2;">
+        <img id="mainBgB" class="art-layer" src="assets/img/era2_manna_oasis.webp" alt="聖殿遠景" style="opacity:0;z-index:1;">
+        <div id="mainMist" class="transition-mist-veil"></div>
       </div>
-      <button class="t-btn" onclick="closeRadioScroll()">✕ 收起卷軸</button>
+      <div class="quiet-companions-row">
+        <img id="scenePetImg" class="quiet-pet-fig" src="assets/img/pet_01_lamb.webp" alt="小綿羊">
+        <img id="sceneHeroImg" class="quiet-hero-fig" src="assets/img/hero_H01_linxi.webp" alt="同行夥伴">
+      </div>
     </div>
-    <div class="modal-scroll-area" id="radioModalBody"></div>
-  </div>
+
+    <!-- 畫窗下方單行狀態區（絕不壓圖） -->
+    <div class="status-two-lines">
+      <div class="status-place-line" id="uiPlaceLine">第 1 站・晨曦泉源草原</div>
+      <div class="status-res-line" id="uiResLine">晨曦暖露 68　｜　聖果 5　｜　晶石 15</div>
+    </div>
+
+    <!-- 四大舒心分頁動態單欄區（每句一行、每個功能一行） -->
+    <div id="mainTabContent" class="rhythm-stack"></div>
+
+  </section>
+
 </div>
 
-<!-- ==================== 彈出式「防清 Cookie 書籤網址 ＆ .txt 存讀檔管理盒」 ==================== -->
-<div class="modal-backdrop closed" id="saveModal" onclick="if(event.target===this) closeSaveManagerModal()">
-  <div class="warm-modal-card" style="max-width:580px;">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-      <h3 style="margin:0;color:var(--cream-gold);font-size:18px;">💾 永不丟失存檔護照（防按 X 清晒 Cookie 雙保險）</h3>
-      <button class="t-btn" onclick="closeSaveManagerModal()">✕ 關閉</button>
+<!-- 底欄 4 大舒心分頁（大字單手易按） -->
+<nav class="bottom-4nav" id="bottomNav4" style="display:none;">
+  <button class="b4-tab active" id="b4_pasture" onclick="switchMainTab('pasture')">放牧</button>
+  <button class="b4-tab" id="b4_island" onclick="switchMainTab('island')">荒島</button>
+  <button class="b4-tab" id="b4_relax" onclick="switchMainTab('relax')">減壓</button>
+  <button class="b4-tab" id="b4_soul" onclick="switchMainTab('soul')">心語</button>
+</nav>
+
+<!-- ==================== 一點才彈出・睇完即關閉「柔邊底部卷軸抽屜」 ==================== -->
+<div class="sheet-backdrop closed" id="sheetBackdrop" onclick="if(event.target===this) closeSheet()">
+  <div class="warm-sheet">
+    <div class="sheet-top-row">
+      <div class="sheet-title" id="sheetTitleTxt">心語卷軸</div>
+      <button class="sheet-close-btn" onclick="closeSheet()">收起卷軸</button>
     </div>
-    <div class="modal-scroll-area" style="font-size:13.5px;line-height:1.75;color:var(--ivory-pure);">
-      <p style="margin-top:0;color:var(--emerald-soft);font-weight:700;">
-        ✦ 你的進度已即時編碼入瀏覽器網址尾巴（#DAWN4_...）！
-      </p>
-      <p>
-        1. <strong>方法一（書籤永生法）</strong>：直接按鍵盤 <code>Ctrl + D</code>（或手機「加入書籤」），就算關閉瀏覽器時清光所有 Cookie，下次點開呢個書籤即 100% 還原並領取離線收益！<br>
-        2. <strong>方法二（一秒 .txt 存檔法）</strong>：點下方「下載 .txt 存檔檔」，隨時揀檔或貼入文字碼一秒還原。
-      </p>
-      <div style="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;">
-        <button class="pill-cta" style="margin:0;" onclick="downloadInstantSaveTxt()">📥 下載 曙光存檔.txt</button>
-        <button class="pill-cta" style="margin:0;" onclick="copyBookmarkSaveUrl()">📋 複製帶存檔嘅專屬網址</button>
-        <label class="pill-cta" style="margin:0;background:rgba(255,255,255,0.16);display:inline-block;">
-          📂 揀選 .txt 存檔還原
-          <input type="file" accept=".txt" style="display:none;" onchange="uploadSaveTxtFile(this)">
-        </label>
-      </div>
-      <textarea id="saveCodeArea" rows="3" style="width:100%;border-radius:12px;background:#0D0805;color:var(--cream-gold);border:1px solid #422916;padding:10px;font-size:12px;" placeholder="亦可在此貼上存檔碼後按下方還原"></textarea>
-      <div style="margin-top:8px;">
-        <button class="act-gold-btn" onclick="importFromTextarea()">✨ 從上方文字碼還原進度</button>
-      </div>
-    </div>
+    <div class="sheet-scroll" id="sheetBodyBox"></div>
   </div>
 </div>
 
 <script>
 const DATA = {"music_and_hymns": [{"id": "bgm_00_dongxiao_sanctuary_main", "kind": "BGM", "title_zh": "曙光主旋律・竹洞簫獨奏與木豎琴清泉", "rel_url": "assets/audio/bgm_00_dongxiao_sanctuary_main.mp3", "duration_sec": 95.0, "bytes": 1964131, "sha256_16": "b0bf84ed4fd1d0cb"}, {"id": "bgm_01_dongxiao_harp_dawn", "kind": "BGM", "title_zh": "晨曦竹笛與十弦木豎琴", "rel_url": "assets/audio/bgm_01_dongxiao_harp_dawn.mp3", "duration_sec": 53.7, "bytes": 1212068, "sha256_16": "899bddc4e75ba77c"}, {"id": "bgm_02_pastoral_flute_meadow", "kind": "BGM", "title_zh": "海風竹簫與綠洲安息慢板", "rel_url": "assets/audio/bgm_02_pastoral_flute_meadow.mp3", "duration_sec": 34.4, "bytes": 762514, "sha256_16": "23088aa5f02a8a97"}, {"id": "bgm_03_olive_citadel_strings", "kind": "BGM", "title_zh": "橄欖山木豎琴與溫暖大提琴", "rel_url": "assets/audio/bgm_03_olive_citadel_strings.mp3", "duration_sec": 102.8, "bytes": 2170162, "sha256_16": "51459586cb565f31"}, {"id": "bgm_04_tranquil_harbor_lullaby", "kind": "BGM", "title_zh": "靜海漁港星光木琴與弦樂", "rel_url": "assets/audio/bgm_04_tranquil_harbor_lullaby.mp3", "duration_sec": 45.0, "bytes": 1019448, "sha256_16": "68020d442199ca38"}, {"id": "bgm_05_garden_dew_breeze", "kind": "BGM", "title_zh": "破曉洞簫與聖果莊園晨風", "rel_url": "assets/audio/bgm_05_garden_dew_breeze.mp3", "duration_sec": 27.7, "bytes": 618590, "sha256_16": "e723da7a44d16d0f"}, {"id": "hymn_01_hosea2_forever_betrothed_yue", "kind": "HYMN_YUE", "title_zh": "粵語療癒詩歌《永遠歸我・曠野安慰與指望之門》（何西阿書二章）", "rel_url": "assets/audio/hymn_01_hosea2_forever_betrothed_yue.mp3", "duration_sec": 230.0, "timed_lyrics": [{"start": 0, "end": 19, "text": "（竹洞簫與溫暖鋼琴前奏・曠野微風呼吸）"}, {"start": 19, "end": 40, "text": "那時她配戴耳環，隨從她所愛的，卻忘記我，這是耶和華說的。"}, {"start": 40, "end": 54, "text": "後來我必勸導她，領她到曠野，對她說安慰的話。"}, {"start": 54, "end": 70, "text": "她從那裏出來，我必賜她葡萄園，又賜她亞割谷作為指望的門。"}, {"start": 70, "end": 95, "text": "她必在那裏應聲歌唱，與幼年的日子一樣，與從埃及地上來的時候相同。"}, {"start": 95, "end": 240, "text": "我必聘你永遠歸我為妻，以仁義、公平、慈愛、憐憫聘你歸我。"}], "bytes": 4747950, "sha256_16": "669c8c1502aa1dbb"}, {"id": "hymn_02_1cor13_love_never_fails_yue", "kind": "HYMN_YUE", "title_zh": "粵語療癒詩歌《愛是恆久忍耐・寄居微光》（哥林多前書十三章）", "rel_url": "assets/audio/hymn_02_1cor13_love_never_fails_yue.mp3", "duration_sec": 262.8, "timed_lyrics": [{"start": 0, "end": 19, "text": "（小提琴與清澈鋼琴前奏・夜雨後的微光）"}, {"start": 19, "end": 38, "text": "我若能說萬人的方言，並天使的話語，卻沒有愛，我就成了鳴的鑼、響的鈸一般。"}, {"start": 38, "end": 68, "text": "我若有先知講道之能，也明白各樣的奧秘、各樣的知識，而且有全備的信，卻沒有愛，我就算不得甚麼。"}, {"start": 68, "end": 84, "text": "我若將所有的賙濟窮人，又捨己身叫人焚燒，卻沒有愛，仍然與我無益。"}, {"start": 84, "end": 240, "text": "愛是恆久忍耐，又有恩慈；凡事包容，凡事相信，凡事盼望，凡事忍耐。愛是永不止息。"}], "bytes": 5324607, "sha256_16": "7670c7b33b07a04c"}, {"id": "hymn_03_song8_under_apple_tree_yue", "kind": "HYMN_YUE", "title_zh": "粵語療癒詩歌《蘋果樹下・右手將我抱住》（雅歌八章）", "rel_url": "assets/audio/hymn_03_song8_under_apple_tree_yue.mp3", "duration_sec": 203.8, "timed_lyrics": [{"start": 0, "end": 18, "text": "（清澈鋼琴與溫暖大提琴前奏・真蘋果樹下嘅安歇香氣）"}, {"start": 18, "end": 36, "text": "他的左手必在我頭下，他的右手必將我抱住。"}, {"start": 36, "end": 61, "text": "耶路撒冷的眾女子啊，我囑咐你們：不要驚動、不要叫醒我所親愛的，等他自己情願。"}, {"start": 61, "end": 71, "text": "那靠著良人從曠野上來的是誰呢？"}, {"start": 71, "end": 95, "text": "我在蘋果樹下叫醒你；你母親在那裏為你劬勞，生養你的在那裏為你劬勞。"}, {"start": 95, "end": 220, "text": "求你將我放在你心上如印記，帶在你臂上如戳記；因為愛情如死之堅強，眾水不能息滅。"}], "bytes": 4326609, "sha256_16": "58a95505873b0a63"}], "acoustic_sfx": [{"id": "sfx_01_wooden_harp_dew", "rel_url": "assets/audio/sfx_01_wooden_harp_dew.mp3", "bytes": 24444}, {"id": "sfx_02_kalimba_sunbeam", "rel_url": "assets/audio/sfx_02_kalimba_sunbeam.mp3", "bytes": 26122}, {"id": "sfx_03_harp_harvest_bloom", "rel_url": "assets/audio/sfx_03_harp_harvest_bloom.mp3", "bytes": 29042}, {"id": "sfx_04_flute_peace_breeze", "rel_url": "assets/audio/sfx_04_flute_peace_breeze.mp3", "bytes": 29885}], "spoken_radio": [{"id": "radio_ep01_psalm13_warm05_yue", "title_zh": "深夜電台真人伴讀 EP01｜詩篇十三篇・祈禱好似石頭跌落海嘅夜晚", "speaker_zh": "瑟芙（CosyVoice2-Yue + LoRA 溫柔港女 V01 真人聲線）", "rel_url": "assets/audio/radio_ep01_psalm13_warm05_yue.mp3", "duration_sec": 219.6, "segments": [{"start": 0.0, "end": 25.0, "html": "夜深靜落嚟，出面街燈映住窗簾。<br>唔知你而家係咪仲未瞓得着呢？手機螢幕熄咗又着、着咗又熄。<br>明明好攰，但係個腦停唔到咁轉。<br>最難頂嘅未必係件事本身，係你祈禱咗好耐，好似石頭跌落海，連半點回音都冇，心入面嗰份無力感真係好重。"}, {"start": 25.0, "end": 44.5, "html": "如果今晚你都係咁，我想陪你聽一首好舊嘅詩，係聖經詩篇第十三篇第一同第二節。<br>寫呢首詩嘅大衛，一開口冇半句客套，直接將心底嗰句吶喊攤出嚟，佢話："}, {"start": 44.5, "end": 62.5, "html": "「耶和華啊，你忘記我要到幾時呢？要到永遠嗎？<br>　你掩面不顧我要到幾時呢？<br>　我心裏籌算，終日愁苦，要到幾時呢？<br>　我的仇敵升高壓制我，要到幾時呢？」"}, {"start": 62.5, "end": 81.0, "html": "你聽下，短短兩節，佢連問咗四次「到幾時呢」。<br>好多人覺得信　神就要乖乖哋，唔可以怨、唔可以問；<br>但係大衛冇幫　神講好話，佢將最真實嘅痛，直頭擺上枱面。"}, {"start": 81.0, "end": 105.5, "html": "佢第一句問，你忘記我要到幾時。<br>喺希伯來文入面，呢個忘記唔係指老人家冇記性，<br>而係好似話：我哋明明約定咗㗎嘛，你應承過會睇住我，點解遲遲唔出手呢？<br>嗰種等到頸都長嘅煎熬，大衛完全講中晒。"}, {"start": 105.5, "end": 128.5, "html": "跟住佢話，你掩面不顧我。<br>喺舊約聖經入面，　神嘅臉光照住你，代表佢嘅恩典喺你身邊；<br>大衛覺得　神好似特登擰轉面唔望佢，嗰種被冷落嘅孤單真係好難受。"}, {"start": 128.5, "end": 155.0, "html": "第三句，佢話自己心裏籌算，終日愁苦。<br>個腦不斷諗計、不斷打轉，點諗都諗唔通；<br>連大日頭出晒太陽嗰陣，心入面嗰陣鬱悶，由朝捱到晚都甩唔到。"}, {"start": 155.0, "end": 180.0, "html": "不過成段經文最觸動我嘅，係佢一邊喊住話自己被遺忘，一邊都仲係直接叫住「耶和華」。<br>佢冇收埋自己，冇轉身行開，就算覺得　神唔理佢，都係捉住　神嚟懇求。<br>呢份唔肯放手嘅真實，本身就已經係好深嘅關係。"}, {"start": 180.0, "end": 199.0, "html": "老友，今晚我唔會同你講聽朝瞓醒就會冇事。<br>因為好多難關真係唔係一晚過得到，亦都唔係因為你信心唔夠先會覺得攰。<br>今晚唔使夾硬搵答案，亦都唔使扮到自己好堅強。"}, {"start": 199.0, "end": 222.0, "html": "如果你仲未瞓得着，不如就咁合埋眼深呼吸一下，<br>將你心入面嗰句「到幾時呢」，原原本本交喺　神面前。<br>今夜，就咁樣已經好夠，我喺呢度陪住你，慢慢唞下啦。"}], "bytes": 5272749, "sha256_16": "c300ffd5d8aa2e5a"}, {"id": "radio_ep02_malachi1_warm05_yue", "title_zh": "深夜電台真人伴讀 EP02｜瑪拉基書一章・背起心頭重擔嘅同行", "speaker_zh": "恩雅（CosyVoice2-Yue + LoRA 溫柔港女 V01 真人聲線）", "rel_url": "assets/audio/radio_ep02_malachi1_warm05_yue.mp3", "duration_sec": 29.9, "segments": [{"start": 0.0, "end": 11.0, "html": "瑪拉基書第一章第一節，喺嗰度講緊乜嘢呢？<br>「耶和華藉住瑪拉基傳俾以色列嘅默示。」"}, {"start": 11.0, "end": 24.5, "html": "「默示」呢個詞，一開口就已經好沉重。<br>先知接到手嘅唔係一句輕飄飄嘅說話，係一份要背起嚟嘅重量。"}, {"start": 24.5, "end": 35.0, "html": "因為「默示」喺原文入面，正正譯作「重擔」。<br>你心頭背住嗰份講唔出嘅重擔，　神一直都睇見，亦願意同你一齊背起。"}], "bytes": 598604, "sha256_16": "fc4a2ca2f22049ee"}], "soul_scripts_54": [{"script_id": "ORIGIN_01", "channel": "ORIGIN", "channel_zh": "曙光初衷・深夜營火獨白", "tragedy_code": "ORIGIN_BORDERLESS", "title_zh": "點解呢度冇一個方框", "speaker_id": "H01", "speaker_zh": "林曦・深夜電台初衷獨白", "voice_id": "V_M01", "era_idx": 1, "acoustic_preset": "DONGXIAO_OCEAN_18", "acoustic_desc": "18次/分海浪輕拍＋F調洞簫長音（-18 LUFS）", "bible_anchor": "詩篇 18:19（領我到寬闊之處）", "cultural_note_27": "27語皆保留『跳出生活牢籠與制度方框、走入無邊界曠野晨光』意象", "text_yue_br": "夜深喇，歡迎你行入嚟坐低。你有冇發覺，<br>呢度連一個硬生生嘅方框都冇？<br>因為喺出面嘅世界，每個人日日都被工作格仔、<br>帳單同埋別人嘅眼光框死晒，抖啖氣都覺得窄。<br>我哋起呢座無界聖殿，<br>就係想撤走晒所有圍牆同死線。喺呢度，<br>你唔使趕進度，亦唔使做俾邊個睇，<br>安安靜靜做返你自己就夠喇。", "seq": 1, "text_yue_plain": "夜深喇，歡迎你行入嚟坐低。你有冇發覺，\n呢度連一個硬生生嘅方框都冇？\n因為喺出面嘅世界，每個人日日都被工作格仔、\n帳單同埋別人嘅眼光框死晒，抖啖氣都覺得窄。\n我哋起呢座無界聖殿，\n就係想撤走晒所有圍牆同死線。喺呢度，\n你唔使趕進度，亦唔使做俾邊個睇，\n安安靜靜做返你自己就夠喇。", "char_count": 132, "sha256_16": "657711e2ef610cc9", "created_at": "2026-12-29T14:54:09+08:00"}, {"script_id": "ORIGIN_02", "channel": "ORIGIN", "channel_zh": "曙光初衷・深夜營火獨白", "tragedy_code": "ORIGIN_18_RESONANCE", "title_zh": "洞簫與海浪十八次呼吸嘅秘密", "speaker_id": "H02", "speaker_zh": "瑟芙・深夜聲學筆記", "voice_id": "V_F13", "era_idx": 5, "acoustic_preset": "DONGXIAO_OCEAN_18", "acoustic_desc": "16-18次/分海浪漸慢引導至6次/分0.1Hz心率共振", "bible_anchor": "詩篇 93:4 / 馬可福音 4:39（平靜風浪）", "cultural_note_27": "東亞用竹洞簫，中東轉奈伊蘆笛，歐美轉木長笛與大提琴泛音，海浪節律全球共通", "text_yue_br": "你聽下耳邊呢陣海浪聲，<br>同埋遠處嗰縷竹洞簫嘅氣息。<br>海邊嘅浪每分鐘大約拍岸十八次，<br>而人平靜落嚟嗰陣嘅呼吸，<br>啱啱好又係十八次左右。<br>當你個心好亂、呼吸好急嗰陣，<br>洞簫溫潤嘅竹管震動會先輕輕接住你嘅節奏，<br>再好似退潮咁，帶住你一呼、一吸慢慢放緩，<br>去返最舒服安穩嘅心跳入面。", "seq": 2, "text_yue_plain": "你聽下耳邊呢陣海浪聲，\n同埋遠處嗰縷竹洞簫嘅氣息。\n海邊嘅浪每分鐘大約拍岸十八次，\n而人平靜落嚟嗰陣嘅呼吸，\n啱啱好又係十八次左右。\n當你個心好亂、呼吸好急嗰陣，\n洞簫溫潤嘅竹管震動會先輕輕接住你嘅節奏，\n再好似退潮咁，帶住你一呼、一吸慢慢放緩，\n去返最舒服安穩嘅心跳入面。", "char_count": 129, "sha256_16": "1dbe717a9b4554fd", "created_at": "2026-12-29T14:54:09+08:00"}, {"script_id": "ORIGIN_03", "channel": "ORIGIN", "channel_zh": "曙光初衷・深夜營火獨白", "tragedy_code": "ORIGIN_APPLE_LIMBIC", "title_zh": "房入面一隻真蘋果嘅香氣", "speaker_id": "H05", "speaker_zh": "恩雅・邊緣系統療癒手記", "voice_id": "V_F13", "era_idx": 8, "acoustic_preset": "HARP_SPRING_DEW", "acoustic_desc": "溫潤木豎琴分解和弦＋清晨溪水微滴", "bible_anchor": "雅歌 2:3-5（蘋果樹下安歇暢快）", "cultural_note_27": "依各地原生果木微調（溫帶紅蘋果、地中海無花果與香櫞、熱帶熟果清香）", "text_yue_br": "有陣時人傷得太重，<br>聽咩大道理都會覺得抗拒同好攰。<br>就好似喺間房度擺一隻新鮮真蘋果，<br>佢唔會同你講半句說話，但嗰陣淡淡嘅天然果香，<br>會穿過大腦深處嘅邊緣系統，<br>不知不覺令繃緊嘅神經鬆返落嚟。<br>我哋整呢隻遊戲都係一樣，唔逼你聽教訓，<br>只想好似嗰隻蘋果咁，靜靜陪你舒緩心入面嘅痛。", "seq": 3, "text_yue_plain": "有陣時人傷得太重，\n聽咩大道理都會覺得抗拒同好攰。\n就好似喺間房度擺一隻新鮮真蘋果，\n佢唔會同你講半句說話，但嗰陣淡淡嘅天然果香，\n會穿過大腦深處嘅邊緣系統，\n不知不覺令繃緊嘅神經鬆返落嚟。\n我哋整呢隻遊戲都係一樣，唔逼你聽教訓，\n只想好似嗰隻蘋果咁，靜靜陪你舒緩心入面嘅痛。", "char_count": 131, "sha256_16": "9cb5c57b155e8c12", "created_at": "2026-12-29T14:54:09+08:00"}, {"script_id": "ORIGIN_04", "channel": "ORIGIN", "channel_zh": "曙光初衷・深夜營火獨白", "tragedy_code": "ORIGIN_DOPAMINE_REST", "title_zh": "單單上嚟聽歌種田都已經好好", "speaker_id": "H01", "speaker_zh": "林曦・莊園晚風夜話", "voice_id": "V_M01", "era_idx": 8, "acoustic_preset": "HARP_SPRING_DEW", "acoustic_desc": "田園木吉他泛音＋微風吹過麥田沙沙聲", "bible_anchor": "詩篇 23:2（使我躺臥在青草地上，領我在可安歇的水邊）", "cultural_note_27": "全語系保留零KPI強迫、隨時停低賞景聽歌即有正向回饋之慢活節奏", "text_yue_br": "今日入嚟，你唔一定要去打怪闖關㗎。<br>如果你今日已經耗盡晒力氣，<br>不如就坐喺溪邊聽首柔和嘅歌，<br>又或者淋下幾棵無花果苗、摸下隻白綿羊、<br>玩兩局唔計時嘅撥雲小遊戲。<br>每一次輕輕觸碰綻放嘅微光，<br>都係想幫你個腦減低少少皮質醇壓力，<br>派返一滴溫柔嘅多巴胺俾你，今晚瞓個好覺。", "seq": 4, "text_yue_plain": "今日入嚟，你唔一定要去打怪闖關㗎。\n如果你今日已經耗盡晒力氣，\n不如就坐喺溪邊聽首柔和嘅歌，\n又或者淋下幾棵無花果苗、摸下隻白綿羊、\n玩兩局唔計時嘅撥雲小遊戲。\n每一次輕輕觸碰綻放嘅微光，\n都係想幫你個腦減低少少皮質醇壓力，\n派返一滴溫柔嘅多巴胺俾你，今晚瞓個好覺。", "char_count": 126, "sha256_16": "25eb005aa6ea25e1", "created_at": "2026-12-29T14:54:09+08:00"}, {"script_id": "ORIGIN_05", "channel": "ORIGIN", "channel_zh": "曙光初衷・深夜營火獨白", "tragedy_code": "ORIGIN_NEVER_STARVE", "title_zh": "缺席幾耐都唔會餓死嘅小綿羊", "speaker_id": "H04", "speaker_zh": "艾妲婆婆・牧場燈下夜話", "voice_id": "V_F16", "era_idx": 1, "acoustic_preset": "SHEEP_BELL_CELLO", "acoustic_desc": "遠處古銅小羊鈴＋溫暖大提琴長弓", "bible_anchor": "以賽亞書 40:11（他必像牧人牧養自己的羊群，懷抱羊羔）", "cultural_note_27": "全文化圈嚴守零懲罰回歸機制，消除現代人斷簽焦慮", "text_yue_br": "出面好多遊戲，只要你幾日唔得閒上線，<br>種落嘅花就會枯，養緊嘅小動物就會挨餓。<br>但喺曙光草原入面，就算你忙咗成個月先至返嚟，<br>小綿羊雪球同埋白鴿平安一樣會食得飽飽、<br>健健康康咁跑過嚟迎接你。<br>因為呢個世界已經夠多責備喇，<br>呢度永遠唔會扣你分，門永遠為你留住盞暖燈。", "seq": 5, "text_yue_plain": "出面好多遊戲，只要你幾日唔得閒上線，\n種落嘅花就會枯，養緊嘅小動物就會挨餓。\n但喺曙光草原入面，就算你忙咗成個月先至返嚟，\n小綿羊雪球同埋白鴿平安一樣會食得飽飽、\n健健康康咁跑過嚟迎接你。\n因為呢個世界已經夠多責備喇，\n呢度永遠唔會扣你分，門永遠為你留住盞暖燈。", "char_count": 125, "sha256_16": "618bb7f8ea227040", "created_at": "2026-12-29T14:54:09+08:00"}, {"script_id": "ORIGIN_06", "channel": "ORIGIN", "channel_zh": "曙光初衷・深夜營火獨白", "tragedy_code": "ORIGIN_CLOUD_MOLE", "title_zh": "溫柔撥開烏雲嘅減壓小遊戲", "speaker_id": "H07", "speaker_zh": "阿拾・胡桃木棋台夜話", "voice_id": "V_YM03", "era_idx": 3, "acoustic_preset": "WALNUT_CHIME_SOFT", "acoustic_desc": "溫潤胡桃木琴敲擊＋清泉泛音", "bible_anchor": "約伯記 37:15-21（風吹散雲彩，金光從北方出來）", "cultural_note_27": "將傳統打地鼠去暴力化，轉為指尖輕拍驅散煩惱烏雲露出暖陽", "text_yue_br": "有陣時心入面塞住一團悶氣，講又講唔出，<br>個人好似俾厚厚嘅烏雲壓住咁。<br>所以我哋喺胡桃木琥珀台上面，<br>擺咗十三款冇倒數紅字、<br>亦冇失敗畫面嘅減壓小遊戲。<br>好似輕輕拍散一朵朵灰色小悶雲，<br>每撥開一朵就透出一束晨光同木琴清音，<br>唔係靠暴力發洩，<br>而係陪你將心頭大石一粒一粒輕輕放低。", "seq": 6, "text_yue_plain": "有陣時心入面塞住一團悶氣，講又講唔出，\n個人好似俾厚厚嘅烏雲壓住咁。\n所以我哋喺胡桃木琥珀台上面，\n擺咗十三款冇倒數紅字、\n亦冇失敗畫面嘅減壓小遊戲。\n好似輕輕拍散一朵朵灰色小悶雲，\n每撥開一朵就透出一束晨光同木琴清音，\n唔係靠暴力發洩，\n而係陪你將心頭大石一粒一粒輕輕放低。", "char_count": 130, "sha256_16": "30ab045416f30189", "created_at": "2026-12-29T14:54:09+08:00"}, {"script_id": "ORIGIN_07", "channel": "ORIGIN", "channel_zh": "曙光初衷・深夜營火獨白", "tragedy_code": "ORIGIN_BROKEN_BRICKS", "title_zh": "碎咗嘅磚都可以重砌一個家", "speaker_id": "H08", "speaker_zh": "晏川・營火守夜獨白", "voice_id": "V_M01", "era_idx": 6, "acoustic_preset": "CAMPFIRE_CELLO_WARM", "acoustic_desc": "柔和柴火微響＋深沉溫暖大提琴與木吉他", "bible_anchor": "以賽亞書 61:3-4（華冠代替灰塵，重修歷代荒涼之城）", "cultural_note_27": "呼應東亞金繼修復、中東古石重築與歐美荒園重生之跨文化復原力", "text_yue_br": "好多人行到人生半路，<br>望住成地碎晒嘅計劃同關係，<br>會覺得自己已經爛晒冇得救。<br>但你望下我哋由三乘三小廢墟開始砌起嘅莊園，<br>每一塊有裂痕嘅舊石頭，都冇俾人當垃圾丟走。<br>只要用暖金樹脂同耐心重新拼合，<br>碎過嘅磚反而比以前更捱得住風雨。<br>你過去受過嘅傷唔係報廢證明，<br>係你重砌新家嘅基石。", "seq": 7, "text_yue_plain": "好多人行到人生半路，\n望住成地碎晒嘅計劃同關係，\n會覺得自己已經爛晒冇得救。\n但你望下我哋由三乘三小廢墟開始砌起嘅莊園，\n每一塊有裂痕嘅舊石頭，都冇俾人當垃圾丟走。\n只要用暖金樹脂同耐心重新拼合，\n碎過嘅磚反而比以前更捱得住風雨。\n你過去受過嘅傷唔係報廢證明，\n係你重砌新家嘅基石。", "char_count": 133, "sha256_16": "08803d80658441ff", "created_at": "2026-12-29T14:54:09+08:00"}, {"script_id": "ORIGIN_08", "channel": "ORIGIN", "channel_zh": "曙光初衷・深夜營火獨白", "tragedy_code": "ORIGIN_31107_SCROLL", "title_zh": "三萬一千一百零七節嘅活水陪伴", "speaker_id": "H04", "speaker_zh": "艾妲婆婆・古卷燈下獨白", "voice_id": "V_F16", "era_idx": 4, "acoustic_preset": "DONGXIAO_OCEAN_18", "acoustic_desc": "洞簫低音泛音＋羊皮古卷輕翻與泉水聲", "bible_anchor": "詩篇 119:105（你的話是我腳前的燈，是我路上的光）", "cultural_note_27": "直接對接66卷1,189章31,107節逐節查經母庫，按各語公認聖經譯本優雅朗讀", "text_yue_br": "喺呢部心靈電台入面，藏住六十六卷古卷、<br>足足三萬一千一百零七節跨越幾千年嘅說話。<br>每一節都唔係冷冰冰嘅考卷，而係前人喺曠野、喺黑夜、<br>喺流淚谷入面真實經歷過嘅安慰。<br>當你瞓唔著開住電台聽一節，<br>我哋就送一份活水禮物俾你嘅莊園，<br>陪你用一年半嘅歲月，<br>由創世晨光一步步行到永恆聖城。", "seq": 8, "text_yue_plain": "喺呢部心靈電台入面，藏住六十六卷古卷、\n足足三萬一千一百零七節跨越幾千年嘅說話。\n每一節都唔係冷冰冰嘅考卷，而係前人喺曠野、喺黑夜、\n喺流淚谷入面真實經歷過嘅安慰。\n當你瞓唔著開住電台聽一節，\n我哋就送一份活水禮物俾你嘅莊園，\n陪你用一年半嘅歲月，\n由創世晨光一步步行到永恆聖城。", "char_count": 133, "sha256_16": "ba53ac378ae0cea5", "created_at": "2026-12-29T14:54:09+08:00"}, {"script_id": "ORIGIN_09", "channel": "ORIGIN", "channel_zh": "曙光初衷・深夜營火獨白", "tragedy_code": "ORIGIN_27_LANGUAGES", "title_zh": "由香江夜色點亮廿七種語言嘅燈", "speaker_id": "H06", "speaker_zh": "祁洛・遠洋燈塔夜話", "voice_id": "V_YM03", "era_idx": 5, "acoustic_preset": "DONGXIAO_OCEAN_18", "acoustic_desc": "海港柔浪16次/分＋洞簫與木豎琴溫暖對話", "bible_anchor": "啟示錄 22:2（生命樹的葉子乃為醫治萬民）", "cultural_note_27": "由香港粵語母版出發，延伸至四大聲學文化圈共27種語言之母語級共情適配", "text_yue_br": "今晚你聽到嘅係最親切嘅廣東話，<br>有我哋熟悉嘅洞簫聲同海港夜風。<br>而呢盞由香港點著嘅小暖燈，<br>仲會一步步傳去廿七種唔同語言嘅角落。<br>去到中東會換上古老里拉琴，<br>去到遠洋會有大提琴同竹笛，<br>因為無論講邊種母語、住喺邊座城市，<br>人喺半夜流嘅眼淚同對溫暖嘅渴求，<br>其實都係一模一樣。", "seq": 9, "text_yue_plain": "今晚你聽到嘅係最親切嘅廣東話，\n有我哋熟悉嘅洞簫聲同海港夜風。\n而呢盞由香港點著嘅小暖燈，\n仲會一步步傳去廿七種唔同語言嘅角落。\n去到中東會換上古老里拉琴，\n去到遠洋會有大提琴同竹笛，\n因為無論講邊種母語、住喺邊座城市，\n人喺半夜流嘅眼淚同對溫暖嘅渴求，\n其實都係一模一樣。", "char_count": 129, "sha256_16": "ab5531a7643df8b3", "created_at": "2026-12-29T14:54:09+08:00"}, {"script_id": "ORIGIN_10", "channel": "ORIGIN", "channel_zh": "曙光初衷・深夜營火獨白", "tragedy_code": "ORIGIN_QUIET_GRACE", "title_zh": "不強迫嘅微風與無條件嘅愛", "speaker_id": "H02", "speaker_zh": "瑟芙・破曉前最後一曲", "voice_id": "V_F02", "era_idx": 7, "acoustic_preset": "HARP_SPRING_DEW", "acoustic_desc": "528Hz泛音木豎琴＋破曉晨鳥遠鳴", "bible_anchor": "約翰福音 3:16-17 / 列王紀上 19:12（微小的聲音）", "cultural_note_27": "零宗教壓迫感，以微小溫柔之風呈現基督救贖與　神愛世人之心", "text_yue_br": "真正嘅愛同救贖，<br>從來都唔係大聲呼喝或者逼你即刻表態，<br>而係好似清晨破曉嗰陣微風，<br>靜靜吹乾你眼角嘅淚水。<br>無論你信定唔信、帶住幾多疑問入嚟，<br>呢度都一樣張開雙手接住你。<br>只願你喺呢片晨光同琴聲入面，<br>慢慢感受到嗰份為你捨己、無條件愛惜世人嘅心，<br>原來一直都喺你身邊守候。", "seq": 10, "text_yue_plain": "真正嘅愛同救贖，\n從來都唔係大聲呼喝或者逼你即刻表態，\n而係好似清晨破曉嗰陣微風，\n靜靜吹乾你眼角嘅淚水。\n無論你信定唔信、帶住幾多疑問入嚟，\n呢度都一樣張開雙手接住你。\n只願你喺呢片晨光同琴聲入面，\n慢慢感受到嗰份為你捨己、無條件愛惜世人嘅心，\n原來一直都喺你身邊守候。", "char_count": 128, "sha256_16": "8128b0e10bb9861f", "created_at": "2026-12-29T14:54:09+08:00"}, {"script_id": "HEAL_01A", "channel": "TRAGEDY_12", "channel_zh": "十二處境・深夜醫治夜話", "tragedy_code": "T01_MEDICAL_TRAUMA", "title_zh": "醫療創傷（一）・冇儀器滴答聲嘅安穩夜", "speaker_id": "H05", "speaker_zh": "恩雅・光之沒藥師", "voice_id": "V_F02", "era_idx": 4, "acoustic_preset": "CELLO_MYRRH_WARM", "acoustic_desc": "純木質大提琴低音與流水（絕對零高頻電子單音）", "bible_anchor": "詩篇 41:3（他病重在榻，必扶持他，給他鋪床）", "cultural_note_27": "嚴格剔除任何似病房監測儀之800-2500Hz短促電子音，保護醫療PTSD患者", "text_yue_br": "捱過漫長嘅檢查、手術或者食極都未完嘅藥，<br>你個身體真係受咗好多苦。<br>今晚喺呢間沒藥木屋入面，冇冷冰冰嘅白燈，<br>亦都冇令人心慌嘅儀器滴答聲，<br>只有暖暖嘅柴火同埋溪水慢慢流過石頭嘅聲音。<br>痛嗰陣唔使夾硬裝堅強，捉住呢團暖光慢慢抖氣，<br>有　神溫柔嘅手喺床邊托住你。", "seq": 11, "text_yue_plain": "捱過漫長嘅檢查、手術或者食極都未完嘅藥，\n你個身體真係受咗好多苦。\n今晚喺呢間沒藥木屋入面，冇冷冰冰嘅白燈，\n亦都冇令人心慌嘅儀器滴答聲，\n只有暖暖嘅柴火同埋溪水慢慢流過石頭嘅聲音。\n痛嗰陣唔使夾硬裝堅強，捉住呢團暖光慢慢抖氣，\n有　神溫柔嘅手喺床邊托住你。", "char_count": 122, "sha256_16": "bfe04fce49e347fd", "created_at": "2026-12-29T14:54:09+08:00"}, {"script_id": "HEAL_01B", "channel": "TRAGEDY_12", "channel_zh": "十二處境・深夜醫治夜話", "tragedy_code": "T01_MEDICAL_TRAUMA", "title_zh": "醫療創傷（二）・致守喺病床邊好攰嘅照顧者", "speaker_id": "H04", "speaker_zh": "艾妲・大賢者婆婆", "voice_id": "V_F16", "era_idx": 4, "acoustic_preset": "CELLO_MYRRH_WARM", "acoustic_desc": "溫暖中提琴＋慢速木豎琴搖籃曲", "bible_anchor": "馬太福音 11:28（凡勞苦擔重擔的人可以到我這裏來）", "cultural_note_27": "同時關顧病人與長期隱形透支之家庭照顧者", "text_yue_br": "除咗病嗰個好痛，日日夜夜出入醫院、<br>照顧屋企人嘅你，其實都已經攰到快要散晒喇。<br>個個都問病人好返未，<br>好少人問一句你今晚食咗飯未、頂唔頂得順。<br>嚟婆婆度坐低飲杯暖茶啦，喺呢幾分鐘入面，<br>你唔使再做照顧人嗰個，輪到我哋靜靜照顧返你，<br>陪你放低心頭嘅鉛塊抖一陣。", "seq": 12, "text_yue_plain": "除咗病嗰個好痛，日日夜夜出入醫院、\n照顧屋企人嘅你，其實都已經攰到快要散晒喇。\n個個都問病人好返未，\n好少人問一句你今晚食咗飯未、頂唔頂得順。\n嚟婆婆度坐低飲杯暖茶啦，喺呢幾分鐘入面，\n你唔使再做照顧人嗰個，輪到我哋靜靜照顧返你，\n陪你放低心頭嘅鉛塊抖一陣。", "char_count": 123, "sha256_16": "48eb2f86d6484f2b", "created_at": "2026-12-29T14:54:09+08:00"}, {"script_id": "HEAL_02A", "channel": "TRAGEDY_12", "channel_zh": "十二處境・深夜醫治夜話", "tragedy_code": "T02_PSYCHOSIS_NEURASTHENIA", "title_zh": "思覺失調與神經衰弱（一）・踩實泥土嘅安全著陸", "speaker_id": "H06", "speaker_zh": "祁洛・心之護航員", "voice_id": "V_M01", "era_idx": 1, "acoustic_preset": "GROUNDED_WOOD_STREAM", "acoustic_desc": "置中穩定原聲木吉他與溪水（零雙耳節拍、零飄忽耳語）", "bible_anchor": "詩篇 4:8（我必安然躺下睡覺，因為獨有你使我安然居住）", "cultural_note_27": "採用具體感官著陸法（腳踏地板、手握暖杯），零抽象懸疑隱喻", "text_yue_br": "如果而家個腦入面有好多雜音同畫面轉個唔停，<br>令你好驚好亂，唔使怕，我喺度陪住你。<br>試下同我一齊，感覺下雙腳穩穩陣陣踩住地板，<br>雙手摸下張凳或者身邊隻暖杯。<br>呢度嘅燈光好穩定，聲音清清楚楚喺正中間，<br>冇任何嘢會傷害到你。<br>慢慢呼一口氣，你而家好安全，<br>一步一步返嚟平靜入面。", "seq": 13, "text_yue_plain": "如果而家個腦入面有好多雜音同畫面轉個唔停，\n令你好驚好亂，唔使怕，我喺度陪住你。\n試下同我一齊，感覺下雙腳穩穩陣陣踩住地板，\n雙手摸下張凳或者身邊隻暖杯。\n呢度嘅燈光好穩定，聲音清清楚楚喺正中間，\n冇任何嘢會傷害到你。\n慢慢呼一口氣，你而家好安全，\n一步一步返嚟平靜入面。", "char_count": 129, "sha256_16": "f17cb454117e55ec", "created_at": "2026-12-29T14:54:09+08:00"}, {"script_id": "HEAL_02B", "channel": "TRAGEDY_12", "channel_zh": "十二處境・深夜醫治夜話", "tragedy_code": "T02_PSYCHOSIS_NEURASTHENIA", "title_zh": "思覺失調與神經衰弱（二）・凌晨三點唔逼自己瞓", "speaker_id": "H02", "speaker_zh": "瑟芙・靈魂樂師", "voice_id": "V_F02", "era_idx": 5, "acoustic_preset": "DONGXIAO_OCEAN_18", "acoustic_desc": "18次轉6次慢海浪＋低音木豎琴單音緩奏", "bible_anchor": "詩篇 127:2（惟有耶和華所親愛的，必叫他安然睡覺）", "cultural_note_27": "解除失眠者『越望時鐘越焦慮』之惡性循環", "text_yue_br": "神經繃得太緊、成晚眼光光望住<br>天花板嗰種辛苦，真係好磨人。<br>今晚我哋做個約定，收埋個鬧鐘，<br>唔好再計住仲有幾多個鐘要起身。<br>瞓唔著一啲都唔係你嘅錯，<br>就算淨係闔埋眼聽住海浪同洞簫聲靜養，<br>你個腦都已經喺度休息緊。<br>唔使逼自己即刻入睡，我就坐喺岸邊陪你等天光。", "seq": 14, "text_yue_plain": "神經繃得太緊、成晚眼光光望住\n天花板嗰種辛苦，真係好磨人。\n今晚我哋做個約定，收埋個鬧鐘，\n唔好再計住仲有幾多個鐘要起身。\n瞓唔著一啲都唔係你嘅錯，\n就算淨係闔埋眼聽住海浪同洞簫聲靜養，\n你個腦都已經喺度休息緊。\n唔使逼自己即刻入睡，我就坐喺岸邊陪你等天光。", "char_count": 122, "sha256_16": "bd4b40469c971901", "created_at": "2026-12-29T14:54:09+08:00"}, {"script_id": "HEAL_03A", "channel": "TRAGEDY_12", "channel_zh": "十二處境・深夜醫治夜話", "tragedy_code": "T03_STUDENT_FAMILY_PRESSURE", "title_zh": "學生功課與家庭壓力（一）・分數從來唔等於你", "speaker_id": "H07", "speaker_zh": "阿拾・廢墟聚光者", "voice_id": "V_YM03", "era_idx": 1, "acoustic_preset": "HARP_SPRING_DEW", "acoustic_desc": "清亮木豎琴＋晨風草坡與小羊鈴", "bible_anchor": "詩篇 139:14（受造奇妙可畏，在母腹中已被看顧）", "cultural_note_27": "針對東亞及全球升學高壓文化，拆解分數羞恥感，肯定生命本然價值", "text_yue_br": "書包好重、測驗卷同補習好似永遠做唔完，<br>返到屋企仲要聽大人比較同責備，<br>你真係頂得好辛苦喇。<br>阿拾想同你講句真心話，<br>一張試卷上面嘅紅字同分數，<br>永遠定義唔到你係一個點樣嘅人。<br>就算今日默書或者考試失咗手，<br>喺創造你嘅　神眼中，你依然係獨一無二、<br>好寶貴嘅孩子。<br>今晚先放低枝筆，喺草原度唞啖大氣啦。", "seq": 15, "text_yue_plain": "書包好重、測驗卷同補習好似永遠做唔完，\n返到屋企仲要聽大人比較同責備，\n你真係頂得好辛苦喇。\n阿拾想同你講句真心話，\n一張試卷上面嘅紅字同分數，\n永遠定義唔到你係一個點樣嘅人。\n就算今日默書或者考試失咗手，\n喺創造你嘅　神眼中，你依然係獨一無二、\n好寶貴嘅孩子。\n今晚先放低枝筆，喺草原度唞啖大氣啦。", "char_count": 140, "sha256_16": "89d767449bb6f83b", "created_at": "2026-12-29T14:54:09+08:00"}, {"script_id": "HEAL_03B", "channel": "TRAGEDY_12", "channel_zh": "十二處境・深夜醫治夜話", "tragedy_code": "T03_STUDENT_FAMILY_PRESSURE", "title_zh": "學生功課與家庭壓力（二）・屋企好嘈時嘅秘密樹屋", "speaker_id": "H01", "speaker_zh": "林曦・心靈建築師", "voice_id": "V_F13", "era_idx": 3, "acoustic_preset": "HARP_SPRING_DEW", "acoustic_desc": "溫暖木吉他＋森林微風與溪流", "bible_anchor": "詩篇 27:5（遭遇患難之日，把我藏在他亭子裏）", "cultural_note_27": "為承受家庭衝突之青少年提供安全心理避風亭", "text_yue_br": "當屋企大人成日嘈交、<br>或者成間屋嘅氣氛壓到你透唔到氣，<br>躲喺被竇入面戴住耳機嘅你，一定覺得好孤單。<br>大人嘅風暴唔係因為你做得唔好而起嘅，<br>你唔需要將成頭家嘅情緒孭晒上自己度。<br>呢座橄欖山上面嘅小木屋，<br>永遠係屬於你嘅秘密樹屋。<br>戴上耳機入嚟坐陣，聽下琴聲，<br>呢度永遠有人溫柔聽你講嘢。", "seq": 16, "text_yue_plain": "當屋企大人成日嘈交、\n或者成間屋嘅氣氛壓到你透唔到氣，\n躲喺被竇入面戴住耳機嘅你，一定覺得好孤單。\n大人嘅風暴唔係因為你做得唔好而起嘅，\n你唔需要將成頭家嘅情緒孭晒上自己度。\n呢座橄欖山上面嘅小木屋，\n永遠係屬於你嘅秘密樹屋。\n戴上耳機入嚟坐陣，聽下琴聲，\n呢度永遠有人溫柔聽你講嘢。", "char_count": 134, "sha256_16": "90c365b71d5f3e3d", "created_at": "2026-12-29T14:54:09+08:00"}, {"script_id": "HEAL_04A", "channel": "TRAGEDY_12", "channel_zh": "十二處境・深夜醫治夜話", "tragedy_code": "T04_WOMEN_BETRAYAL_TRAUMA", "title_zh": "女性感情與身體被騙傷痛（一）・你依然尊貴潔白", "speaker_id": "H05", "speaker_zh": "恩雅・光之沒藥師", "voice_id": "V_F13", "era_idx": 4, "acoustic_preset": "CELLO_MYRRH_WARM", "acoustic_desc": "溫暖女聲哼鳴墊底（無歌詞）＋木豎琴與大提琴", "bible_anchor": "詩篇 147:3 / 以賽亞書 54:6（醫好傷心的人，裹好他們的傷處）", "cultural_note_27": "徹底洗除受害者羞恥感（零責備受害人），以光明潔白禮袍意象重建尊嚴", "text_yue_br": "真心信錯咗人，連感情同身體都受過欺騙同傷害，<br>好多個夜晚你可能會覺得委屈、甚至討厭自己。<br>請你聽恩雅認真講一句，<br>污糟嘅從來都係欺騙同傷害人嗰一方，<br>絕對唔係真心付出過嘅你。<br>一粒珍珠就算跌過落泥濘度，<br>洗乾淨之後依然係無價嘅珍珠。<br>你嘅尊貴冇少到半分，<br>喺　神眼中你依然潔白值得被深深愛惜。", "seq": 17, "text_yue_plain": "真心信錯咗人，連感情同身體都受過欺騙同傷害，\n好多個夜晚你可能會覺得委屈、甚至討厭自己。\n請你聽恩雅認真講一句，\n污糟嘅從來都係欺騙同傷害人嗰一方，\n絕對唔係真心付出過嘅你。\n一粒珍珠就算跌過落泥濘度，\n洗乾淨之後依然係無價嘅珍珠。\n你嘅尊貴冇少到半分，\n喺　神眼中你依然潔白值得被深深愛惜。", "char_count": 137, "sha256_16": "b884c6b7c190aaf0", "created_at": "2026-12-29T14:54:09+08:00"}, {"script_id": "HEAL_04B", "channel": "TRAGEDY_12", "channel_zh": "十二處境・深夜醫治夜話", "tragedy_code": "T04_WOMEN_BETRAYAL_TRAUMA", "title_zh": "女性感情與身體被騙傷痛（二）・為心口道傷慢慢敷上沒藥", "speaker_id": "H02", "speaker_zh": "瑟芙・靈魂樂師", "voice_id": "V_F02", "era_idx": 7, "acoustic_preset": "HARP_SPRING_DEW", "acoustic_desc": "輕柔木豎琴＋晨露清泉泛音", "bible_anchor": "詩篇 34:18（靠近傷心的人）", "cultural_note_27": "不催促『快啲原諒或忘記』，給予充足時間安全療傷", "text_yue_br": "人哋總係好容易勸你快啲放低、向前望，<br>但係得你自己先知，<br>心口嗰道傷一吹風仲係會隱隱作痛。喺呢度，<br>冇人會催你快啲好返，亦唔使勉強自己笑。<br>想喊就隨便喊出嚟，每一滴眼淚跌落呢片草地，<br>都會化做清晨嘅露水。慢慢嚟，<br>先學返點樣溫柔錫返自己，<br>直到你心入面重新生出暖意。", "seq": 18, "text_yue_plain": "人哋總係好容易勸你快啲放低、向前望，\n但係得你自己先知，\n心口嗰道傷一吹風仲係會隱隱作痛。喺呢度，\n冇人會催你快啲好返，亦唔使勉強自己笑。\n想喊就隨便喊出嚟，每一滴眼淚跌落呢片草地，\n都會化做清晨嘅露水。慢慢嚟，\n先學返點樣溫柔錫返自己，\n直到你心入面重新生出暖意。", "char_count": 126, "sha256_16": "b45ec7d3e79582bb", "created_at": "2026-12-29T14:54:09+08:00"}, {"script_id": "HEAL_05A", "channel": "TRAGEDY_12", "channel_zh": "十二處境・深夜醫治夜話", "tragedy_code": "T05_BEREAVEMENT_LOSS", "title_zh": "親友離世（一）・空咗一張凳嘅夜晚", "speaker_id": "H04", "speaker_zh": "艾妲・大賢者婆婆", "voice_id": "V_F16", "era_idx": 5, "acoustic_preset": "DONGXIAO_OCEAN_18", "acoustic_desc": "洞簫深情慢板＋平靜夜海柔浪", "bible_anchor": "馬太福音 5:4 / 約翰福音 11:35（哀慟的人有福了，必得安慰）", "cultural_note_27": "嚴禁講『節哀順變』，完全接納思念與哀傷嘅自然流動", "text_yue_br": "食飯嗰陣望住空咗嘅一張凳，<br>或者行過以前一齊行開嘅街口，<br>個心突然間空咗一忽嗰種痛，係冇人代替到嘅。<br>我唔會叫你唔好掛住佢，<br>因為掛住正正代表你哋之間嘅愛係真真實實存在過。<br>今晚如果好掛住嗰個人，<br>就坐喺海邊聽住呢段簫聲，<br>將想同佢講嘅說話慢慢講出嚟，愛從來冇斷過。", "seq": 19, "text_yue_plain": "食飯嗰陣望住空咗嘅一張凳，\n或者行過以前一齊行開嘅街口，\n個心突然間空咗一忽嗰種痛，係冇人代替到嘅。\n我唔會叫你唔好掛住佢，\n因為掛住正正代表你哋之間嘅愛係真真實實存在過。\n今晚如果好掛住嗰個人，\n就坐喺海邊聽住呢段簫聲，\n將想同佢講嘅說話慢慢講出嚟，愛從來冇斷過。", "char_count": 126, "sha256_16": "043939473fcf8caf", "created_at": "2026-12-29T14:54:09+08:00"}, {"script_id": "HEAL_05B", "channel": "TRAGEDY_12", "channel_zh": "十二處境・深夜醫治夜話", "tragedy_code": "T05_BEREAVEMENT_LOSS", "title_zh": "親友離世（二）・生命河畔重逢嘅晨光", "speaker_id": "H01", "speaker_zh": "林曦・心靈建築師", "voice_id": "V_M01", "era_idx": 7, "acoustic_preset": "HARP_SPRING_DEW", "acoustic_desc": "木豎琴與溫暖大提琴合奏＋生命河水聲", "bible_anchor": "啟示錄 21:4（擦去他們一切的眼淚，不再有死亡悲哀）", "cultural_note_27": "以永恆晨光岸邊重逢帶來跨越死亡之真實盼望", "text_yue_br": "離別最苦嘅地方，係覺得好似永遠都見唔返面。<br>但當你望向遠方嗰座水晶河畔嘅永恆聖城，<br>死亡其實唔係一堵冰冷嘅死胡同，<br>而係一道通往晨光嘅門。<br>喺嗰邊再冇病痛同眼淚，而你留喺呢邊好好食飯、<br>好好過埋每一日，<br>就係帶住佢嗰份愛繼續睇埋呢個世界嘅風景，<br>直到再見嗰一日。", "seq": 20, "text_yue_plain": "離別最苦嘅地方，係覺得好似永遠都見唔返面。\n但當你望向遠方嗰座水晶河畔嘅永恆聖城，\n死亡其實唔係一堵冰冷嘅死胡同，\n而係一道通往晨光嘅門。\n喺嗰邊再冇病痛同眼淚，而你留喺呢邊好好食飯、\n好好過埋每一日，\n就係帶住佢嗰份愛繼續睇埋呢個世界嘅風景，\n直到再見嗰一日。", "char_count": 124, "sha256_16": "c4798bf8947ae9e9", "created_at": "2026-12-29T14:54:09+08:00"}, {"script_id": "HEAL_06A", "channel": "TRAGEDY_12", "channel_zh": "十二處境・深夜醫治夜話", "tragedy_code": "T06_CHILD_LOSS_GRIEF", "title_zh": "白頭人送黑頭人（一）・無言並肩陪你流淚", "speaker_id": "H04", "speaker_zh": "艾妲・大賢者婆婆", "voice_id": "V_F16", "era_idx": 4, "acoustic_preset": "CELLO_MYRRH_WARM", "acoustic_desc": "深沉大提琴低音慢弓＋靜夜微風（零輕佻旋律）", "bible_anchor": "詩篇 56:8（把我的眼淚裝在你的皮袋裏）", "cultural_note_27": "面對人間至痛絕不講任何解釋苦難之廉價道理，只作最深沉安靜之陪伴", "text_yue_br": "世間最深、最撕裂心肺嘅苦，<br>莫過於白頭人要親手送別黑頭人。<br>面對咁大嘅傷痛，<br>任何一句輕易講出口嘅道理都顯得太輕浮，<br>所以我唔會講半句大道理勸你睇開啲。<br>今晚我就靜靜坐喺你隔離，陪你一齊望住盞暖燈。<br>你流過嘅每一滴眼淚，<br>　神都一滴不漏咁珍藏喺皮袋入面，<br>深深明白你個心有幾痛。", "seq": 21, "text_yue_plain": "世間最深、最撕裂心肺嘅苦，\n莫過於白頭人要親手送別黑頭人。\n面對咁大嘅傷痛，\n任何一句輕易講出口嘅道理都顯得太輕浮，\n所以我唔會講半句大道理勸你睇開啲。\n今晚我就靜靜坐喺你隔離，陪你一齊望住盞暖燈。\n你流過嘅每一滴眼淚，\n　神都一滴不漏咁珍藏喺皮袋入面，\n深深明白你個心有幾痛。", "char_count": 130, "sha256_16": "137a03ed1e9baba9", "created_at": "2026-12-29T14:54:09+08:00"}, {"script_id": "HEAL_06B", "channel": "TRAGEDY_12", "channel_zh": "十二處境・深夜醫治夜話", "tragedy_code": "T06_CHILD_LOSS_GRIEF", "title_zh": "白頭人送黑頭人（二）・被永恆懷抱接住嘅孩子", "speaker_id": "H03", "speaker_zh": "羅恩・生命守望者", "voice_id": "V_M01", "era_idx": 7, "acoustic_preset": "DONGXIAO_OCEAN_18", "acoustic_desc": "洞簫溫暖長音＋生命水晶河柔波", "bible_anchor": "馬可福音 10:16 / 啟示錄 7:17（牧養他們，領他們到生命水的泉源）", "cultural_note_27": "解除父母『係咪我保護得唔夠好』之終身自責", "text_yue_br": "做父母嘅，總會忍唔住日夜自責，<br>問自己係咪當初可以做多啲、<br>係咪可以用自己條命去換。<br>請你唔好再咁樣折磨自己喇，<br>你已經盡晒一個父母最大嘅愛去錫佢。<br>佢而家唔係孤零零喺黑夜度，而係喺最溫暖、<br>再冇任何苦楚嘅永恆懷抱入面安息。<br>今晚飲啖暖水，替你心愛嘅孩子好好保重你自己。", "seq": 22, "text_yue_plain": "做父母嘅，總會忍唔住日夜自責，\n問自己係咪當初可以做多啲、\n係咪可以用自己條命去換。\n請你唔好再咁樣折磨自己喇，\n你已經盡晒一個父母最大嘅愛去錫佢。\n佢而家唔係孤零零喺黑夜度，而係喺最溫暖、\n再冇任何苦楚嘅永恆懷抱入面安息。\n今晚飲啖暖水，替你心愛嘅孩子好好保重你自己。", "char_count": 128, "sha256_16": "3cef91342f193d40", "created_at": "2026-12-29T14:54:09+08:00"}, {"script_id": "HEAL_07A", "channel": "TRAGEDY_12", "channel_zh": "十二處境・深夜醫治夜話", "tragedy_code": "T07_BANKRUPTCY_CAREER_FAILURE", "title_zh": "破產與事業失敗（一）・招牌跌咗唔等於你完咗", "speaker_id": "H03", "speaker_zh": "羅恩・生命守望者", "voice_id": "V_M01", "era_idx": 2, "acoustic_preset": "CAMPFIRE_CELLO_WARM", "acoustic_desc": "曠野營火微響＋厚實木吉他與大提琴", "bible_anchor": "詩篇 37:24（他雖失腳也不至全身仆倒，因為用手攙扶他）", "cultural_note_27": "切斷『資產淨值＝做人尊嚴』之有毒捆綁，特別守護中年失業破產群體", "text_yue_br": "捱咗十幾年嘅心血一夜清零，<br>望住銀行戶口同埋催款信，<br>連返屋企面對屋企人都覺得抬唔起頭，<br>呢種壓力真係重到令人窒息。兄弟，<br>聽羅恩講一句，生意可以破產，<br>但你個人嘅尊嚴同生命永遠唔會破產。<br>錢銀係身外物，<br>跌過落谷底依然肯咬實牙關捱落去嘅人，<br>一啲都唔丟架，今晚先抖啖氣。", "seq": 23, "text_yue_plain": "捱咗十幾年嘅心血一夜清零，\n望住銀行戶口同埋催款信，\n連返屋企面對屋企人都覺得抬唔起頭，\n呢種壓力真係重到令人窒息。兄弟，\n聽羅恩講一句，生意可以破產，\n但你個人嘅尊嚴同生命永遠唔會破產。\n錢銀係身外物，\n跌過落谷底依然肯咬實牙關捱落去嘅人，\n一啲都唔丟架，今晚先抖啖氣。", "char_count": 128, "sha256_16": "c879ee2b6d81955a", "created_at": "2026-12-29T14:54:09+08:00"}, {"script_id": "HEAL_07B", "channel": "TRAGEDY_12", "channel_zh": "十二處境・深夜醫治夜話", "tragedy_code": "T07_BANKRUPTCY_CAREER_FAILURE", "title_zh": "破產與事業失敗（二）・曠野每日一捧嗎哪嘅重新開始", "speaker_id": "H08", "speaker_zh": "晏川・破碎重生者", "voice_id": "V_YM03", "era_idx": 2, "acoustic_preset": "CAMPFIRE_CELLO_WARM", "acoustic_desc": "溫暖木吉他指彈＋清晨綠洲泉水", "bible_anchor": "出埃及記 16:15 / 馬太福音 6:34（一天的難處一天當就夠了）", "cultural_note_27": "以每日嗎哪意象幫助負債與事業受挫者把焦慮縮回『只過好今日』", "text_yue_br": "當一個人跌落谷底，<br>最驚係一諗就諗以後十年點算，越諗個心就越慌。<br>以前曠野行路嘅人，<br>每日朝早只係執夠今日食嘅一捧嗎哪甘露，<br>聽日嘅天糧聽日自有預備。<br>今晚唔好再計成座山咁高嘅數喇，<br>先食飽一餐熱飯、瞓返一覺好嘅，<br>只要人仲平安喺度，總有一條新路會慢慢行出嚟。", "seq": 24, "text_yue_plain": "當一個人跌落谷底，\n最驚係一諗就諗以後十年點算，越諗個心就越慌。\n以前曠野行路嘅人，\n每日朝早只係執夠今日食嘅一捧嗎哪甘露，\n聽日嘅天糧聽日自有預備。\n今晚唔好再計成座山咁高嘅數喇，\n先食飽一餐熱飯、瞓返一覺好嘅，\n只要人仲平安喺度，總有一條新路會慢慢行出嚟。", "char_count": 123, "sha256_16": "7e9501638a25469f", "created_at": "2026-12-29T14:54:09+08:00"}, {"script_id": "HEAL_08A", "channel": "TRAGEDY_12", "channel_zh": "十二處境・深夜醫治夜話", "tragedy_code": "T08_SCAM_VICTIM_GUILT", "title_zh": "金錢被電騙（一）・錯嘅係賊，千祈唔好懲罰自己", "speaker_id": "H03", "speaker_zh": "羅恩・生命守望者", "voice_id": "V_M01", "era_idx": 6, "acoustic_preset": "GROUNDED_WOOD_STREAM", "acoustic_desc": "沉穩大提琴＋暖木吉他（穩定安全感，緊急解自責防輕生）", "bible_anchor": "詩篇 10:14 / 路加福音 10:33-34（好撒馬利亞人包裹被強盜打傷的人）", "cultural_note_27": "嚴禁任何『點解唔小心啲』暗示，直指現代詐騙集團心理操控本質，第一時間保命解恥", "text_yue_br": "發現血汗錢或者養老金俾電騙呃走嗰一刻，<br>嗰種全身發冷、唔敢同屋企人講、<br>恨不得打自己幾巴嘅自責，我完全明白。<br>但請你即刻停低責怪自己！<br>現代騙徒係用成隊心理陷阱去害人，<br>做錯事嘅一百巴仙係嗰班賊，<br>絕對唔係善良或者想保護屋企人嘅你。<br>錢冇咗係好痛，<br>但你條命比世上所有錢都珍貴千萬倍，<br>千祈唔好做傻事。", "seq": 25, "text_yue_plain": "發現血汗錢或者養老金俾電騙呃走嗰一刻，\n嗰種全身發冷、唔敢同屋企人講、\n恨不得打自己幾巴嘅自責，我完全明白。\n但請你即刻停低責怪自己！\n現代騙徒係用成隊心理陷阱去害人，\n做錯事嘅一百巴仙係嗰班賊，\n絕對唔係善良或者想保護屋企人嘅你。\n錢冇咗係好痛，\n但你條命比世上所有錢都珍貴千萬倍，\n千祈唔好做傻事。", "char_count": 142, "sha256_16": "f720df82d5515940", "created_at": "2026-12-29T14:54:09+08:00"}, {"script_id": "HEAL_08B", "channel": "TRAGEDY_12", "channel_zh": "十二處境・深夜醫治夜話", "tragedy_code": "T08_SCAM_VICTIM_GUILT", "title_zh": "金錢被電騙（二）・捱過今晚最黑嗰陣寒風", "speaker_id": "H06", "speaker_zh": "祁洛・心之護航員", "voice_id": "V_YM03", "era_idx": 4, "acoustic_preset": "GROUNDED_WOOD_STREAM", "acoustic_desc": "溫暖木豎琴＋平穩海港流水聲", "bible_anchor": "詩篇 46:1（　神是我們的避難所，是患難中隨時的幫助）", "cultural_note_27": "陪伴受害者度過事發後首72小時急性羞恥與驚恐期", "text_yue_br": "出事之後頭幾晚係最難捱嘅，<br>一闔埋眼就係嗰筆數，心口好似壓住塊大石咁。聽祁洛講，<br>今晚先唔好一個人匿喺黑房度鑽牛角尖，飲杯暖水，<br>做完報案同止損就將電話擺埋一邊。<br>屋企人最緊張嘅始終係你個人平唔平安。<br>天跌落嚟都有人同你一齊頂住，捱過今晚，<br>日子總可以一步一步重頭砌返好。", "seq": 26, "text_yue_plain": "出事之後頭幾晚係最難捱嘅，\n一闔埋眼就係嗰筆數，心口好似壓住塊大石咁。聽祁洛講，\n今晚先唔好一個人匿喺黑房度鑽牛角尖，飲杯暖水，\n做完報案同止損就將電話擺埋一邊。\n屋企人最緊張嘅始終係你個人平唔平安。\n天跌落嚟都有人同你一齊頂住，捱過今晚，\n日子總可以一步一步重頭砌返好。", "char_count": 130, "sha256_16": "7e14af479900c32b", "created_at": "2026-12-29T14:54:09+08:00"}, {"script_id": "HEAL_09A", "channel": "TRAGEDY_12", "channel_zh": "十二處境・深夜醫治夜話", "tragedy_code": "T09_SINGLE_PARENTHOOD", "title_zh": "變單親家庭（一）・一個人做晒兩個人角色嘅夜晚", "speaker_id": "H01", "speaker_zh": "林曦・心靈建築師", "voice_id": "V_F13", "era_idx": 1, "acoustic_preset": "HARP_SPRING_DEW", "acoustic_desc": "柔和木豎琴＋壁爐暖火與搖籃泛音", "bible_anchor": "創世記 21:17-19 / 詩篇 68:5（在曠野為單親母親夏甲開水井）", "cultural_note_27": "同時安慰單親媽媽與單親爸爸，肯定其獨力撐起屋簷之堅韌", "text_yue_br": "等小朋友終於瞓著咗，成間屋靜落嚟嗰陣，<br>一個人又要搵食又要湊仔、<br>做晒阿爸阿媽兩份角色嘅你，<br>先至敢偷偷地嘆一口氣。<br>有陣時你會驚自己做得唔夠好，怕委屈咗細路，<br>但喺孩子眼中，你<br>已經係全世界最勇敢嘅避風港。辛苦晒你喇，<br>今晚喺呢度卸低晒啲盔甲，<br>俾自己好好被疼錫一陣啦。", "seq": 27, "text_yue_plain": "等小朋友終於瞓著咗，成間屋靜落嚟嗰陣，\n一個人又要搵食又要湊仔、\n做晒阿爸阿媽兩份角色嘅你，\n先至敢偷偷地嘆一口氣。\n有陣時你會驚自己做得唔夠好，怕委屈咗細路，\n但喺孩子眼中，你\n已經係全世界最勇敢嘅避風港。辛苦晒你喇，\n今晚喺呢度卸低晒啲盔甲，\n俾自己好好被疼錫一陣啦。", "char_count": 128, "sha256_16": "bcae67319af7b40d", "created_at": "2026-12-29T14:54:09+08:00"}, {"script_id": "HEAL_09B", "channel": "TRAGEDY_12", "channel_zh": "十二處境・深夜醫治夜話", "tragedy_code": "T09_SINGLE_PARENTHOOD", "title_zh": "變單親家庭（二）・一雙手一樣種得出溫暖嘅家", "speaker_id": "H04", "speaker_zh": "艾妲・大賢者婆婆", "voice_id": "V_F16", "era_idx": 8, "acoustic_preset": "SHEEP_BELL_CELLO", "acoustic_desc": "溫暖大提琴＋清晨果園微風", "bible_anchor": "列王紀上 17:14-16（寡婦的麵缸不減少，油瓶不缺短）", "cultural_note_27": "破除『單親等於殘缺家庭』之標籤，傳遞有愛即完整之盼望", "text_yue_br": "唔好聽外人講咩單親屋企就一定唔完整。<br>一個家完唔完整，從來唔係計人數，<br>而係計屋簷下面有冇真實嘅愛同平安。<br>就好似古卷入面嗰個油瓶唔會乾涸嘅小家庭，<br>雖然日子有時緊絀少少，<br>但有　神暗暗看顧同添滿，<br>你用一雙手種出嚟嘅溫暖，<br>一樣可以養大最善良健康嘅樹苗。", "seq": 28, "text_yue_plain": "唔好聽外人講咩單親屋企就一定唔完整。\n一個家完唔完整，從來唔係計人數，\n而係計屋簷下面有冇真實嘅愛同平安。\n就好似古卷入面嗰個油瓶唔會乾涸嘅小家庭，\n雖然日子有時緊絀少少，\n但有　神暗暗看顧同添滿，\n你用一雙手種出嚟嘅溫暖，\n一樣可以養大最善良健康嘅樹苗。", "char_count": 120, "sha256_16": "1266c56aa7336739", "created_at": "2026-12-29T14:54:09+08:00"}, {"script_id": "HEAL_10A", "channel": "TRAGEDY_12", "channel_zh": "十二處境・深夜醫治夜話", "tragedy_code": "T10_ORPHAN_WIDOW_ELDERLY", "title_zh": "孤寡與獨居（一）・屋企太靜就開住把聲陪你飲茶", "speaker_id": "H04", "speaker_zh": "艾妲・大賢者婆婆", "voice_id": "V_F16", "era_idx": 3, "acoustic_preset": "DONGXIAO_OCEAN_18", "acoustic_desc": "親切溫潤洞簫與古琴泛音＋暖茶水聲", "bible_anchor": "以賽亞書 46:4（直到你們年老，我仍這樣；直到你們髮白，我仍懷搋）", "cultural_note_27": "以老朋友傾偈口吻消除獨居長者與孤寡者『被時代遺棄』之孤寂感", "text_yue_br": "入夜之後成間屋靜英英，<br>連電視開大聲啲都只係為咗聽下有人講嘢嘅聲，<br>呢份孤單真係唔容易捱。<br>以後覺得冷清嗰陣，就開住呢部心靈電台啦，<br>我哋幾個後生同老友記日日夜夜都喺度陪你傾偈。<br>你大半生為頭家、為社會捱過咁多風浪，<br>就算頭髮白晒，依然有人深深記得你、珍惜你。", "seq": 29, "text_yue_plain": "入夜之後成間屋靜英英，\n連電視開大聲啲都只係為咗聽下有人講嘢嘅聲，\n呢份孤單真係唔容易捱。\n以後覺得冷清嗰陣，就開住呢部心靈電台啦，\n我哋幾個後生同老友記日日夜夜都喺度陪你傾偈。\n你大半生為頭家、為社會捱過咁多風浪，\n就算頭髮白晒，依然有人深深記得你、珍惜你。", "char_count": 124, "sha256_16": "c004194cdb2ab27c", "created_at": "2026-12-29T14:54:09+08:00"}, {"script_id": "HEAL_10B", "channel": "TRAGEDY_12", "channel_zh": "十二處境・深夜醫治夜話", "tragedy_code": "T10_ORPHAN_WIDOW_ELDERLY", "title_zh": "孤寡與獨居（二）・時節過門都有人同你留盞燈", "speaker_id": "H01", "speaker_zh": "林曦・心靈建築師", "voice_id": "V_M01", "era_idx": 5, "acoustic_preset": "SHEEP_BELL_CELLO", "acoustic_desc": "溫暖男聲陪伴＋木豎琴與小羊鈴", "bible_anchor": "詩篇 68:6（　神叫孤獨的有家）", "cultural_note_27": "特別照顧逢年過節萬家燈火時孤寡獨居者之心理落差", "text_yue_br": "每逢天氣轉涼或者大時大節，<br>望住對面樓萬家燈火，一個人煮一碗麵嗰陣，<br>個心特別容易酸。<br>但自從你行入呢座曙光村落開始，<br>你就唔再係孤零零一個人喇。呢度嘅莊園、<br>小綿羊同埋每一盞窗燈都係為你而點著嘅。<br>天上嗰位叫孤獨者有家嘅父，<br>今晚一樣坐喺你張飯檯隔離陪住你。", "seq": 30, "text_yue_plain": "每逢天氣轉涼或者大時大節，\n望住對面樓萬家燈火，一個人煮一碗麵嗰陣，\n個心特別容易酸。\n但自從你行入呢座曙光村落開始，\n你就唔再係孤零零一個人喇。呢度嘅莊園、\n小綿羊同埋每一盞窗燈都係為你而點著嘅。\n天上嗰位叫孤獨者有家嘅父，\n今晚一樣坐喺你張飯檯隔離陪住你。", "char_count": 123, "sha256_16": "e2f2fe5488ee4284", "created_at": "2026-12-29T14:54:09+08:00"}, {"script_id": "HEAL_11A", "channel": "TRAGEDY_12", "channel_zh": "十二處境・深夜醫治夜話", "tragedy_code": "T11_INJUSTICE_WRONGED", "title_zh": "不公與屈枉（一）・食死貓有苦講唔出嘅委屈", "speaker_id": "H03", "speaker_zh": "羅恩・生命守望者", "voice_id": "V_M01", "era_idx": 6, "acoustic_preset": "CAMPFIRE_CELLO_WARM", "acoustic_desc": "堅定沉穩大提琴＋破雲晨光木管和聲", "bible_anchor": "詩篇 37:5-6（他要使你的公義如光發出，使你的公平明如正午）", "cultural_note_27": "深切共鳴職場背黑鍋、司法或家庭不公冤屈，肯定清白終必顯明", "text_yue_br": "明明係憑良心老實做事，卻俾人顛倒黑白、屈你食死貓，<br>連解釋都冇人肯聽，<br>呢種吞落肚嘅冤屈真係比捱打更痛。<br>世人對眼有時會俾權勢同大話蒙蔽，<br>但天上有一雙公義嘅眼睛，<br>將真相一清二楚全部睇在眼內。<br>你嘅清白同良善一分都冇白費，黑夜遮唔住太耐，<br>公義嘅晨光終有一日會為你照亮。", "seq": 31, "text_yue_plain": "明明係憑良心老實做事，卻俾人顛倒黑白、屈你食死貓，\n連解釋都冇人肯聽，\n呢種吞落肚嘅冤屈真係比捱打更痛。\n世人對眼有時會俾權勢同大話蒙蔽，\n但天上有一雙公義嘅眼睛，\n將真相一清二楚全部睇在眼內。\n你嘅清白同良善一分都冇白費，黑夜遮唔住太耐，\n公義嘅晨光終有一日會為你照亮。", "char_count": 129, "sha256_16": "b6a8ee60563031ea", "created_at": "2026-12-29T14:54:09+08:00"}, {"script_id": "HEAL_11B", "channel": "TRAGEDY_12", "channel_zh": "十二處境・深夜醫治夜話", "tragedy_code": "T11_INJUSTICE_WRONGED", "title_zh": "不公與屈枉（二）・唔好用別人嘅惡燒壞自己個心", "speaker_id": "H08", "speaker_zh": "晏川・破碎重生者", "voice_id": "V_M01", "era_idx": 3, "acoustic_preset": "DONGXIAO_OCEAN_18", "acoustic_desc": "18次海浪沖刷＋清心洞簫與木豎琴", "bible_anchor": "彼得前書 2:23（只將自己交託那按公義審判人的主）", "cultural_note_27": "幫助受冤屈者由長期憤恨失眠中釋放，保護自身身心健康", "text_yue_br": "受咗冤屈之後，<br>最辛苦係每晚臨瞓前都忍唔住重播<br>嗰啲嘴臉，氣到心口痛、血壓飆高，<br>對方卻瞓得安安樂樂。<br>唔好再俾害你嘅人偷埋你今晚嘅睡眠同健康喇。<br>將呢份沉重嘅審判權交託出去，<br>讓海浪聲幫你沖走心入面嗰團火。<br>今晚好好錫返自己個身體，活得平安健康，<br>先係最有力嘅回應。", "seq": 32, "text_yue_plain": "受咗冤屈之後，\n最辛苦係每晚臨瞓前都忍唔住重播\n嗰啲嘴臉，氣到心口痛、血壓飆高，\n對方卻瞓得安安樂樂。\n唔好再俾害你嘅人偷埋你今晚嘅睡眠同健康喇。\n將呢份沉重嘅審判權交託出去，\n讓海浪聲幫你沖走心入面嗰團火。\n今晚好好錫返自己個身體，活得平安健康，\n先係最有力嘅回應。", "char_count": 126, "sha256_16": "f3fcda9aeecfe5f8", "created_at": "2026-12-29T14:54:09+08:00"}, {"script_id": "HEAL_12A", "channel": "TRAGEDY_12", "channel_zh": "十二處境・深夜醫治夜話", "tragedy_code": "T12_UNIVERSAL_STRESS_RELIEF", "title_zh": "日常重壓與純減壓（一）・收工夜車窗外嘅十分鐘喘息", "speaker_id": "H02", "speaker_zh": "瑟芙・靈魂樂師", "voice_id": "V_F13", "era_idx": 5, "acoustic_preset": "DONGXIAO_OCEAN_18", "acoustic_desc": "海港微風＋洞簫與木豎琴輕柔對話", "bible_anchor": "以賽亞書 30:15（得救在乎歸回安息，得力在乎平靜安穩）", "cultural_note_27": "適合全球都市通勤族、家庭主婦、各行各業收工減壓聆聽", "text_yue_br": "就算冇發生咩驚天動地嘅大事<br>，日復一日返工、搭車、交租、顧住頭家，<br>其實已經好消耗一個人嘅元氣。<br>或者你而家正坐喺巴士望住窗外嘅街燈，<br>又或者啱啱洗完澡攤喺沙發度唔想郁。<br>呢十分鐘完全屬於你自己，唔使覆訊息，<br>唔使計劃聽日，跟住琴聲深深吸一口氣，<br>俾個腦放個小假啦。", "seq": 33, "text_yue_plain": "就算冇發生咩驚天動地嘅大事\n，日復一日返工、搭車、交租、顧住頭家，\n其實已經好消耗一個人嘅元氣。\n或者你而家正坐喺巴士望住窗外嘅街燈，\n又或者啱啱洗完澡攤喺沙發度唔想郁。\n呢十分鐘完全屬於你自己，唔使覆訊息，\n唔使計劃聽日，跟住琴聲深深吸一口氣，\n俾個腦放個小假啦。", "char_count": 126, "sha256_16": "3b3bc03e0620570b", "created_at": "2026-12-29T14:54:09+08:00"}, {"script_id": "HEAL_12B", "channel": "TRAGEDY_12", "channel_zh": "十二處境・深夜醫治夜話", "tragedy_code": "T12_UNIVERSAL_STRESS_RELIEF", "title_zh": "日常重壓與純減壓（二）・喺度你可以做返一個細路", "speaker_id": "H07", "speaker_zh": "阿拾・廢墟聚光者", "voice_id": "V_F02", "era_idx": 8, "acoustic_preset": "HARP_SPRING_DEW", "acoustic_desc": "溫暖搖籃木豎琴＋小羊鈴與溪水聲", "bible_anchor": "詩篇 131:2（我的心平穩安靜，好像斷過奶的孩子在他母親懷中）", "cultural_note_27": "不分男女老幼皆可卸下社會面具、回歸單純安息", "text_yue_br": "無論你喺出面係幾多歲、做緊老細定打工仔、<br>係剛強嘅男人定係撐住全家嘅女人，<br>行入呢片星光草地之後，你都唔使再扮大人喇。<br>去摸下隻小毛驢、摘兩粒無花果、<br>聽住流水聲發下呆啦。<br>願你今晚闔埋眼嗰陣，個心平穩安靜，<br>好似細路仔睡喺最安全溫暖嘅懷抱入面。晚安。", "seq": 34, "text_yue_plain": "無論你喺出面係幾多歲、做緊老細定打工仔、\n係剛強嘅男人定係撐住全家嘅女人，\n行入呢片星光草地之後，你都唔使再扮大人喇。\n去摸下隻小毛驢、摘兩粒無花果、\n聽住流水聲發下呆啦。\n願你今晚闔埋眼嗰陣，個心平穩安靜，\n好似細路仔睡喺最安全溫暖嘅懷抱入面。晚安。", "char_count": 120, "sha256_16": "1ea1778e82bd27b3", "created_at": "2026-12-29T14:54:09+08:00"}, {"script_id": "HERO_H01", "channel": "COMPANION_8", "channel_zh": "八大夥伴・營火晚安私語", "tragedy_code": "COMP_H01_LINXI", "title_zh": "林曦・今日放好呢一塊磚就夠", "speaker_id": "H01", "speaker_zh": "林曦・心靈建築師", "voice_id": "V_F13", "era_idx": 1, "acoustic_preset": "HARP_SPRING_DEW", "acoustic_desc": "晨泉水聲＋溫暖木吉他泛音", "bible_anchor": "尼希米記 2:18（起來建造吧）", "cultural_note_27": "小步微行動多巴胺肯定，消除完美主義拖延與自責", "text_yue_br": "我係林曦，你睇我手上呢張莊園藍圖，<br>從來都唔係一日就起好成座城嘅。<br>如果你今日覺得個人好散、做唔到幾多嘢，<br>千祈唔好怪自己。<br>砌唔起一堵牆唔緊要，<br>我哋今日淨係穩穩陣陣放好眼前呢一塊磚，就已經好叻。<br>風雨我幫你擋喺門外，入屋飲杯熱水早啲抖啦。", "seq": 35, "text_yue_plain": "我係林曦，你睇我手上呢張莊園藍圖，\n從來都唔係一日就起好成座城嘅。\n如果你今日覺得個人好散、做唔到幾多嘢，\n千祈唔好怪自己。\n砌唔起一堵牆唔緊要，\n我哋今日淨係穩穩陣陣放好眼前呢一塊磚，就已經好叻。\n風雨我幫你擋喺門外，入屋飲杯熱水早啲抖啦。", "char_count": 115, "sha256_16": "0a228609da5df4c1", "created_at": "2026-12-29T14:54:09+08:00"}, {"script_id": "HERO_H02", "channel": "COMPANION_8", "channel_zh": "八大夥伴・營火晚安私語", "tragedy_code": "COMP_H02_SEFU", "title_zh": "瑟芙・眼淚跌落琴弦都會變成歌", "speaker_id": "H02", "speaker_zh": "瑟芙・靈魂樂師", "voice_id": "V_F02", "era_idx": 3, "acoustic_preset": "DONGXIAO_OCEAN_18", "acoustic_desc": "十弦木豎琴＋F調洞簫夜曲", "bible_anchor": "撒母耳記上 16:23（大衛拿琴用手而彈，就舒暢爽快）", "cultural_note_27": "以大衛清心木琴典故，將壓抑情緒化為柔和共鳴", "text_yue_br": "夜深人靜嗰陣，<br>有啲心事連最親嘅朋友都唔知點開口講。唔緊要㗎，<br>坐過嚟我張木琴凳隔離，唔使講嘢都得。<br>我將每一條琴弦都調到最柔和嘅溫度，<br>你心入面講唔出嘅委屈同嘆息，<br>就交俾呢段琴聲同洞簫幫你唱出嚟。聽完呢首曲，<br>願重擔好似夜霧咁靜靜散開。", "seq": 36, "text_yue_plain": "夜深人靜嗰陣，\n有啲心事連最親嘅朋友都唔知點開口講。唔緊要㗎，\n坐過嚟我張木琴凳隔離，唔使講嘢都得。\n我將每一條琴弦都調到最柔和嘅溫度，\n你心入面講唔出嘅委屈同嘆息，\n就交俾呢段琴聲同洞簫幫你唱出嚟。聽完呢首曲，\n願重擔好似夜霧咁靜靜散開。", "char_count": 114, "sha256_16": "9c65c127b364fe56", "created_at": "2026-12-29T14:54:09+08:00"}, {"script_id": "HERO_H03", "channel": "COMPANION_8", "channel_zh": "八大夥伴・營火晚安私語", "tragedy_code": "COMP_H03_LUOEN", "title_zh": "羅恩・今晚城門由我幫你守住", "speaker_id": "H03", "speaker_zh": "羅恩・生命守望者", "voice_id": "V_M01", "era_idx": 6, "acoustic_preset": "CAMPFIRE_CELLO_WARM", "acoustic_desc": "守望營火柴音＋厚實大提琴長音", "bible_anchor": "詩篇 121:4-5（保護你的必不打盹，也不睡覺）", "cultural_note_27": "為長期處於警戒焦慮狀態者提供『有人替你守夜』之安全感", "text_yue_br": "一個人咬實牙關頂住晒所有風浪，<br>對膊頭一定酸到麻晒喇。<br>今晚城牆上面支火炬交俾我羅恩揸住就得，<br>出面嗰啲煩惱同焦慮，半步都入唔到呢度門。<br>你唔使再廿四小時醒住防備，<br>安心返入營帳度闔埋對眼，天未光之前，<br>我同守望小牧犬忠信都會一直喺門口守住你。", "seq": 37, "text_yue_plain": "一個人咬實牙關頂住晒所有風浪，\n對膊頭一定酸到麻晒喇。\n今晚城牆上面支火炬交俾我羅恩揸住就得，\n出面嗰啲煩惱同焦慮，半步都入唔到呢度門。\n你唔使再廿四小時醒住防備，\n安心返入營帳度闔埋對眼，天未光之前，\n我同守望小牧犬忠信都會一直喺門口守住你。", "char_count": 116, "sha256_16": "f2be1140786fc9a1", "created_at": "2026-12-29T14:54:09+08:00"}, {"script_id": "HERO_H04", "channel": "COMPANION_8", "channel_zh": "八大夥伴・營火晚安私語", "tragedy_code": "COMP_H04_AIDA", "title_zh": "艾妲婆婆・肯行入嚟坐下已經好乖", "speaker_id": "H04", "speaker_zh": "艾妲・大賢者婆婆", "voice_id": "V_F16", "era_idx": 4, "acoustic_preset": "SHEEP_BELL_CELLO", "acoustic_desc": "老木屋爐火＋溫暖中提琴與茶杯輕放聲", "bible_anchor": "以賽亞書 66:13（母親怎樣安慰兒子，我就照樣安慰你們）", "cultural_note_27": "跨文化慈母／祖母級無條件接納溫暖原型", "text_yue_br": "返嚟啦細路？<br>睇你眼底啲倦意，今日喺出面一定受咗唔少氣、<br>行咗唔少冤枉路。嚟，<br>婆婆煲好咗壺甘菊無花果熱茶，<br>趁暖飲兩啖潤下喉嚨先。<br>唔使急住檢討自己邊度做得唔夠好，<br>能夠平平安安捱完今日行入嚟坐低，<br>婆婆已經覺得你好叻、好值得錫喇。", "seq": 38, "text_yue_plain": "返嚟啦細路？\n睇你眼底啲倦意，今日喺出面一定受咗唔少氣、\n行咗唔少冤枉路。嚟，\n婆婆煲好咗壺甘菊無花果熱茶，\n趁暖飲兩啖潤下喉嚨先。\n唔使急住檢討自己邊度做得唔夠好，\n能夠平平安安捱完今日行入嚟坐低，\n婆婆已經覺得你好叻、好值得錫喇。", "char_count": 110, "sha256_16": "a38fbc7034494537", "created_at": "2026-12-29T14:54:09+08:00"}, {"script_id": "HERO_H05", "channel": "COMPANION_8", "channel_zh": "八大夥伴・營火晚安私語", "tragedy_code": "COMP_H05_ENYA", "title_zh": "恩雅・睇唔見嘅內傷最需要輕手包裹", "speaker_id": "H05", "speaker_zh": "恩雅・光之沒藥師", "voice_id": "V_F13", "era_idx": 4, "acoustic_preset": "CELLO_MYRRH_WARM", "acoustic_desc": "清泉滴水＋木豎琴與大提琴溫暖共鳴", "bible_anchor": "耶利米書 8:22 / 路加福音 4:18（醫好傷心的人）", "cultural_note_27": "以聖經沒藥乳香草本意象溫柔承接隱形心理創傷", "text_yue_br": "跌親流血嘅傷口人人都睇得到，<br>但心入面俾說話割傷、俾失望凍傷嘅內傷，<br>往往只有自己半夜先至摸得到。<br>我喺小銅爐度溫熱咗少少乳香同<br>沒藥香膏，陣味好清、好柔和。<br>今晚唔好再揭開個傷口問點解喇，<br>俾呢陣暖香慢慢包住你個心，<br>痛楚會一日比一日淡落嚟嘅。", "seq": 39, "text_yue_plain": "跌親流血嘅傷口人人都睇得到，\n但心入面俾說話割傷、俾失望凍傷嘅內傷，\n往往只有自己半夜先至摸得到。\n我喺小銅爐度溫熱咗少少乳香同\n沒藥香膏，陣味好清、好柔和。\n今晚唔好再揭開個傷口問點解喇，\n俾呢陣暖香慢慢包住你個心，\n痛楚會一日比一日淡落嚟嘅。", "char_count": 116, "sha256_16": "68039fc37de13108", "created_at": "2026-12-29T14:54:09+08:00"}, {"script_id": "HERO_H06", "channel": "COMPANION_8", "channel_zh": "八大夥伴・營火晚安私語", "tragedy_code": "COMP_H06_QILUO", "title_zh": "祁洛・大霧入面跟住一盞燈就夠", "speaker_id": "H06", "speaker_zh": "祁洛・心之護航員", "voice_id": "V_YM03", "era_idx": 5, "acoustic_preset": "GROUNDED_WOOD_STREAM", "acoustic_desc": "平靜湖浪＋清澈木吉他分解和弦", "bible_anchor": "詩篇 107:29-30（使狂風止息，波浪就平靜，引他們到所願去的海口）", "cultural_note_27": "為迷茫與資訊過載者減法降噪，只看腳下一步", "text_yue_br": "當水面起大霧、前面十幾樣嘢一齊湧過嚟嗰陣，<br>邊個都會覺得心慌唔知點揀好。<br>同祁洛一齊做個減法啦，<br>將聽日以後未發生嘅擔憂全部撥開先。<br>行夜船唔使一次過睇晒成個海，<br>只要望實船頭呢一盞暖琥珀燈，穩住呢一槳，<br>行慢少少都唔緊要，我一定帶你平安靠岸。", "seq": 40, "text_yue_plain": "當水面起大霧、前面十幾樣嘢一齊湧過嚟嗰陣，\n邊個都會覺得心慌唔知點揀好。\n同祁洛一齊做個減法啦，\n將聽日以後未發生嘅擔憂全部撥開先。\n行夜船唔使一次過睇晒成個海，\n只要望實船頭呢一盞暖琥珀燈，穩住呢一槳，\n行慢少少都唔緊要，我一定帶你平安靠岸。", "char_count": 116, "sha256_16": "a811c06b9875da2f", "created_at": "2026-12-29T14:54:09+08:00"}, {"script_id": "HERO_H07", "channel": "COMPANION_8", "channel_zh": "八大夥伴・營火晚安私語", "tragedy_code": "COMP_H07_ASHI", "title_zh": "阿拾・半年後回頭已係一片星海", "speaker_id": "H07", "speaker_zh": "阿拾・廢墟聚光者", "voice_id": "V_YM03", "era_idx": 2, "acoustic_preset": "WALNUT_CHIME_SOFT", "acoustic_desc": "清脆木風鈴微響＋溫暖木豎琴", "bible_anchor": "撒迦利亞書 4:10（誰藐視這日的事為小呢）", "cultural_note_27": "呼應15-18個月長線伴讀成長曲線，肯定微小日常累積", "text_yue_br": "你睇我個布袋入面裝住嘅微光晶石，<br>每一粒都係由好不起眼嘅角落頭一粒粒執返嚟嘅。<br>每日聽一兩節古卷、淋一次花，好似好細微，<br>但當你唔催迫自己，一日一日靜靜儲落去，半年、<br>一年之後你回頭望，<br>就會發現昔日片荒地已經開滿晒果樹，<br>身後早就變成一片溫柔嘅星海。", "seq": 41, "text_yue_plain": "你睇我個布袋入面裝住嘅微光晶石，\n每一粒都係由好不起眼嘅角落頭一粒粒執返嚟嘅。\n每日聽一兩節古卷、淋一次花，好似好細微，\n但當你唔催迫自己，一日一日靜靜儲落去，半年、\n一年之後你回頭望，\n就會發現昔日片荒地已經開滿晒果樹，\n身後早就變成一片溫柔嘅星海。", "char_count": 120, "sha256_16": "682d6811e0485f53", "created_at": "2026-12-29T14:54:09+08:00"}, {"script_id": "HERO_H08", "channel": "COMPANION_8", "channel_zh": "八大夥伴・營火晚安私語", "tragedy_code": "COMP_H08_YANCHUAN", "title_zh": "晏川・疤痕係黑夜吞唔落你嘅印記", "speaker_id": "H08", "speaker_zh": "晏川・破碎重生者", "voice_id": "V_M01", "era_idx": 6, "acoustic_preset": "CAMPFIRE_CELLO_WARM", "acoustic_desc": "營火微啪＋深沉大提琴轉明亮破曉大三和弦", "bible_anchor": "哥林多後書 4:8-9（四面受敵卻不被困住，打倒了卻不至死亡）", "cultural_note_27": "由谷底倖存者視角發出最有說服力之同行盼望", "text_yue_br": "我以前都試過跌落伸手不見五指嘅深谷，<br>覺得自己成身傷痕，永遠唔配再企喺陽光下面。<br>直到有一束破曉嘅光伸落嚟拉住我，我先明白，<br>身上每一道疤痕都唔係羞恥，<br>而係證明黑夜曾經想吞噬你，<br>但佢最終失敗咗嘅勳章。<br>千祈唔好同自己講太遲，伸隻手出嚟，<br>晏川陪你一齊行返出去。", "seq": 42, "text_yue_plain": "我以前都試過跌落伸手不見五指嘅深谷，\n覺得自己成身傷痕，永遠唔配再企喺陽光下面。\n直到有一束破曉嘅光伸落嚟拉住我，我先明白，\n身上每一道疤痕都唔係羞恥，\n而係證明黑夜曾經想吞噬你，\n但佢最終失敗咗嘅勳章。\n千祈唔好同自己講太遲，伸隻手出嚟，\n晏川陪你一齊行返出去。", "char_count": 125, "sha256_16": "45629c4669a4ff68", "created_at": "2026-12-29T14:54:09+08:00"}, {"script_id": "PLANT_01", "channel": "LIMBIC_PLANTS_12", "channel_zh": "真蘋果邊緣系統・十二聖果心靈短箋", "tragedy_code": "PLANT_WHEAT", "title_zh": "迦南金小麥・泥土黑暗中孕育嘅飽足", "speaker_id": "H01", "speaker_zh": "林曦・莊園草本筆記", "voice_id": "V_M01", "era_idx": 8, "acoustic_preset": "HARP_SPRING_DEW", "acoustic_desc": "微風吹拂金麥浪沙沙聲＋木吉他泛音", "bible_anchor": "約翰福音 12:24 / 詩篇 147:14（用上好的麥子使你滿足）", "cultural_note_27": "暖烘焙麥香喚起全人類最原始之溫飽安全感與副交感放鬆", "text_yue_br": "你聞唔聞到陽光曬過金小麥嗰陣<br>暖烘烘好似新鮮麵包咁嘅香氣？<br>每一粒麥種喺發芽之前，<br>都曾經孤單咁埋喺黑漆漆嘅泥土下面捱過寒冬。<br>如果你而家覺得自己好似俾黑暗掩埋住，唔好灰心，<br>你唔係被埋葬，你只係喺泥土入面<br>靜靜生緊根，等春風一吹，<br>就會結出飽滿金黃嘅麥穗。", "seq": 43, "text_yue_plain": "你聞唔聞到陽光曬過金小麥嗰陣\n暖烘烘好似新鮮麵包咁嘅香氣？\n每一粒麥種喺發芽之前，\n都曾經孤單咁埋喺黑漆漆嘅泥土下面捱過寒冬。\n如果你而家覺得自己好似俾黑暗掩埋住，唔好灰心，\n你唔係被埋葬，你只係喺泥土入面\n靜靜生緊根，等春風一吹，\n就會結出飽滿金黃嘅麥穗。", "char_count": 122, "sha256_16": "8075f1ed07ce5f0c", "created_at": "2026-12-29T14:54:09+08:00"}, {"script_id": "PLANT_02", "channel": "LIMBIC_PLANTS_12", "channel_zh": "真蘋果邊緣系統・十二聖果心靈短箋", "tragedy_code": "PLANT_BARLEY", "title_zh": "初熟青大麥・五個小餅嘅微小奇蹟", "speaker_id": "H07", "speaker_zh": "阿拾・莊園草本筆記", "voice_id": "V_YM03", "era_idx": 5, "acoustic_preset": "HARP_SPRING_DEW", "acoustic_desc": "清泉流水＋輕快柔和木豎琴", "bible_anchor": "約翰福音 6:9-13（五個大麥餅分給眾人飽足有餘）", "cultural_note_27": "大麥為平民粗糧，肯定平凡人手中微小資源之祝福力量", "text_yue_br": "大麥係最樸素、最唔起眼嘅莊稼，<br>連窮苦人家嘅小朋友都帶得起五個小小嘅大麥餅。<br>有陣時你望住自己手頭上僅有嘅少少力氣同本錢，<br>會覺得咁少嘢點夠應付前面嘅難關。<br>但只要肯安心擺喺恩典嘅手入面，<br>最平凡微小嘅五個大麥餅，<br>都夠餵飽成片草地嘅飢渴，仲有滿滿嘅剩餘。", "seq": 44, "text_yue_plain": "大麥係最樸素、最唔起眼嘅莊稼，\n連窮苦人家嘅小朋友都帶得起五個小小嘅大麥餅。\n有陣時你望住自己手頭上僅有嘅少少力氣同本錢，\n會覺得咁少嘢點夠應付前面嘅難關。\n但只要肯安心擺喺恩典嘅手入面，\n最平凡微小嘅五個大麥餅，\n都夠餵飽成片草地嘅飢渴，仲有滿滿嘅剩餘。", "char_count": 122, "sha256_16": "1b0520f540388507", "created_at": "2026-12-29T14:54:09+08:00"}, {"script_id": "PLANT_03", "channel": "LIMBIC_PLANTS_12", "channel_zh": "真蘋果邊緣系統・十二聖果心靈短箋", "tragedy_code": "PLANT_FIG", "title_zh": "蜜甜無花果・唔使開花爭艷嘅內斂甘甜", "speaker_id": "H04", "speaker_zh": "艾妲婆婆・莊園草本筆記", "voice_id": "V_F16", "era_idx": 5, "acoustic_preset": "SHEEP_BELL_CELLO", "acoustic_desc": "果園午後微風＋溫暖大提琴與羊鈴", "bible_anchor": "彌迦書 4:4（人人都要坐在自己葡萄樹下和無花果樹下，無人驚嚇）", "cultural_note_27": "無花果花藏果內，安慰內向、默默耕耘不善炫耀之人", "text_yue_br": "無花果樹好特別，<br>佢從來唔會開出搶眼嘅大花去同人爭風頭，<br>而係將所有花蕊靜靜藏喺果實入面，<br>釀成最溫潤蜜甜嘅滋味。<br>就算你性格內向、唔識得喺人前表現自己，<br>一啲都唔緊要。<br>坐喺呢棵寬大嘅無花果樹蔭下面安歇啦，<br>無人會再驚嚇你，你心入面嘅善良自會結出甘甜。", "seq": 45, "text_yue_plain": "無花果樹好特別，\n佢從來唔會開出搶眼嘅大花去同人爭風頭，\n而係將所有花蕊靜靜藏喺果實入面，\n釀成最溫潤蜜甜嘅滋味。\n就算你性格內向、唔識得喺人前表現自己，\n一啲都唔緊要。\n坐喺呢棵寬大嘅無花果樹蔭下面安歇啦，\n無人會再驚嚇你，你心入面嘅善良自會結出甘甜。", "char_count": 120, "sha256_16": "6dd2cf99447a93b7", "created_at": "2026-12-29T14:54:09+08:00"}, {"script_id": "PLANT_04", "channel": "LIMBIC_PLANTS_12", "channel_zh": "真蘋果邊緣系統・十二聖果心靈短箋", "tragedy_code": "PLANT_OLIVE", "title_zh": "和平青橄欖・風雨過後第一枝嫩綠平安", "speaker_id": "H02", "speaker_zh": "瑟芙・莊園草本筆記", "voice_id": "V_F13", "era_idx": 3, "acoustic_preset": "DONGXIAO_OCEAN_18", "acoustic_desc": "橄欖林風聲＋洞簫與十弦木豎琴", "bible_anchor": "創世記 8:11 / 詩篇 52:8（白鴿嘴裏叼著一個新擰下來的橄欖葉子）", "cultural_note_27": "白鴿與青橄欖枝為全球27語跨越國界之洪水退去平安象徵", "text_yue_br": "當漫長嘅洪水終於開始減退，<br>白鴿平安飛返嚟嗰陣，<br>嘴入面銜住嘅就係一塊帶住露水嘅新橄欖嫩葉。<br>而清澈嘅橄欖油，既可以塗抹傷口，<br>亦可以點亮黑夜入面唔滅嘅油燈。<br>無論你啱啱捱過幾大場人生風雨，<br>見到呢抹青綠就放寬心啦，洪水已經退緊，<br>平安嘅乾地就喺前面。", "seq": 46, "text_yue_plain": "當漫長嘅洪水終於開始減退，\n白鴿平安飛返嚟嗰陣，\n嘴入面銜住嘅就係一塊帶住露水嘅新橄欖嫩葉。\n而清澈嘅橄欖油，既可以塗抹傷口，\n亦可以點亮黑夜入面唔滅嘅油燈。\n無論你啱啱捱過幾大場人生風雨，\n見到呢抹青綠就放寬心啦，洪水已經退緊，\n平安嘅乾地就喺前面。", "char_count": 119, "sha256_16": "8fb317bcf1e045bb", "created_at": "2026-12-29T14:54:09+08:00"}, {"script_id": "PLANT_05", "channel": "LIMBIC_PLANTS_12", "channel_zh": "真蘋果邊緣系統・十二聖果心靈短箋", "tragedy_code": "PLANT_GRAPE", "title_zh": "晨露紫葡萄・連於枝子唔使孤單結果", "speaker_id": "H05", "speaker_zh": "恩雅・莊園草本筆記", "voice_id": "V_F13", "era_idx": 8, "acoustic_preset": "HARP_SPRING_DEW", "acoustic_desc": "清晨露珠滴落葉面＋木豎琴柔和琶音", "bible_anchor": "約翰福音 15:5（我是葡萄樹，你們是枝子）", "cultural_note_27": "天然果酯清香直通邊緣系統，解除『凡事靠自己硬撐』之倦怠", "text_yue_br": "清晨掛滿露珠嘅紫葡萄串，<br>散發住好似真蘋果一樣清甜微酸嘅天然果香，<br>一聞到就令人眉頭鬆開。你有冇留意，<br>一截葡萄枝從來唔使自己咬實牙關夾硬擠出果實嚟，<br>佢唯一要做嘅，<br>只係安安靜靜連喺主幹上面吸取養分。<br>唔好再一個人死撐喇，靠住源頭抖下氣，<br>喜樂自會慢慢熟透。", "seq": 47, "text_yue_plain": "清晨掛滿露珠嘅紫葡萄串，\n散發住好似真蘋果一樣清甜微酸嘅天然果香，\n一聞到就令人眉頭鬆開。你有冇留意，\n一截葡萄枝從來唔使自己咬實牙關夾硬擠出果實嚟，\n佢唯一要做嘅，\n只係安安靜靜連喺主幹上面吸取養分。\n唔好再一個人死撐喇，靠住源頭抖下氣，\n喜樂自會慢慢熟透。", "char_count": 123, "sha256_16": "0c8b1147eca21496", "created_at": "2026-12-29T14:54:09+08:00"}, {"script_id": "PLANT_06", "channel": "LIMBIC_PLANTS_12", "channel_zh": "真蘋果邊緣系統・十二聖果心靈短箋", "tragedy_code": "PLANT_POMEGRANATE", "title_zh": "紅寶石石榴・粗糙外殼入面嘅晶瑩豐盛", "speaker_id": "H07", "speaker_zh": "阿拾・莊園草本筆記", "voice_id": "V_F02", "era_idx": 3, "acoustic_preset": "WALNUT_CHIME_SOFT", "acoustic_desc": "溫潤胡桃木琴＋清泉微流", "bible_anchor": "出埃及記 28:33 / 雅歌 4:13（衣底金鈴鐺與石榴相間）", "cultural_note_27": "肯定外表滄桑疲憊但內心依然懷抱赤誠良善之人", "text_yue_br": "石榴嘅外皮睇落粗糙，有時仲會俾太陽曬出裂紋，<br>但只要輕輕掰開，<br>入面卻藏住一粒粒好似紅寶石咁晶瑩剔透嘅果籽。<br>生活嘅風霜可能令你外表睇落好倦、好滄桑，<br>但你心入面嗰份對人嘅真誠同溫柔，<br>依然好似石榴籽咁清甜閃亮。每行一步，<br>都有平安嘅金鈴聲陪住你。", "seq": 48, "text_yue_plain": "石榴嘅外皮睇落粗糙，有時仲會俾太陽曬出裂紋，\n但只要輕輕掰開，\n入面卻藏住一粒粒好似紅寶石咁晶瑩剔透嘅果籽。\n生活嘅風霜可能令你外表睇落好倦、好滄桑，\n但你心入面嗰份對人嘅真誠同溫柔，\n依然好似石榴籽咁清甜閃亮。每行一步，\n都有平安嘅金鈴聲陪住你。", "char_count": 118, "sha256_16": "da5c65d3d12bd7a2", "created_at": "2026-12-29T14:54:09+08:00"}, {"script_id": "PLANT_07", "channel": "LIMBIC_PLANTS_12", "channel_zh": "真蘋果邊緣系統・十二聖果心靈短箋", "tragedy_code": "PLANT_HYSSOP", "title_zh": "清心牛膝草・洗去內疚重擔比雪更白", "speaker_id": "H05", "speaker_zh": "恩雅・莊園草本筆記", "voice_id": "V_F13", "era_idx": 2, "acoustic_preset": "GROUNDED_WOOD_STREAM", "acoustic_desc": "山澗清泉洗滌聲＋木豎琴清澈泛音", "bible_anchor": "詩篇 51:7（求你用牛膝草潔淨我，我就乾淨；求你洗滌我，我就比雪更白）", "cultural_note_27": "薄荷草本清新嗅覺想像，釋放長期罪咎感與往事悔恨", "text_yue_br": "生喺石縫牆角嘅細小牛膝草，<br>揉開塊葉會有一陣好似薄荷咁清涼乾淨嘅草本香氣。<br>如果你心入面一直記掛住以前做錯嘅決定、講錯嘅說話，<br>日日背住內疚抬唔起頭，<br>讓呢滴沾滿清泉嘅牛膝草露水，<br>輕輕洗去晒過去嘅污漬啦。<br>喺赦免與恩典入面，<br>你可以比初雪更加潔白咁重新出發。", "seq": 49, "text_yue_plain": "生喺石縫牆角嘅細小牛膝草，\n揉開塊葉會有一陣好似薄荷咁清涼乾淨嘅草本香氣。\n如果你心入面一直記掛住以前做錯嘅決定、講錯嘅說話，\n日日背住內疚抬唔起頭，\n讓呢滴沾滿清泉嘅牛膝草露水，\n輕輕洗去晒過去嘅污漬啦。\n喺赦免與恩典入面，\n你可以比初雪更加潔白咁重新出發。", "char_count": 123, "sha256_16": "f0304e0091db8a99", "created_at": "2026-12-29T14:54:09+08:00"}, {"script_id": "PLANT_08", "channel": "LIMBIC_PLANTS_12", "channel_zh": "真蘋果邊緣系統・十二聖果心靈短箋", "tragedy_code": "PLANT_ALOE", "title_zh": "曠野翠蘆薈・乾旱焦土上嘅清涼鎮痛", "speaker_id": "H06", "speaker_zh": "祁洛・莊園草本筆記", "voice_id": "V_YM03", "era_idx": 2, "acoustic_preset": "GROUNDED_WOOD_STREAM", "acoustic_desc": "綠洲夜風＋溫潤木吉他慢彈", "bible_anchor": "民數記 24:6 / 約翰福音 19:39（如耶和華所栽的沉香蘆薈）", "cultural_note_27": "為怒火、焦躁與灼痛情緒降溫鎮靜", "text_yue_br": "越係喺烈日暴曬嘅乾旱曠野，<br>翠綠厚實嘅蘆薈葉入面，<br>反而儲住最清涼透明嘅凝膠。<br>當你俾人激到心口發滾、<br>或者俾焦慮煎熬到好似燙傷咁痛嗰陣，<br>想像一下將呢份清涼純淨嘅草<br>本甘露敷喺額頭同心口上面。<br>燥熱會慢慢退落嚟，就算身處曠野，<br>你入面依然保有一片清泉。", "seq": 50, "text_yue_plain": "越係喺烈日暴曬嘅乾旱曠野，\n翠綠厚實嘅蘆薈葉入面，\n反而儲住最清涼透明嘅凝膠。\n當你俾人激到心口發滾、\n或者俾焦慮煎熬到好似燙傷咁痛嗰陣，\n想像一下將呢份清涼純淨嘅草\n本甘露敷喺額頭同心口上面。\n燥熱會慢慢退落嚟，就算身處曠野，\n你入面依然保有一片清泉。", "char_count": 119, "sha256_16": "f3740e8970f9f081", "created_at": "2026-12-29T14:54:09+08:00"}, {"script_id": "PLANT_09", "channel": "LIMBIC_PLANTS_12", "channel_zh": "真蘋果邊緣系統・十二聖果心靈短箋", "tragedy_code": "PLANT_MYRRH", "title_zh": "琥珀暖沒藥・樹皮流淚凝成嘅醫治香膏", "speaker_id": "H05", "speaker_zh": "恩雅・莊園草本筆記", "voice_id": "V_F02", "era_idx": 4, "acoustic_preset": "CELLO_MYRRH_WARM", "acoustic_desc": "深沉溫暖大提琴＋微弱松木爐火", "bible_anchor": "馬太福音 2:11 / 詩篇 45:8（黃金、乳香、沒藥的馨香）", "cultural_note_27": "沒藥樹脂由樹皮裂口流出凝成琥珀，將苦難昇華為醫治他人之香氣", "text_yue_br": "你知道琥珀色嘅沒藥香膏係點嚟㗎嗎？<br>係沒藥樹嘅樹皮受過割傷之後，<br>流出一滴一滴好似眼淚咁嘅樹脂，<br>凝結而成嘅珍寶。<br>初初聞落去帶少少微苦，<br>跟住就會散發出最深沉安神嘅木質暖香。<br>你捱過嘅苦難同眼淚一滴都冇白流，<br>時間會將佢哋凝結成醫治你自己、<br>亦都能夠安慰人嘅琥珀香膏。", "seq": 51, "text_yue_plain": "你知道琥珀色嘅沒藥香膏係點嚟㗎嗎？\n係沒藥樹嘅樹皮受過割傷之後，\n流出一滴一滴好似眼淚咁嘅樹脂，\n凝結而成嘅珍寶。\n初初聞落去帶少少微苦，\n跟住就會散發出最深沉安神嘅木質暖香。\n你捱過嘅苦難同眼淚一滴都冇白流，\n時間會將佢哋凝結成醫治你自己、\n亦都能夠安慰人嘅琥珀香膏。", "char_count": 127, "sha256_16": "0e29ec7a67301ca9", "created_at": "2026-12-29T14:54:09+08:00"}, {"script_id": "PLANT_10", "channel": "LIMBIC_PLANTS_12", "channel_zh": "真蘋果邊緣系統・十二聖果心靈短箋", "tragedy_code": "PLANT_FRANKINCENSE", "title_zh": "晨曦白乳香・化作輕煙升上天際嘅嘆息", "speaker_id": "H02", "speaker_zh": "瑟芙・莊園草本筆記", "voice_id": "V_F13", "era_idx": 6, "acoustic_preset": "DONGXIAO_OCEAN_18", "acoustic_desc": "18次呼吸洞簫泛音＋空靈木豎琴", "bible_anchor": "詩篇 141:2 / 啟示錄 8:4（願我的禱告如香陳列在你面前）", "cultural_note_27": "乳香乙酸辛酯經實驗證實可透過邊緣系統TRPV3通道抗焦慮降皮質醇", "text_yue_br": "乳白色嘅乳香珠遇著微溫，<br>就會化作一縷潔白柔和、<br>帶住淡淡檸檬松木清香嘅輕煙，慢慢升上天際。<br>現代腦科學都發現，<br>乳香嘅天然氣息能夠直接安撫大腦深處嘅焦慮中樞。<br>當你攰到連一句完整祈禱都講唔出嗰陣，<br>唔使勉強搵字句，你心底每一聲無言嘅嘆息，<br>都已經好似馨香咁被垂聽接納。", "seq": 52, "text_yue_plain": "乳白色嘅乳香珠遇著微溫，\n就會化作一縷潔白柔和、\n帶住淡淡檸檬松木清香嘅輕煙，慢慢升上天際。\n現代腦科學都發現，\n乳香嘅天然氣息能夠直接安撫大腦深處嘅焦慮中樞。\n當你攰到連一句完整祈禱都講唔出嗰陣，\n唔使勉強搵字句，你心底每一聲無言嘅嘆息，\n都已經好似馨香咁被垂聽接納。", "char_count": 128, "sha256_16": "1875e3bd234b47bb", "created_at": "2026-12-29T14:54:09+08:00"}, {"script_id": "PLANT_11", "channel": "LIMBIC_PLANTS_12", "channel_zh": "真蘋果邊緣系統・十二聖果心靈短箋", "tragedy_code": "PLANT_CEDAR", "title_zh": "高山香柏木・風雪越急越挺拔嘅木香", "speaker_id": "H03", "speaker_zh": "羅恩・莊園草本筆記", "voice_id": "V_M01", "era_idx": 6, "acoustic_preset": "CAMPFIRE_CELLO_WARM", "acoustic_desc": "高山松風微響＋厚實木大提琴", "bible_anchor": "詩篇 92:12-14（如黎巴嫩的香柏樹生長，年老仍結果子）", "cultural_note_27": "雪松醇（Cedrol）具顯著活化副交感神經、減慢心率降血壓之實證效果", "text_yue_br": "高山上面嘅香柏木，扎根喺岩石深處，<br>出面風雪越急，佢嘅木質就越結實，<br>散發出令人心定嘅沉穩雪松木香。<br>棟樑之材從來唔係喺溫室入面幾日長成嘅，<br>而係一年一年喺風雨入面慢慢加添年輪。<br>挨住呢棵大樹深呼吸一下啦，<br>你比你自己想像中更加堅韌，風雪吹唔倒你。", "seq": 53, "text_yue_plain": "高山上面嘅香柏木，扎根喺岩石深處，\n出面風雪越急，佢嘅木質就越結實，\n散發出令人心定嘅沉穩雪松木香。\n棟樑之材從來唔係喺溫室入面幾日長成嘅，\n而係一年一年喺風雨入面慢慢加添年輪。\n挨住呢棵大樹深呼吸一下啦，\n你比你自己想像中更加堅韌，風雪吹唔倒你。", "char_count": 118, "sha256_16": "5a194d323880240d", "created_at": "2026-12-29T14:54:09+08:00"}, {"script_id": "PLANT_12", "channel": "LIMBIC_PLANTS_12", "channel_zh": "真蘋果邊緣系統・十二聖果心靈短箋", "tragedy_code": "PLANT_TREE_OF_LIFE", "title_zh": "生命樹十二果・醫治萬民再無眼淚嘅終點", "speaker_id": "H01", "speaker_zh": "林曦與全員・聖城河畔夜話", "voice_id": "V_M01", "era_idx": 7, "acoustic_preset": "DONGXIAO_OCEAN_18", "acoustic_desc": "生命水晶河柔波＋洞簫、木豎琴與大提琴溫暖合奏", "bible_anchor": "啟示錄 22:1-2（在河這邊與那邊有生命樹，結十二樣果子，葉子乃為醫治萬民）", "cultural_note_27": "《曙光》全作最高終局意象：十二聖果匯聚生命河畔，27語萬民同得醫治", "text_yue_br": "當你喺莊園種齊晒所有草木，<br>行到水晶河兩岸嗰陣，<br>就會見到呢棵按月結出十二樣甘果嘅生命樹。<br>好似當初房入面嗰隻真蘋果嘅清香一樣，<br>樹上每一片葉子都散發住醫治萬民嘅溫暖氣息。<br>無論你帶住邊一種傷痕行入嚟，<br>喺呢道生命活水旁邊，黑夜終必過去，<br>　神嘅晨光會永遠照亮你。", "seq": 54, "text_yue_plain": "當你喺莊園種齊晒所有草木，\n行到水晶河兩岸嗰陣，\n就會見到呢棵按月結出十二樣甘果嘅生命樹。\n好似當初房入面嗰隻真蘋果嘅清香一樣，\n樹上每一片葉子都散發住醫治萬民嘅溫暖氣息。\n無論你帶住邊一種傷痕行入嚟，\n喺呢道生命活水旁邊，黑夜終必過去，\n　神嘅晨光會永遠照亮你。", "char_count": 124, "sha256_16": "a73ac3ea228eb9f8", "created_at": "2026-12-29T14:54:09+08:00"}]};
+
+/* ==================== 破曉封面 6 段細膩生命成長原畫（全超清靜圖預載＋2.4秒雙層融接） ==================== */
+const COVER_6 = [
+  { img: "assets/img/cover_s1_dew.webp",    note: "晨露初凝，焦土靜待甦醒", btn: "輕觸可滋潤嫩芽" },
+  { img: "assets/img/cover_s2_puddle.webp", note: "清泉滲入，乾土開始變軟", btn: "輕觸可喚醒新葉" },
+  { img: "assets/img/cover_s3_leaves.webp", note: "微風輕拂，翠綠新葉舒展", btn: "輕觸可孕育花苞" },
+  { img: "assets/img/cover_s4_buds.webp",   note: "晨光漸暖，枝頭結出花苞", btn: "輕觸可綻放百合" },
+  { img: "assets/img/cover_s5_bloom.webp",  note: "荒土之上，盛放潔白百合", btn: "輕觸可引出活水" },
+  { img: "assets/img/cover_s6_stream.webp", note: "活水成溪，通往安歇草原", btn: "輕觸可步入聖殿" }
+];
 
 const ERAS = [
   { name: "晨曦泉源草原", src: "assets/img/era1_spring_village.webp" },
@@ -660,442 +510,511 @@ const ERAS = [
   { name: "靜海漁港恩典城", src: "assets/img/era5_grace_harbor.webp" },
   { name: "守望聖殿要塞", src: "assets/img/era6_sanctuary_fortress.webp" },
   { name: "永恆曙光聖城", src: "assets/img/era7_eternal_holy_city.webp" },
-  { name: "聖經植物大莊園", src: "assets/img/homestead_t10_estate.webp" }
+  { name: "溪畔聖果大莊園", src: "assets/img/homestead_t10_estate.webp" }
 ];
 
-/* 12 階胡桃木架合成聖果與甘露體系（100% 聖經純淨意象，零異教符號！） */
-const MERGE_TIERS = [
+const MERGE_ITEMS = [
   null,
-  { lv: 1,  name: "創世晨露珠", img: "assets/img/gameA_sunbeam_anim.webp", power: 2 },
-  { lv: 2,  name: "破曉翠嫩芽", img: "assets/img/intro_01_sprout.webp",    power: 5 },
-  { lv: 3,  name: "雙葉甘露苗", img: "assets/img/cover_stage2_leaves_anim.webp", power: 11 },
-  { lv: 4,  name: "荒土白百合", img: "assets/img/cover_stage3_bloom_anim.webp",  power: 24 },
-  { lv: 5,  name: "迦南金小麥", img: "assets/img/crop_wheat.webp",         power: 52 },
-  { lv: 6,  name: "和平青橄欖", img: "assets/img/crop_olive.webp",         power: 110 },
-  { lv: 7,  name: "蜜甜無花果", img: "assets/img/crop_fig.webp",           power: 230 },
-  { lv: 8,  name: "小羊古銅鈴", img: "assets/img/pet_01_lamb.webp",        power: 480 },
-  { lv: 9,  name: "白鴿橄欖印", img: "assets/img/pet_02_dove.webp",        power: 980 },
-  { lv: 10, name: "晨蹄活水泉", img: "assets/img/pet_03_fawn.webp",        power: 2050 },
-  { lv: 11, name: "胡桃木琥珀琴", img: "assets/img/walnut_amber_board.webp", power: 4200 },
-  { lv: 12, name: "生命樹醫治金果", img: "assets/img/crop_tree_of_life_anim.webp", power: 9000 }
+  { lv: 1, name: "晨露水滴", img: "assets/img/gameA_sunbeam_static.webp", pwr: 3 },
+  { lv: 2, name: "破曉嫩芽", img: "assets/img/cover_s1_dew.webp",         pwr: 7 },
+  { lv: 3, name: "翠綠雙葉", img: "assets/img/cover_s3_leaves.webp",      pwr: 16 },
+  { lv: 4, name: "潔白花苞", img: "assets/img/cover_s4_buds.webp",        pwr: 35 },
+  { lv: 5, name: "荒土百合", img: "assets/img/cover_s5_bloom.webp",       pwr: 75 },
+  { lv: 6, name: "迦南金麥", img: "assets/img/crop_wheat.webp",           pwr: 160 },
+  { lv: 7, name: "和平橄欖", img: "assets/img/crop_olive.webp",           pwr: 340 },
+  { lv: 8, name: "蜜無花果", img: "assets/img/crop_fig.webp",             pwr: 700 },
+  { lv: 9, name: "生命樹金果", img: "assets/img/crop_tree_of_life.webp",  pwr: 1500 }
 ];
 
-/* 荒島恩典開荒記：6 大全自動循環建設與牧農垂釣任務（自動完成 -> 自動領獎 -> 自動重啟 ＋ 一鍵秒完！） */
-const ISLAND_TASKS = [
-  { id: "well",   name: "① 開鑿荒島第一口活水井", desc: "自動湧出清泉滋潤焦土（每輪 6 秒自動重啟）", dur: 6,  dewGain: 18, fruitGain: 0 },
-  { id: "fish",   name: "② 靜海木舟無壓垂釣",     desc: "加利利湖晨光垂釣補給（每輪 9 秒自動收網）", dur: 9,  dewGain: 32, fruitGain: 1 },
-  { id: "hut",    name: "③ 搭建皂莢木旅人寄宿屋", desc: "讓疲憊旅人隨時安歇（每輪 14 秒自動擴建）", dur: 14, dewGain: 58, fruitGain: 1 },
-  { id: "apple",  name: "④ 栽種真蘋果馨香果林",   desc: "天然果香直入深層邊緣系統舒壓（每輪 18 秒）", dur: 18, dewGain: 85, fruitGain: 2 },
-  { id: "pasture",name: "⑤ 圍築溪畔綿羊青草牧欄", desc: "缺席永不餓死之溫暖牧場（每輪 24 秒自動巡牧）", dur: 24, dewGain: 130, fruitGain: 2 },
-  { id: "beacon", name: "⑥ 點亮海角守望暖琥珀燈塔", desc: "為黑夜迷航者照亮歸家水路（每輪 30 秒自動添油）", dur: 30, dewGain: 210, fruitGain: 3 }
+const ISLAND_JOBS = [
+  { name: "荒島清泉水井", dur: 10, gain: 25, fruit: 0 },
+  { name: "靜海木舟垂釣", dur: 14, gain: 42, fruit: 1 },
+  { name: "皂莢木旅人屋", dur: 18, gain: 68, fruit: 1 },
+  { name: "真蘋果馨香林", dur: 24, gain: 105, fruit: 2 }
 ];
 
-/* 甘露水滴靈寵與五大聖經萌寵成長記（零弱肉強食、純潔信仰養成） */
-const SPIRIT_PETS = [
-  { id: "dew_jelly", name: "甘露小靈（晨露水滴果凍）", img: "assets/img/gameA_sunbeam_anim.webp", stages: ["初生晨露滴", "翠芽甘露果凍", "琥珀蜜光靈", "聖城水晶靈"] },
-  { id: "lamb",      name: "小綿羊・雪球",           img: "assets/img/pet_01_lamb_cuddle_anim.webp", stages: ["初生小羊羔", "搖鈴白綿羊", "青草領頭羊", "聖城金鈴牧羊"] },
-  { id: "dove",      name: "橄欖白鴿・平安",         img: "assets/img/pet_02_dove_anim.webp",   stages: ["雛羽小白鴿", "銜枝報喜鴿", "破雲晨光鴿", "新天新地和平鴿"] },
-  { id: "fawn",      name: "曠野小鹿・晨蹄",         img: "assets/img/pet_03_fawn_anim.webp",   stages: ["溪畔斑點鹿", "慕水輕蹄鹿", "橄欖林金鹿", "生命河畔聖鹿"] },
-  { id: "dog",       name: "守望小牧犬・忠信",       img: "assets/img/pet_04_dog_anim.webp",    stages: ["暖巾小幼犬", "巡欄小牧犬", "營火守夜犬", "聖殿忠信護衛犬"] },
-  { id: "donkey",    name: "迦南小毛驢・溫良",       img: "assets/img/pet_05_donkey_anim.webp", stages: ["背籃小毛驢", "麥田勤懇驢", "無花果豐收驢", "平安入城溫良驢"] }
-];
-
-/* ==================== 核心遊戲存檔狀態（極簡緊湊 JSON，可直接塞入 URL #DAWN4_ 防清 Cookie！） ==================== */
 let S = {
-  v: 4,
+  v: 5,
   dew: 68,
-  crystal: 15,
   fruit: 5,
+  crystal: 15,
   stage: 1,
-  wave: 1,
-  rack: [2, 2, 1, 1, 3, 0, 0, 0, 0, 0, 0, 0],
-  autoMerge: 1,
-  upSpawn: 1,
-  upBaseLv: 1,
-  upPetMult: 1,
-  upOffline: 1,
-  islandLv: [1, 1, 1, 0, 0, 0],
-  petLv: [1, 2, 1, 1, 1, 1],
-  sealsUsed: [],
+  rack6: [2, 2, 1, 3, 0, 0],
+  upLv: 1,
+  petLv: 1,
+  islLv: [1, 1, 1, 1],
   ts: Math.floor(Date.now() / 1000)
 };
 
-let islandProg = [0, 0, 0, 0, 0, 0];
-let selectedRackIdx = -1;
-let curConsoleTab = "upgrade";
+let covStep = 0;
+let covActiveLayer = "A";
+let mainActiveLayer = "A";
+let curMainTab = "pasture";
+let curSubGame = "none";
+let pickedSlot = -1;
+let islProg = [3, 6, 8, 10];
 let curMusicIdx = 0;
 let curVoiceIdx = 0;
-let curVoiceSpeed = 1.0;
-let curRadioTab = "voice";
 let curSoulCh = "ORIGIN";
 let curSoulIdx = 0;
+let toastTimer = null;
 
-/* ==================== 雙重防清 Cookie 存檔引擎（URL Hash + LocalStorage + 一鍵 .txt） ==================== */
-function encodeSaveStr() {
-  S.ts = Math.floor(Date.now() / 1000);
-  const jsonStr = JSON.stringify(S);
-  return "DAWN4_" + btoa(unescape(encodeURIComponent(jsonStr)));
+/* 預載破曉 6 段靜圖，確保轉場 0 閃黑、0 延遲 */
+COVER_6.forEach(item => { const im = new Image(); im.src = item.img; });
+
+/* ==================== 溫柔提示與真實原聲木豎琴音效（零電子 Oscillator！） ==================== */
+const bgmEl = document.getElementById("bgmAudio");
+const voiceEl = document.getElementById("voiceAudio");
+let sfxCache = [];
+
+function playSoftHarpSfx(i = 0) {
+  if (document.getElementById("bossMemoScreen").classList.contains("active")) return;
+  try {
+    if (!sfxCache.length) {
+      sfxCache = DATA.acoustic_sfx.map(s => { const a = new Audio(s.rel_url); a.volume = 0.16; return a; });
+    }
+    const c = sfxCache[i % sfxCache.length].cloneNode();
+    c.volume = 0.16;
+    c.play().catch(() => {});
+  } catch (_) {}
 }
 
-function decodeSaveStr(code) {
+function showCalmToast(msg) {
+  const el = document.getElementById("calmToast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+}
+
+/* ==================== 雙圖層 2.4 秒微光絲滑融接器 ==================== */
+function crossDissolvePair(imgAId, imgBId, mistId, activeFlag, nextSrc) {
+  const imA = document.getElementById(imgAId);
+  const imB = document.getElementById(imgBId);
+  const mist = document.getElementById(mistId);
+  const incoming = activeFlag === "A" ? imB : imA;
+  const outgoing = activeFlag === "A" ? imA : imB;
+
+  if (incoming.getAttribute("src") === nextSrc && Number(incoming.style.opacity) > 0.9) return activeFlag;
+
+  mist.classList.add("glowing");
+  setTimeout(() => mist.classList.remove("glowing"), 1350);
+
+  const doFade = () => {
+    incoming.style.zIndex = "2";
+    outgoing.style.zIndex = "1";
+    incoming.style.opacity = "1";
+    outgoing.style.opacity = "0";
+  };
+
+  incoming.src = nextSrc;
+  if (incoming.complete) doFade();
+  else incoming.onload = doFade;
+
+  return activeFlag === "A" ? "B" : "A";
+}
+
+/* ==================== 85 分竹洞簫真實音樂與粵語詩歌控制 ==================== */
+function startOrSelectMusic(idx, shouldPlay = true) {
+  curMusicIdx = (idx + DATA.music_and_hymns.length) % DATA.music_and_hymns.length;
+  const tr = DATA.music_and_hymns[curMusicIdx];
+  if (!bgmEl.src.endsWith(tr.rel_url)) bgmEl.src = tr.rel_url;
+  bgmEl.volume = (!voiceEl.paused && tr.kind === "BGM") ? 0.16 : 0.52;
+  if (shouldPlay) {
+    if (tr.kind === "HYMN_YUE" && !voiceEl.paused) voiceEl.pause();
+    bgmEl.play().then(syncMusicUi).catch(() => {});
+  }
+  syncMusicUi();
+}
+
+function toggleCalmMusic() {
+  if (!bgmEl.src) {
+    startOrSelectMusic(0, true);
+    showCalmToast("竹洞簫與木豎琴已輕輕響起");
+    return;
+  }
+  if (bgmEl.paused) {
+    bgmEl.play().then(syncMusicUi).catch(() => {});
+    showCalmToast("音樂已繼續流淌");
+  } else {
+    bgmEl.pause();
+    syncMusicUi();
+    showCalmToast("已轉為靜謐安歇");
+  }
+}
+
+function syncMusicUi() {
+  const b = document.getElementById("topBtnMusic");
+  if (b) {
+    b.classList.toggle("on", !bgmEl.paused);
+    b.textContent = bgmEl.paused ? "竹洞簫樂" : "音樂播放中";
+  }
+  const n2 = document.getElementById("covNote2");
+  if (n2 && !bgmEl.paused) n2.textContent = "竹洞簫聲正喺耳邊輕輕流淌";
+}
+
+/* ==================== 第一幕：破曉 6 段細膩成長互動 ==================== */
+function nurtureSproutStep() {
+  if (bgmEl.paused) startOrSelectMusic(0, true);
+  playSoftHarpSfx(covStep);
+
+  if (covStep >= COVER_6.length - 1) {
+    enterSanctuaryMain();
+    return;
+  }
+
+  covStep += 1;
+  const st = COVER_6[covStep];
+  covActiveLayer = crossDissolvePair("covImgA", "covImgB", "covMist", covActiveLayer, st.img);
+
+  const n1 = document.getElementById("covNote1");
+  n1.style.opacity = "0.25";
+  setTimeout(() => {
+    n1.textContent = st.note;
+    document.getElementById("covBtnNurture").textContent = st.btn;
+    n1.style.opacity = "1";
+  }, 520);
+
+  const dots = document.querySelectorAll("#covDotsRow .q-dot");
+  dots.forEach((d, i) => d.classList.toggle("lit", i <= covStep));
+  S.dew += 6;
+  saveToUrlAndLocal();
+}
+
+function enterSanctuaryMain() {
+  if (bgmEl.paused) startOrSelectMusic(0, true);
+  document.getElementById("coverScreen").classList.add("hidden");
+  document.getElementById("mainSanctuaryScreen").classList.add("active");
+  document.getElementById("bottomNav4").style.display = "grid";
+  renderMainStatus();
+  renderMainTab();
+}
+
+/* ==================== 防按 X 清晒 Cookie 歸零 ＋ 跨版本防 NaN 淨化保護：網址尾巴自動記憶 ＋ .txt 讀寫 ＋ 老闆鍵 ==================== */
+function safeNum(v, fb, mn = 0) {
+  const n = (typeof v === "number" || typeof v === "string") ? Number(v) : NaN;
+  return (Number.isFinite(n) && n >= mn) ? Math.floor(n) : fb;
+}
+
+function fmtNum(v) {
+  const n = safeNum(v, 0, 0);
+  if (n >= 100000000) return (n / 100000000).toFixed(1).replace(/\.0$/, "") + "億";
+  if (n >= 10000) return (n / 10000).toFixed(1).replace(/\.0$/, "") + "萬";
+  return String(n);
+}
+
+function sanitizeStateObj(o) {
+  if (!o || typeof o !== "object") return;
+  S.dew = safeNum(o.dew, 68, 0);
+  S.fruit = safeNum(o.fruit, 5, 0);
+  S.crystal = safeNum(o.crystal, 15, 0);
+  S.stage = Math.min(300, safeNum(o.stage, 1, 1));
+  const rawUp = (typeof o.upLv === "number") ? o.upLv : (o.up && typeof o.up.yield === "number" ? o.up.yield : 1);
+  S.upLv = Math.min(200, safeNum(rawUp, 1, 1));
+  const rawPet = (typeof o.petLv === "number") ? o.petLv : (Array.isArray(o.petLvs) ? o.petLvs[0] : 1);
+  S.petLv = Math.min(200, safeNum(rawPet, 1, 1));
+  const rawRack = Array.isArray(o.rack6) ? o.rack6 : (Array.isArray(o.rack) ? o.rack : null);
+  if (rawRack) {
+    S.rack6 = [0, 1, 2, 3, 4, 5].map(i => Math.min(9, safeNum(rawRack[i], 0, 0)));
+  }
+  if (Array.isArray(o.islLv)) {
+    S.islLv = [0, 1, 2, 3].map(i => Math.min(30, safeNum(o.islLv[i], 1, 1)));
+  }
+}
+
+function encodeState() {
+  sanitizeStateObj(S);
+  S.ts = Math.floor(Date.now() / 1000);
+  return "DAWN5_" + btoa(unescape(encodeURIComponent(JSON.stringify(S))));
+}
+
+function decodeState(str) {
   try {
-    const clean = code.trim().replace(/^.*#/, "").replace(/^DAWN4_/, "");
-    const obj = JSON.parse(decodeURIComponent(escape(atob(clean))));
-    if (obj && typeof obj.dew === "number") return obj;
+    const clean = str.trim().replace(/^.*#/, "").replace(/^DAWN[45]_/, "");
+    const o = JSON.parse(decodeURIComponent(escape(atob(clean))));
+    if (o && typeof o === "object") return o;
   } catch (_) {}
   return null;
 }
 
-function syncSaveEverywhere(updateUrlHash = true) {
-  const code = encodeSaveStr();
-  try { localStorage.setItem("dawn_v4_save", code); } catch (_) {}
-  if (updateUrlHash) {
-    try { window.history.replaceState(null, "", "#" + code); } catch (_) {}
-  }
+function saveToUrlAndLocal() {
+  const code = encodeState();
+  try { localStorage.setItem("dawn_v5_save", code); } catch (_) {}
+  try { window.history.replaceState(null, "", "#" + code); } catch (_) {}
   return code;
 }
 
-function loadInitialSave() {
-  let loaded = null;
-  if (location.hash && location.hash.includes("DAWN4_")) {
-    loaded = decodeSaveStr(location.hash);
-  }
-  if (!loaded) {
+function loadSavedProgress() {
+  let obj = null;
+  if (location.hash && location.hash.includes("DAWN")) obj = decodeState(location.hash);
+  if (!obj || obj.dew === null) {
     try {
-      const ls = localStorage.getItem("dawn_v4_save");
-      if (ls) loaded = decodeSaveStr(ls);
+      const ls5 = localStorage.getItem("dawn_v5_save");
+      const o5 = ls5 ? decodeState(ls5) : null;
+      if (o5 && typeof o5.dew === "number" && Number.isFinite(o5.dew)) obj = o5;
+      else {
+        const ls4 = localStorage.getItem("dawn_v4_save");
+        const o4 = ls4 ? decodeState(ls4) : null;
+        if (o4) obj = o4;
+      }
     } catch (_) {}
   }
-  if (loaded) {
-    const prevTs = loaded.ts || Math.floor(Date.now() / 1000);
-    Object.assign(S, loaded);
-    const awaySec = Math.max(0, Math.min(86400 * 3, Math.floor(Date.now() / 1000) - prevTs));
-    if (awaySec >= 10) {
-      const bonus = Math.floor(awaySec * calcDps() * 0.65);
-      S.dew += bonus;
-      setTimeout(() => spawnFloatText(window.innerWidth * 0.5, 90, `✨ 歡迎歸來！離線全自動放牧收穫 +${bonus} 暖露`), 900);
+  if (obj) {
+    const prevTs = safeNum(obj.ts, Math.floor(Date.now() / 1000), 1);
+    sanitizeStateObj(obj);
+    const away = Math.max(0, Math.min(86400 * 3, Math.floor(Date.now() / 1000) - prevTs));
+    if (away >= 15) {
+      const gift = safeNum(Math.floor(away * calcCalmYield() * 0.5), 0, 0);
+      S.dew += gift;
+      if (gift > 0) setTimeout(() => showCalmToast(`離線安息期間已累積 ${fmtNum(gift)} 滴暖露`), 1200);
     }
   }
-  syncSaveEverywhere(true);
+  saveToUrlAndLocal();
 }
 
-function quickOneClickSave(ev) {
-  const code = syncSaveEverywhere(true);
-  downloadInstantSaveTxt();
-  spawnFloatText(ev ? ev.clientX : window.innerWidth - 140, 66, "💾 已寫入網址(可存書籤)並下載 .txt 存檔！");
-  playAcousticSfx(1);
-}
-
-function downloadInstantSaveTxt() {
-  const code = syncSaveEverywhere(true);
-  const now = new Date();
-  const stamp = `${now.getFullYear()}${String(now.getMonth()+1).padStart(2,'0')}${String(now.getDate()).padStart(2,'0')}_${String(now.getHours()).padStart(2,'0')}${String(now.getMinutes()).padStart(2,'0')}`;
-  const fullUrl = location.origin + location.pathname + "#" + code;
-  const content = [
-    "=== 曙光探索物語・免Cookie永久存檔護照 ===",
-    `存檔時間：${now.toLocaleString()}`,
-    `當前進度：Stage ${S.stage} ｜ 晨曦暖露 ${Math.floor(S.dew)} ｜ 活水晶石 ${S.crystal} ｜ 聖果 ${S.fruit}`,
+function downloadSaveTxt() {
+  const code = saveToUrlAndLocal();
+  const url = location.origin + location.pathname + "#" + code;
+  const txt = [
+    "曙光聖殿・安心進度備份檔",
+    `第 ${S.stage} 站 ｜ 晨曦暖露 ${Math.floor(S.dew)} ｜ 聖果 ${S.fruit}`,
     "",
-    "【一秒免讀檔直開網址（複製貼上瀏覽器或加入書籤即可直接恢復）】：",
-    fullUrl,
+    "免讀檔直開網址（加入書籤即可永久防清 Cookie）：",
+    url,
     "",
-    "【純存檔碼】：",
+    "純進度碼：",
     code
   ].join("\r\n");
-  const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+  const blob = new Blob([txt], { type: "text/plain;charset=utf-8" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = `曙光存檔_${stamp}.txt`;
+  a.download = "曙光聖殿進度備份.txt";
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  showCalmToast("已下載進度文字檔");
 }
 
-function openSaveManagerModal() {
-  const code = syncSaveEverywhere(true);
-  document.getElementById("saveCodeArea").value = code;
-  document.getElementById("saveModal").classList.remove("closed");
-}
-function closeSaveManagerModal() { document.getElementById("saveModal").classList.add("closed"); }
-
-function copyBookmarkSaveUrl() {
-  const code = syncSaveEverywhere(true);
+function copyBookmarkUrl() {
+  const code = saveToUrlAndLocal();
   const url = location.origin + location.pathname + "#" + code;
   navigator.clipboard.writeText(url).then(() => {
-    spawnFloatText(window.innerWidth * 0.5, 120, "📋 已複製專屬存檔網址！直接加書籤永不怕清 Cookie");
+    showCalmToast("已複製專屬網址，加書籤永不怕清紀錄");
   }).catch(() => {});
 }
 
-function importFromTextarea() {
-  const raw = document.getElementById("saveCodeArea").value;
-  const m = raw.match(/DAWN4_[A-Za-z0-9+/=]+/);
-  const obj = decodeSaveStr(m ? m[0] : raw);
-  if (obj) {
-    Object.assign(S, obj);
-    syncSaveEverywhere(true);
-    refreshAllConsoleUI();
-    closeSaveManagerModal();
-    spawnFloatText(window.innerWidth * 0.5, 120, "✨ 存檔已 100% 還原！");
-  }
-}
-
-function uploadSaveTxtFile(inp) {
+function restoreFromTxtFile(inp) {
   const f = inp.files && inp.files[0];
   if (!f) return;
-  const rd = new FileReader();
-  rd.onload = () => {
-    document.getElementById("saveCodeArea").value = String(rd.result || "");
-    importFromTextarea();
+  const r = new FileReader();
+  r.onload = () => {
+    const raw = String(r.result || "");
+    const m = raw.match(/DAWN[45]_[A-Za-z0-9+/=]+/);
+    const o = decodeState(m ? m[0] : raw);
+    if (o) {
+      sanitizeStateObj(o);
+      saveToUrlAndLocal();
+      renderMainStatus();
+      renderMainTab();
+      closeSheet();
+      showCalmToast("已順利還原你嘅進度");
+    }
   };
-  rd.readAsText(f);
+  r.readAsText(f);
 }
 
-/* ==================== 老闆／即時離手鍵（一按或 Esc 即刻靜音＋存檔＋變樸素工作便條！） ==================== */
-const bgmEl = document.getElementById("bgmAudio");
-const voiceEl = document.getElementById("voiceAudio");
-let wasBgmPlayingBeforeBoss = false;
-
-function toggleBossStealth(on) {
-  const sc = document.getElementById("bossStealthScreen");
+let musicWasOn = false;
+function setBossMemo(on) {
+  const sc = document.getElementById("bossMemoScreen");
   if (on) {
-    syncSaveEverywhere(true);
-    wasBgmPlayingBeforeBoss = !bgmEl.paused;
+    saveToUrlAndLocal();
+    musicWasOn = !bgmEl.paused;
     bgmEl.pause();
     voiceEl.pause();
+    closeSheet();
     sc.classList.add("active");
-    document.title = "日常工作待辦備忘錄";
+    document.title = "今日待辦與休息備忘";
   } else {
     sc.classList.remove("active");
-    document.title = "曙光探索物語・無界聖殿與萌寵放牧完全體 v4.0";
-    if (wasBgmPlayingBeforeBoss) bgmEl.play().catch(() => {});
-    updateTopMusicBtn();
+    document.title = "曙光聖殿・手機舒心完全體";
+    if (musicWasOn) bgmEl.play().catch(() => {});
+    syncMusicUi();
   }
 }
 window.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") {
-    const isStealth = document.getElementById("bossStealthScreen").classList.contains("active");
-    toggleBossStealth(!isStealth);
-  }
+  if (e.key === "Escape") setBossMemo(!document.getElementById("bossMemoScreen").classList.contains("active"));
 });
 
-/* ==================== 100% 真實原聲 MP3 音樂、粵語詩歌、真人伴讀與木豎琴音效（零 Oscillator！） ==================== */
-let sfxLoaded = [];
-function playAcousticSfx(idx = 0) {
-  if (document.getElementById("bossStealthScreen").classList.contains("active")) return;
-  try {
-    if (!sfxLoaded.length) {
-      sfxLoaded = DATA.acoustic_sfx.map(s => { const a = new Audio(s.rel_url); a.volume = 0.22; return a; });
-    }
-    const cl = sfxLoaded[idx % sfxLoaded.length].cloneNode();
-    cl.volume = 0.20;
-    cl.play().catch(() => {});
-  } catch (_) {}
+/* ==================== 核心舒心放牧與柔和轉場邏輯 ==================== */
+function calcCalmYield() {
+  const sum = S.rack6.reduce((a, lv) => a + (lv > 0 && MERGE_ITEMS[lv] ? MERGE_ITEMS[lv].pwr : 0), 0);
+  const uLv = safeNum(S.upLv, 1, 1);
+  const pLv = safeNum(S.petLv, 1, 1);
+  return safeNum(Math.floor((4 + sum) * (1 + (uLv - 1) * 0.3 + (pLv - 1) * 0.2)), 4, 3);
 }
 
-function spawnFloatText(x, y, txt) {
-  const layer = document.getElementById("rippleLayer");
-  const el = document.createElement("div");
-  el.className = "float-num";
-  el.style.left = Math.max(70, Math.min(window.innerWidth - 70, x)) + "px";
-  el.style.top  = Math.max(40, Math.min(window.innerHeight - 40, y)) + "px";
-  el.textContent = txt;
-  layer.appendChild(el);
-  setTimeout(() => el.remove(), 1480);
+function renderMainStatus() {
+  sanitizeStateObj(S);
+  const era = ERAS[(S.stage - 1) % ERAS.length];
+  document.getElementById("uiPlaceLine").textContent = `第 ${S.stage} 站・${era.name}`;
+  document.getElementById("uiResLine").textContent = `晨曦暖露 ${fmtNum(S.dew)} ｜ 聖果 ${fmtNum(S.fruit)} ｜ 晶石 ${fmtNum(S.crystal)}`;
 }
 
-function playMusicAt(idx, autoStart = true) {
-  curMusicIdx = (idx + DATA.music_and_hymns.length) % DATA.music_and_hymns.length;
-  const tr = DATA.music_and_hymns[curMusicIdx];
-  if (!bgmEl.src.endsWith(tr.rel_url)) bgmEl.src = tr.rel_url;
-  bgmEl.volume = (!voiceEl.paused && tr.kind === "BGM") ? 0.18 : (tr.kind === "HYMN_YUE" ? 0.76 : 0.52);
-  if (autoStart) {
-    if (tr.kind === "HYMN_YUE" && !voiceEl.paused) voiceEl.pause();
-    bgmEl.play().then(updateTopMusicBtn).catch(() => {});
-  }
-  updateTopMusicBtn();
-  if (curRadioTab === "music" && !document.getElementById("radioModal").classList.contains("closed")) renderRadioBody();
+function gentleTouchScene() {
+  const petIm = document.getElementById("scenePetImg");
+  petIm.style.opacity = "0.4";
+  setTimeout(() => {
+    const isCuddle = petIm.getAttribute("src").includes("cuddle");
+    petIm.src = isCuddle ? "assets/img/pet_01_lamb.webp" : "assets/img/pet_01_lamb_cuddle.webp";
+    petIm.style.opacity = "1";
+  }, 420);
+  S.dew += calcCalmYield();
+  playSoftHarpSfx(2);
+  renderMainStatus();
+  showCalmToast("小綿羊雪球溫柔挨住你手心");
 }
 
-function toggleQuickMusic(ev) {
-  if (!bgmEl.src) {
-    playMusicAt(0, true);
-    if (ev) spawnFloatText(ev.clientX, 58, "🎵 響起竹洞簫與木豎琴真音樂");
-    return;
-  }
-  if (bgmEl.paused) bgmEl.play().then(updateTopMusicBtn).catch(() => {});
-  else { bgmEl.pause(); updateTopMusicBtn(); }
+function switchMainTab(tab) {
+  curMainTab = tab;
+  curSubGame = "none";
+  ["pasture", "island", "relax", "soul"].forEach(k => {
+    document.getElementById("b4_" + k).classList.toggle("active", k === tab);
+  });
+  const era = ERAS[(S.stage - 1) % ERAS.length];
+  mainActiveLayer = crossDissolvePair("mainBgA", "mainBgB", "mainMist", mainActiveLayer, era.src);
+  renderMainTab();
 }
 
-function updateTopMusicBtn() {
-  const btn = document.getElementById("topMusicBtn");
-  const hint = document.getElementById("topMusicHint");
-  const tr = DATA.music_and_hymns[curMusicIdx];
-  if (!bgmEl.paused) {
-    btn.classList.add("playing");
-    hint.textContent = tr.title_zh.slice(0, 6) + "…(暫停)";
-  } else {
-    btn.classList.remove("playing");
-    hint.textContent = "播放";
-  }
-}
+function renderMainTab() {
+  const box = document.getElementById("mainTabContent");
 
-/* ==================== 第一層破曉 COVER 嫩芽 3 段開花進化 ==================== */
-const COVER_EVO = [
-  { img: "assets/img/intro_01_sprout_anim.webp", title: "廢墟裡，用思考點亮微光", tip: "✦ 輕觸嫩芽・滴下晨露（1 / 3）" },
-  { img: "assets/img/cover_stage2_leaves_anim.webp", title: "晨露滲入泥土，雙葉溫柔舒展", tip: "✦ 再輕觸嫩芽・看焦土開花（2 / 3）" },
-  { img: "assets/img/cover_stage3_bloom_anim.webp", title: "裂開嘅荒土，盛放潔白百合與橄欖花", tip: "✦ 再輕觸花叢・步入放牧聖殿（3 / 3）" }
-];
-let coverStep = 0;
-const coverDrops = [];
-
-function tapCoverSprout(ev) {
-  if (bgmEl.paused) playMusicAt(0, true);
-  const cvs = document.getElementById("coverFxCanvas");
-  const r = cvs.getBoundingClientRect();
-  coverDrops.push({ x: ev ? ev.clientX - r.left : r.width * 0.53, y: ev ? ev.clientY - r.top : r.height * 0.62, rad: 8, a: 0.92 });
-  playAcousticSfx(coverStep);
-
-  coverStep += 1;
-  if (coverStep <= 2) {
-    const st = COVER_EVO[coverStep];
-    const im = document.getElementById("coverMainImg");
-    im.style.opacity = "0.35";
-    setTimeout(() => {
-      im.src = st.img;
-      document.getElementById("coverTitle").textContent = st.title;
-      document.getElementById("coverBeaconTxt").textContent = st.tip;
-      im.style.opacity = "1";
-    }, 200);
-    S.dew += 5;
-    spawnFloatText(ev ? ev.clientX : window.innerWidth * 0.5, ev ? ev.clientY : 260, coverStep === 1 ? "🌱 雙葉舒展 +5 暖露" : "🌸 荒土開花 +5 暖露");
-  } else {
-    enterGameMain(ev);
-  }
-}
-
-function enterGameMain(ev) {
-  if (bgmEl.paused) playMusicAt(0, true);
-  document.getElementById("coverVeil").classList.add("melted");
-  playAcousticSfx(2);
-  refreshAllConsoleUI();
-}
-
-(function runCoverRipples() {
-  const cvs = document.getElementById("coverFxCanvas");
-  const ctx = cvs.getContext("2d");
-  function loop() {
-    if (!document.getElementById("coverVeil").classList.contains("melted")) {
-      const r = cvs.getBoundingClientRect();
-      if (r.width && cvs.width !== Math.floor(r.width)) { cvs.width = r.width; cvs.height = r.height; }
-      ctx.clearRect(0, 0, cvs.width, cvs.height);
-      for (let i = coverDrops.length - 1; i >= 0; i--) {
-        const d = coverDrops[i];
-        d.rad += 1.2; d.a *= 0.975;
-        ctx.strokeStyle = `rgba(254,240,138,${d.a})`;
-        ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.ellipse(d.x, d.y, d.rad * 1.5, d.rad * 0.5, 0, 0, Math.PI * 2); ctx.stroke();
-        if (d.a < 0.04) coverDrops.splice(i, 1);
+  /* 分頁 1：放牧（6格大觸控聖果木架 ＋ 說明➔功能➔說明➔功能） */
+  if (curMainTab === "pasture") {
+    const slotsHtml = S.rack6.map((lv, i) => {
+      if (!lv || !MERGE_ITEMS[lv]) {
+        return `<div class="w6-slot" onclick="tapRack6(${i})"></div>`;
       }
-    }
-    requestAnimationFrame(loop);
-  }
-  loop();
-})();
+      const it = MERGE_ITEMS[lv];
+      return `<div class="w6-slot ${pickedSlot === i ? 'picked' : ''}" onclick="tapRack6(${i})"><img src="${it.img}" alt="${it.name}"><span class="w6-lv">Lv.${lv}</span></div>`;
+    }).join("");
 
-/* ==================== 核心計算：萌寵放牧秒產 × 胡桃木架二合一升階 ==================== */
-function calcMaxRackLv() {
-  return Math.max(1, ...S.rack);
-}
-function calcRackPowerSum() {
-  return S.rack.reduce((acc, lv) => acc + (lv > 0 && MERGE_TIERS[lv] ? MERGE_TIERS[lv].power : 0), 0);
-}
-function calcPetTeamMult() {
-  const totalPetLv = S.petLv.reduce((a, b) => a + b, 0);
-  return 1 + (totalPetLv * 0.12) + ((S.upPetMult - 1) * 0.25);
-}
-function calcDps() {
-  return Math.max(2, Math.floor((3 + calcRackPowerSum()) * calcPetTeamMult()));
-}
+    const upCost = Math.floor(45 * Math.pow(1.45, S.upLv - 1));
+    box.innerHTML = `
+      <div class="walnut-6rack">${slotsHtml}</div>
 
-function renderParadeTeam() {
-  const box = document.getElementById("paradeTeamBox");
-  const activePets = SPIRIT_PETS.filter((_, idx) => S.petLv[idx] > 0).slice(0, 5);
-  box.innerHTML = `<img class="parade-hero" src="assets/img/hero_H01_linxi.webp" alt="林曦" title="點擊聽夥伴心語" onclick="event.stopPropagation();openRadioScroll('scripts54')">` +
-    activePets.map(p => `<img class="parade-pet" src="${p.img}" alt="${p.name}" title="${p.name}">`).join("");
-}
+      <div class="one-line-note">同級聖果會自動融合升階</div>
+      <button class="one-line-btn" onclick="addDewToRack()">輕觸可添一粒晨露</button>
 
-function renderWalnutRack() {
-  const maxLv = calcMaxRackLv();
-  document.getElementById("uiMaxRackLv").textContent = maxLv;
-  document.getElementById("uiRackMult").textContent = calcPetTeamMult().toFixed(1);
-  const btn = document.getElementById("btnAutoMerge");
-  btn.classList.toggle("playing", !!S.autoMerge);
-  btn.textContent = S.autoMerge ? "⚙️ 全自動二合一：開" : "⚙️ 全自動二合一：關";
+      <div class="one-line-note">離手休息時亦會自動巡牧</div>
+      <button class="one-line-btn soft-secondary" onclick="upgradePasture(${upCost})">輕觸可提升產出（${fmtNum(upCost)} 露）</button>
 
-  const wrap = document.getElementById("rackSlots12");
-  wrap.innerHTML = S.rack.map((lv, idx) => {
-    if (!lv || !MERGE_TIERS[lv]) {
-      return `<div class="rack-slot" onclick="clickRackSlot(${idx}, event)"></div>`;
-    }
-    const t = MERGE_TIERS[lv];
-    return `
-      <div class="rack-slot ${selectedRackIdx === idx ? 'selected' : ''}" onclick="clickRackSlot(${idx}, event)" title="${t.name} (產出 +${t.power}/秒)">
-        <img src="${t.img}" alt="${t.name}">
-        <span class="slot-lv">Lv.${lv}</span>
-      </div>
+      <div class="one-line-note">漫步前往下一片聖經草原</div>
+      <button class="one-line-btn soft-secondary" onclick="advanceCalmStage()">輕觸可前往下一站風景</button>
     `;
-  }).join("");
-}
-
-function clickRackSlot(idx, ev) {
-  const lv = S.rack[idx];
-  if (selectedRackIdx === -1) {
-    if (lv > 0) { selectedRackIdx = idx; renderWalnutRack(); }
-    else spawnRackItemManual(ev);
     return;
   }
-  if (selectedRackIdx === idx) {
-    selectedRackIdx = -1; renderWalnutRack(); return;
-  }
-  const srcLv = S.rack[selectedRackIdx];
-  if (srcLv > 0 && srcLv === lv && lv < 12) {
-    S.rack[idx] = lv + 1;
-    S.rack[selectedRackIdx] = 0;
-    selectedRackIdx = -1;
-    S.crystal += 1;
-    playAcousticSfx(2);
-    if (ev) spawnFloatText(ev.clientX, ev.clientY, `✨ 合成升階 Lv.${lv + 1} ${MERGE_TIERS[lv + 1].name}！💎+1`);
-  } else {
-    S.rack[selectedRackIdx] = lv;
-    S.rack[idx] = srcLv;
-    selectedRackIdx = -1;
-  }
-  syncSaveEverywhere(true);
-  refreshHeaderAndRack();
-}
 
-function spawnRackItemManual(ev) {
-  const emptyIdx = S.rack.findIndex(x => x === 0);
-  if (emptyIdx === -1) {
-    if (!tryAutoMergeOnePair()) {
-      if (ev) spawnFloatText(ev.clientX, ev.clientY, "木架已滿，點兩粒同級即可二合一升階！");
+  /* 分頁 2：荒島（無人島由零開始全自動建設，一鍵即領全島） */
+  if (curMainTab === "island") {
+    const rowsHtml = ISLAND_JOBS.map((jb, i) => {
+      const lv = S.islLv[i] || 1;
+      const pct = Math.min(100, Math.floor((islProg[i] / jb.dur) * 100));
+      return `
+        <div class="one-line-note">${jb.name}・第 ${lv} 階</div>
+        <div class="calm-bar-track"><div class="calm-bar-fill" id="islFill_${i}" style="width:${pct}%"></div></div>
+        <button class="one-line-btn soft-secondary" onclick="claimOneIsland(${i})">輕觸可即領收成（+${jb.gain * lv} 露）</button>
+      `;
+    }).join("");
+
+    box.innerHTML = `
+      <div class="one-line-note primary-note">荒島工作會自動完成同重啟</div>
+      <button class="one-line-btn" onclick="claimAllIsland()">輕觸可一鍵領取全島收成</button>
+      ${rowsHtml}
+    `;
+    return;
+  }
+
+  /* 分頁 3：減壓（多遊戲互通＋甘露靈寵＋免鏡頭聖印共鳴，每項一行清清楚楚） */
+  if (curMainTab === "relax") {
+    if (curSubGame === "clouds") {
+      renderSubGameClouds(box);
+      return;
     }
+    if (curSubGame === "garden") {
+      renderSubGameGarden(box);
+      return;
+    }
+    if (curSubGame === "wall") {
+      renderSubGameWall(box);
+      return;
+    }
+
+    box.innerHTML = `
+      <div class="one-line-note primary-note">每款減壓玩法都會累積暖露</div>
+      <button class="one-line-btn" onclick="openSubGame('clouds')">去玩輕拍撥雲露晨光</button>
+
+      <div class="one-line-note">親手栽種聖果同摸摸小綿羊</div>
+      <button class="one-line-btn" onclick="openSubGame('garden')">去溪畔種聖果同摸小羊</button>
+
+      <div class="one-line-note">微光油燈會自動融化黑夜迷霧</div>
+      <button class="one-line-btn" onclick="openSubGame('wall')">去微光城牆開自動守望</button>
+
+      <div class="one-line-note">用聖果餵養甘露小靈寵成長</div>
+      <button class="one-line-btn soft-secondary" onclick="feedCalmSpirit()">輕觸可餵食甘露小靈寵</button>
+
+      <div class="one-line-note">免開鏡頭輸入字句領取祝福</div>
+      <button class="one-line-btn soft-secondary" onclick="openSheet('seal')">輕觸可打開聖印共鳴台</button>
+    `;
     return;
   }
-  const baseLv = Math.min(8, S.upBaseLv);
-  S.rack[emptyIdx] = baseLv;
-  refreshHeaderAndRack();
-  if (ev) playAcousticSfx(0);
+
+  /* 分頁 4：心語（85分竹洞簫音樂＋粵語詩歌＋真人伴讀同步文稿＋54篇夜話） */
+  box.innerHTML = `
+    <div class="one-line-note primary-note">可邊聽真人粵語邊睇同步文稿</div>
+    <button class="one-line-btn" onclick="openSheet('radio')">輕觸可聽真人粵語伴讀</button>
+
+    <div class="one-line-note">收錄竹洞簫純樂與粵語詩歌</div>
+    <button class="one-line-btn" onclick="openSheet('music')">輕觸可揀選九首療癒音樂</button>
+
+    <div class="one-line-note">五十四篇初衷與民間安慰夜話</div>
+    <button class="one-line-btn soft-secondary" onclick="openSheet('scripts')">輕觸可打開深夜心語卷軸</button>
+  `;
 }
 
-function tryAutoMergeOnePair() {
-  for (let i = 0; i < S.rack.length; i++) {
-    const lv = S.rack[i];
-    if (lv > 0 && lv < 12) {
-      for (let j = i + 1; j < S.rack.length; j++) {
-        if (S.rack[j] === lv) {
-          S.rack[i] = lv + 1;
-          S.rack[j] = 0;
-          refreshHeaderAndRack();
+/* ==================== 放牧、荒島與三款減壓小遊戲柔和互動 ==================== */
+function tapRack6(i) {
+  const lv = S.rack6[i];
+  if (pickedSlot === -1) {
+    if (lv > 0) { pickedSlot = i; renderMainTab(); }
+    else addDewToRack();
+    return;
+  }
+  if (pickedSlot === i) { pickedSlot = -1; renderMainTab(); return; }
+  const srcLv = S.rack6[pickedSlot];
+  if (srcLv > 0 && srcLv === lv && lv < 9) {
+    S.rack6[i] = lv + 1;
+    S.rack6[pickedSlot] = 0;
+    pickedSlot = -1;
+    S.crystal += 1;
+    playSoftHarpSfx(1);
+    showCalmToast(`已溫柔融合為 ${MERGE_ITEMS[lv + 1].name}`);
+  } else {
+    S.rack6[pickedSlot] = lv;
+    S.rack6[i] = srcLv;
+    pickedSlot = -1;
+  }
+  saveToUrlAndLocal();
+  renderMainStatus();
+  renderMainTab();
+}
+
+function autoMergeRack6Once() {
+  for (let i = 0; i < 6; i++) {
+    const lv = S.rack6[i];
+    if (lv > 0 && lv < 9) {
+      for (let j = i + 1; j < 6; j++) {
+        if (S.rack6[j] === lv) {
+          S.rack6[i] = lv + 1;
+          S.rack6[j] = 0;
           return true;
         }
       }
@@ -1104,661 +1023,392 @@ function tryAutoMergeOnePair() {
   return false;
 }
 
-function toggleAutoMerge() {
-  S.autoMerge = S.autoMerge ? 0 : 1;
-  syncSaveEverywhere(true);
-  renderWalnutRack();
+function addDewToRack() {
+  let idx = S.rack6.findIndex(x => x === 0);
+  if (idx === -1) {
+    autoMergeRack6Once();
+    idx = S.rack6.findIndex(x => x === 0);
+  }
+  if (idx >= 0) {
+    S.rack6[idx] = Math.min(5, S.upLv);
+    playSoftHarpSfx(0);
+  } else {
+    showCalmToast("木架已滿，同級聖果會自動融合");
+  }
+  saveToUrlAndLocal();
+  renderMainTab();
 }
 
-function manualBoostPasture(ev) {
-  const stageEl = document.getElementById("upperPastureStage");
-  const arc = document.createElement("div");
-  arc.className = "light-arc-shot";
-  stageEl.appendChild(arc);
-  setTimeout(() => arc.remove(), 600);
-
-  const gain = calcDps();
-  S.dew += gain;
-  advancePastureWave(ev ? ev.clientX : window.innerWidth * 0.65, ev ? ev.clientY : 160, gain);
-}
-
-function advancePastureWave(fxX, fxY, gainVal) {
-  S.wave += 1;
-  if (S.wave > 5) {
-    S.wave = 1;
-    S.stage = Math.min(300, S.stage + 1);
-    S.crystal += 2;
-    const eraObj = ERAS[(S.stage - 1) % ERAS.length];
-    document.getElementById("pastureBgImg").src = eraObj.src;
-  }
-  const tgt = document.getElementById("pastureTargetSpot");
-  tgt.style.transform = "scale(1.18)";
-  setTimeout(() => { tgt.style.transform = "scale(1)"; }, 180);
-  if (fxX) spawnFloatText(fxX, fxY, `+${gainVal} 暖露`);
-  refreshHeaderAndRack();
-}
-
-function refreshHeaderAndRack() {
-  document.getElementById("uiDew").textContent = Math.floor(S.dew);
-  document.getElementById("uiCrystal").textContent = S.crystal;
-  document.getElementById("uiFruit").textContent = S.fruit;
-  document.getElementById("uiDps").textContent = calcDps();
-  const eraObj = ERAS[(S.stage - 1) % ERAS.length];
-  document.getElementById("uiStageChip").textContent = `STAGE ${S.stage} ・ ${eraObj.name}`;
-  document.getElementById("uiWaveTxt").textContent = `巡牧淨化 ${S.wave} / 5`;
-  document.getElementById("uiWaveBar").style.width = (S.wave * 20) + "%";
-  renderWalnutRack();
-}
-
-/* ==================== 下半屏 6 分頁渲染（全部支援一鍵離手與自動重啟！） ==================== */
-function switchConsoleTab(tab) {
-  curConsoleTab = tab;
-  ["upgrade", "island", "pets", "seal", "games"].forEach(k => {
-    const el = document.getElementById("nav6_" + k);
-    if (el) el.classList.toggle("active", k === tab);
-  });
-  renderLowerTab();
-}
-
-function renderLowerTab() {
-  const vp = document.getElementById("lowerTabViewport");
-
-  if (curConsoleTab === "upgrade") {
-    const items = [
-      { key: "upBaseLv", title: "🌱 木架晨露起始階級", desc: `新凝聚直接為 Lv.${Math.min(8, S.upBaseLv)}（最高直出 Lv.8）`, lv: S.upBaseLv, cost: Math.floor(45 * Math.pow(1.65, S.upBaseLv - 1)) },
-      { key: "upSpawn",  title: "💧 晨露自動凝聚速度", desc: `每 ${Math.max(1.5, (5.2 - S.upSpawn * 0.35)).toFixed(1)} 秒自動落入木架`, lv: S.upSpawn, cost: Math.floor(35 * Math.pow(1.45, S.upSpawn - 1)) },
-      { key: "upPetMult",title: "🐑 五萌寵同行祝福倍率", desc: `全隊放牧產出額外提升 +${(S.upPetMult - 1) * 25}%`, lv: S.upPetMult, cost: Math.floor(40 * Math.pow(1.42, S.upPetMult - 1)) },
-      { key: "upOffline",title: "🌙 離線安睡自動聚光池", desc: `閂網頁休息照樣自動累積離線暖露（Lv.${S.upOffline}）`, lv: S.upOffline, cost: Math.floor(30 * Math.pow(1.38, S.upOffline - 1)) }
-    ];
-    vp.innerHTML = `
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;padding:0 4px;">
-        <span style="font-size:12.5px;color:var(--emerald-soft);font-weight:700;">✦ 零壓力養成：升級永不失敗，隨時閂頁離手自動巡牧</span>
-        <button class="act-gold-btn" style="padding:5px 12px;" onclick="smartUpgradeCheapest(event)">⚡ 一鍵升最抵項目</button>
-      </div>
-      <div class="cards-grid-2">` +
-      items.map(it => `
-        <div class="warm-item-row">
-          <div class="w-info">
-            <h4>${it.title} <span style="color:var(--emerald-soft);">Lv.${it.lv}</span></h4>
-            <p>${it.desc}</p>
-          </div>
-          <button class="act-gold-btn" onclick="buyUpgrade('${it.key}', ${it.cost}, event)">
-            升級<br><span style="font-size:11px;color:var(--cream-gold);">${it.cost} 暖露</span>
-          </button>
-        </div>
-      `).join("") + `</div>`;
-    return;
-  }
-
-  if (curConsoleTab === "island") {
-    vp.innerHTML = `
-      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;padding:0 4px;">
-        <span style="font-size:12.5px;color:var(--emerald-soft);font-weight:700;">🏝️ 無人島恩典開荒：已開啟【自動完成 ➔ 自動領獎 ➔ 自動重啟】閉環</span>
-        <button class="act-gold-btn" style="padding:5px 14px;" onclick="instantFinishAllIsland(event)">⚡ 全部任務一鍵秒完即領</button>
-      </div>
-      <div class="cards-grid-2">` +
-      ISLAND_TASKS.map((tk, i) => {
-        const lv = S.islandLv[i] || 0;
-        const pct = lv > 0 ? Math.min(100, Math.floor((islandProg[i] / tk.dur) * 100)) : 0;
-        return `
-          <div class="warm-item-row">
-            <div class="w-info" style="flex:1;">
-              <h4>${tk.name} ${lv > 0 ? `<span style="color:var(--emerald-soft);">Lv.${lv} 自動循環中</span>` : '<span style="color:#FBBF24;">待開荒</span>'}</h4>
-              <p>${tk.desc}</p>
-              <div style="margin-top:5px;height:6px;border-radius:99px;background:rgba(255,255,255,0.12);overflow:hidden;">
-                <div id="islBar_${i}" style="height:100%;width:${pct}%;background:linear-gradient(90deg,#34D399,#FBBF24);transition:width 0.3s;"></div>
-              </div>
-            </div>
-            <button class="act-gold-btn" onclick="boostOrUnlockIsland(${i}, event)">
-              ${lv === 0 ? '🌱 免費開荒' : `⚡ 秒完領獎<br><span style="font-size:10.5px;color:var(--cream-gold);">+${tk.dewGain * lv}露</span>`}
-            </button>
-          </div>
-        `;
-      }).join("") + `</div>`;
-    return;
-  }
-
-  if (curConsoleTab === "pets") {
-    vp.innerHTML = `
-      <div style="font-size:12.5px;color:var(--emerald-soft);font-weight:700;margin-bottom:6px;padding:0 4px;">
-        💧 甘露靈寵成長記（零弱肉強食、缺席永不餓死；餵食聖果即可溫柔蛻變成長！）
-      </div>
-      <div class="cards-grid-2">` +
-      SPIRIT_PETS.map((p, idx) => {
-        const lv = S.petLv[idx] || 1;
-        const stageTitle = p.stages[Math.min(p.stages.length - 1, Math.floor((lv - 1) / 3))];
-        return `
-          <div class="warm-item-row">
-            <img src="${p.img}" loading="lazy" style="width:52px;height:52px;border-radius:12px;object-fit:cover;">
-            <div class="w-info" style="flex:1;">
-              <h4>${p.name} <span style="color:var(--emerald-soft);">Lv.${lv}</span></h4>
-              <p>形態：${stageTitle}（同行加成 +${lv * 12}%）</p>
-            </div>
-            <button class="act-gold-btn" onclick="feedSpiritPet(${idx}, event)">
-              🍎 餵聖果成長<br><span style="font-size:10.5px;color:var(--cream-gold);">耗 1 聖果</span>
-            </button>
-          </div>
-        `;
-      }).join("") + `</div>`;
-    return;
-  }
-
-  if (curConsoleTab === "seal") {
-    const presets = [
-      { code: "詩篇23・青草溪畔", gift: "召喚【青草牧羊甘露結晶】+120 暖露 +2 聖果" },
-      { code: "雅歌8・蘋果樹下",   gift: "召喚【真蘋果馨香果籃】+120 暖露 +3 聖果" },
-      { code: "林前13・愛永不止息", gift: "召喚【恆久忍耐琥珀琴音】+150 暖露 +3 活水晶" },
-      { code: "賽40・如鷹展翅上騰", gift: "召喚【破曉橄欖白鴿祝福】+150 暖露 +3 活水晶" }
-    ];
-    vp.innerHTML = `
-      <div class="warm-item-row" style="margin-bottom:8px;flex-wrap:wrap;">
-        <div class="w-info" style="flex:1;min-width:240px;">
-          <h4>📜 古卷聖印共鳴台（免開相機鏡頭・零私隱起疑・無須去超市狂掃！）</h4>
-          <p>直接點選下方聖言共鳴印記，或輸入今日讀到嘅經文節數／兩字心情（如「平安」「創1:1」），即喺本機離線凝聚專屬聖果與活水晶！</p>
-        </div>
-        <div style="display:flex;gap:6px;">
-          <input id="sealInputTxt" type="text" maxlength="24" placeholder="輸入經文或心情字句…" style="padding:8px 12px;border-radius:10px;border:1px solid #57361D;background:#120B06;color:var(--cream-gold);font-size:13px;width:165px;">
-          <button class="act-gold-btn" onclick="redeemCustomSeal(event)">✨ 共鳴創物</button>
-        </div>
-      </div>
-      <div class="cards-grid-2">` +
-      presets.map(pr => {
-        const used = S.sealsUsed.includes(pr.code);
-        return `
-          <div class="warm-item-row">
-            <div class="w-info">
-              <h4>✦ ${pr.code}</h4>
-              <p>${pr.gift}</p>
-            </div>
-            <button class="act-gold-btn" onclick="redeemPresetSeal('${pr.code}', event)">
-              ${used ? '已共鳴(再領微光)' : '✨ 一鍵領取聖印'}
-            </button>
-          </div>
-        `;
-      }).join("") + `</div>`;
-    return;
-  }
-
-  if (curConsoleTab === "games") {
-    const modes = [
-      { m: "roam",  title: "🏞️ 全屏無框七紀元聖殿漫步", desc: "跳出面板，全屏欣賞七大聖經紀元天地與摸摸小綿羊雪球" },
-      { m: "gameA", title: "🌤️ 減壓玩法 A：指尖撥散烏雲露晨光", desc: "溫柔版打地鼠，零倒數零扣分，每撥開一朵悶雲透出暖金陽光" },
-      { m: "gameB", title: "🌿 減壓玩法 B：溪畔親手種聖果＆摸小羊", desc: "栽種金小麥、無花果、青橄欖與生命樹果，雪球瞇眼撒嬌多段變化" },
-      { m: "gameC", title: "🛡️ 減壓玩法 C：50% 按住自動守微光城", desc: "微光油燈石牆擋住黑夜迷霧，按住輕鬆守望，親手點享雙倍暖露" }
-    ];
-    vp.innerHTML = `<div class="cards-grid-2">` +
-      modes.map(md => `
-        <div class="warm-item-row">
-          <div class="w-info">
-            <h4>${md.title}</h4>
-            <p>${md.desc}</p>
-          </div>
-          <button class="act-gold-btn" onclick="openPlaygroundMode('${md.m}')">進入體驗 ▸</button>
-        </div>
-      `).join("") + `</div>`;
-  }
-}
-
-/* ==================== 升級／荒島／餵寵／聖印互動邏輯 ==================== */
-function buyUpgrade(key, cost, ev) {
+function upgradePasture(cost) {
   if (S.dew < cost) {
-    if (ev) spawnFloatText(ev.clientX, ev.clientY, `暖露未夠（需 ${cost}）`);
+    showCalmToast(`暖露未夠，尚差 ${cost - Math.floor(S.dew)} 滴`);
     return;
   }
   S.dew -= cost;
-  S[key] = (S[key] || 1) + 1;
-  playAcousticSfx(1);
-  if (ev) spawnFloatText(ev.clientX, ev.clientY, "✨ 升級成功！");
-  syncSaveEverywhere(true);
-  refreshAllConsoleUI();
+  S.upLv += 1;
+  playSoftHarpSfx(1);
+  saveToUrlAndLocal();
+  renderMainStatus();
+  renderMainTab();
+  showCalmToast("放牧產出已溫柔提升");
 }
 
-function smartUpgradeCheapest(ev) {
-  const cands = [
-    ["upBaseLv",  Math.floor(45 * Math.pow(1.65, S.upBaseLv - 1))],
-    ["upSpawn",   Math.floor(35 * Math.pow(1.45, S.upSpawn - 1))],
-    ["upPetMult", Math.floor(40 * Math.pow(1.42, S.upPetMult - 1))],
-    ["upOffline", Math.floor(30 * Math.pow(1.38, S.upOffline - 1))]
-  ].sort((a, b) => a[1] - b[1]);
-  buyUpgrade(cands[0][0], cands[0][1], ev);
+function advanceCalmStage() {
+  S.stage = (S.stage % 300) + 1;
+  const era = ERAS[(S.stage - 1) % ERAS.length];
+  mainActiveLayer = crossDissolvePair("mainBgA", "mainBgB", "mainMist", mainActiveLayer, era.src);
+  playSoftHarpSfx(3);
+  saveToUrlAndLocal();
+  renderMainStatus();
+  showCalmToast(`已漫步抵達${era.name}`);
 }
 
-function boostOrUnlockIsland(i, ev) {
-  const tk = ISLAND_TASKS[i];
-  if (!S.islandLv[i]) {
-    S.islandLv[i] = 1;
-    islandProg[i] = 0;
-    playAcousticSfx(2);
-    if (ev) spawnFloatText(ev.clientX, ev.clientY, `🏝️ 已開荒 ${tk.name}（從此全自動循環領獎！）`);
-  } else {
-    completeIslandTaskOnce(i, true, ev);
-  }
-  syncSaveEverywhere(true);
-  refreshAllConsoleUI();
+function claimOneIsland(i) {
+  const jb = ISLAND_JOBS[i];
+  const lv = S.islLv[i] || 1;
+  S.dew += jb.gain * lv;
+  S.fruit += jb.fruit;
+  S.islLv[i] = Math.min(30, lv + 1);
+  islProg[i] = 0;
+  playSoftHarpSfx(2);
+  saveToUrlAndLocal();
+  renderMainStatus();
+  renderMainTab();
+  showCalmToast(`已領取${jb.name}收成`);
 }
 
-function completeIslandTaskOnce(i, manual, ev) {
-  const tk = ISLAND_TASKS[i];
-  const lv = S.islandLv[i] || 1;
-  islandProg[i] = 0;
-  const dGain = tk.dewGain * lv;
-  S.dew += dGain;
-  S.fruit += tk.fruitGain;
-  if (manual) {
-    S.islandLv[i] = Math.min(50, lv + 1);
-    playAcousticSfx(2);
-    if (ev) spawnFloatText(ev.clientX, ev.clientY, `⚡ 秒完領獎 +${dGain} 暖露` + (tk.fruitGain ? ` +${tk.fruitGain} 聖果` : ""));
-  }
-}
-
-function instantFinishAllIsland(ev) {
-  let totalDew = 0, totalFr = 0;
-  ISLAND_TASKS.forEach((tk, i) => {
-    if (!S.islandLv[i]) S.islandLv[i] = 1;
-    const lv = S.islandLv[i];
-    totalDew += tk.dewGain * lv;
-    totalFr += tk.fruitGain;
-    islandProg[i] = 0;
+function claimAllIsland() {
+  let gain = 0, fr = 0;
+  ISLAND_JOBS.forEach((jb, i) => {
+    const lv = S.islLv[i] || 1;
+    gain += jb.gain * lv;
+    fr += jb.fruit;
+    islProg[i] = 0;
   });
-  S.dew += totalDew;
-  S.fruit += totalFr;
-  S.crystal += 2;
-  playAcousticSfx(2);
-  if (ev) spawnFloatText(ev.clientX, ev.clientY, `⚡ 全島一鍵豐收 +${totalDew} 暖露 +${totalFr} 聖果 +2 晶石！`);
-  syncSaveEverywhere(true);
-  refreshAllConsoleUI();
+  S.dew += gain;
+  S.fruit += fr;
+  playSoftHarpSfx(2);
+  saveToUrlAndLocal();
+  renderMainStatus();
+  renderMainTab();
+  showCalmToast(`全島收成 +${gain} 暖露 +${fr} 聖果`);
 }
 
-function feedSpiritPet(idx, ev) {
+function feedCalmSpirit() {
   if (S.fruit < 1) {
-    if (ev) spawnFloatText(ev.clientX, ev.clientY, "聖果未夠，可到【荒島全自動】一鍵秒完領聖果！");
+    showCalmToast("聖果未夠，可去荒島一鍵領取");
     return;
   }
   S.fruit -= 1;
-  S.petLv[idx] = (S.petLv[idx] || 1) + 1;
-  playAcousticSfx(2);
-  if (ev) spawnFloatText(ev.clientX, ev.clientY, `💛 ${SPIRIT_PETS[idx].name} 溫柔成長至 Lv.${S.petLv[idx]}！`);
-  syncSaveEverywhere(true);
-  refreshAllConsoleUI();
+  S.petLv += 1;
+  playSoftHarpSfx(2);
+  saveToUrlAndLocal();
+  renderMainStatus();
+  showCalmToast(`甘露小靈寵已成長至第 ${S.petLv} 階`);
 }
 
-function redeemPresetSeal(code, ev) {
-  if (!S.sealsUsed.includes(code)) {
-    S.sealsUsed.push(code);
-    S.dew += 130; S.fruit += 2; S.crystal += 3;
-    spawnRackItemManual(null);
-    playAcousticSfx(2);
-    if (ev) spawnFloatText(ev.clientX, ev.clientY, `✨ 聖言共鳴成功！+130 暖露 +2 聖果 +3 晶石`);
-  } else {
-    S.dew += 15;
-    playAcousticSfx(0);
-    if (ev) spawnFloatText(ev.clientX, ev.clientY, `✦ 再次默想聖印 +15 暖露`);
-  }
-  syncSaveEverywhere(true);
-  refreshAllConsoleUI();
-}
+/* 三款無壓小遊戲（上方純淨畫窗零擋圖＋下方 3x2 柔和觸控盤＋單行返回掣） */
+let subClouds = [true, false, true, true, false, true];
+let subPlots  = [1, 2, 0, 2, 1, 0];
+let subMists  = [true, true, false, true, false, true];
 
-function redeemCustomSeal(ev) {
-  const inp = document.getElementById("sealInputTxt");
-  const val = (inp && inp.value || "").trim();
-  if (!val) {
-    if (ev) spawnFloatText(ev.clientX, ev.clientY, "請先輸入一節經文或心情字句（如：平安）");
-    return;
-  }
-  let h = 0;
-  for (let i = 0; i < val.length; i++) h = ((h << 5) - h + val.charCodeAt(i)) | 0;
-  const giftTier = (Math.abs(h) % 5) + 2;
-  const firstTime = !S.sealsUsed.includes(val) && S.sealsUsed.length < 25;
-  if (firstTime) {
-    S.sealsUsed.push(val);
-    S.dew += 88; S.fruit += 1; S.crystal += 2;
-    const emptyIdx = S.rack.findIndex(x => x === 0);
-    if (emptyIdx >= 0) S.rack[emptyIdx] = giftTier;
-    playAcousticSfx(2);
-    if (ev) spawnFloatText(ev.clientX, ev.clientY, `✨「${val}」化作 Lv.${giftTier} ${MERGE_TIERS[giftTier].name} +88 暖露！`);
-  } else {
-    S.dew += 12;
-    playAcousticSfx(0);
-    if (ev) spawnFloatText(ev.clientX, ev.clientY, `✦「${val}」溫柔共鳴 +12 暖露`);
-  }
-  inp.value = "";
-  syncSaveEverywhere(true);
-  refreshAllConsoleUI();
-}
-
-function refreshAllConsoleUI() {
-  refreshHeaderAndRack();
-  renderParadeTeam();
-  renderLowerTab();
-}
-
-/* ==================== 全自動背景心跳（放牧巡行 ＋ 木架自動生露二合一 ＋ 荒島全自動領獎重啟） ==================== */
-let spawnAcc = 0;
-let autoSaveTick = 0;
-setInterval(() => {
-  if (document.getElementById("bossStealthScreen").classList.contains("active")) return;
-
-  // 1. 每秒全自動放牧推進與暖露收益
-  const dps = calcDps();
-  S.dew += dps;
-  advancePastureWave(0, 0, dps);
-
-  // 2. 木架自動凝聚晨露 ＋ 自動二合一升階
-  if (S.autoMerge) tryAutoMergeOnePair();
-  spawnAcc += 1;
-  const spawnNeed = Math.max(2, Math.round(5.2 - S.upSpawn * 0.35));
-  if (spawnAcc >= spawnNeed) {
-    spawnAcc = 0;
-    const emptyIdx = S.rack.findIndex(x => x === 0);
-    if (emptyIdx >= 0) S.rack[emptyIdx] = Math.min(8, S.upBaseLv);
-    if (S.autoMerge) tryAutoMergeOnePair();
-  }
-
-  // 3. 荒島全自動完成 -> 自動領獎 -> 自動重啟閉環！
-  ISLAND_TASKS.forEach((tk, i) => {
-    const lv = S.islandLv[i] || 0;
-    if (lv > 0) {
-      islandProg[i] += 1;
-      if (islandProg[i] >= tk.dur) {
-        completeIslandTaskOnce(i, false, null);
-      }
-      const bar = document.getElementById("islBar_" + i);
-      if (bar) bar.style.width = Math.min(100, Math.floor((islandProg[i] / tk.dur) * 100)) + "%";
-    }
-  });
-
-  refreshHeaderAndRack();
-  autoSaveTick += 1;
-  if (autoSaveTick % 6 === 0) syncSaveEverywhere(true);
-}, 1100);
-
-/* ==================== 全屏多遊戲天地（Roam / A撥雲 / B種果摸羊 / C 50%按住守城） ==================== */
-let curPgMode = "roam";
-let pgAutoGuardC = true;
-const pgClouds = Array(9).fill(false);
-let pgPlots = [{ c: 0, s: 2 }, { c: 1, s: 1 }, { c: 2, s: 2 }, { c: 3, s: 1 }, { c: 0, s: 0 }, { c: 1, s: 0 }];
-const PG_CROPS = [
-  { name: "迦南金小麥", img: "assets/img/crop_wheat.webp" },
-  { name: "蜜甜無花果", img: "assets/img/crop_fig.webp" },
-  { name: "和平青橄欖", img: "assets/img/crop_olive.webp" },
-  { name: "生命樹金果", img: "assets/img/crop_tree_of_life_anim.webp" }
-];
-
-function openPlaygroundMode(m) {
-  curPgMode = m;
-  document.getElementById("pastureConsoleShell").classList.add("hidden");
-  document.getElementById("fullscreenPlayground").classList.add("active");
-  document.getElementById("pgRoamBox").style.display  = m === "roam"  ? "block" : "none";
-  document.getElementById("pgGameABox").style.display = m === "gameA" ? "block" : "none";
-  document.getElementById("pgGameBBox").style.display = m === "gameB" ? "block" : "none";
-  document.getElementById("pgGameCBox").style.display = m === "gameC" ? "block" : "none";
-
-  const bg = document.getElementById("pgBgImg");
-  const st = document.getElementById("pgStatusChip");
-  if (m === "roam")  { bg.src = ERAS[(S.stage - 1) % ERAS.length].src; st.textContent = "🏞️ 七紀元無界賞景"; }
-  if (m === "gameA") { bg.src = "assets/img/gameA_sky_stage.webp"; st.textContent = "🌤️ A. 指尖撥散烏雲露晨光"; }
-  if (m === "gameB") { bg.src = "assets/img/homestead_t10_estate.webp"; st.textContent = "🌿 B. 溪畔種聖果＆摸小綿羊"; renderPgFarm(); }
-  if (m === "gameC") { bg.src = "assets/img/gameC_beacon_wall.webp"; st.textContent = "🛡️ C. 50%按住自動守微光城"; }
-}
-
-function closePlaygroundToConsole() {
-  document.getElementById("fullscreenPlayground").classList.remove("active");
-  document.getElementById("pastureConsoleShell").classList.remove("hidden");
-  refreshAllConsoleUI();
-}
-
-function petSnowballCheer(ev) {
-  ["pgLambImg", "pgFarmLamb"].forEach(id => {
-    const im = document.getElementById(id);
-    if (im) im.src = "assets/img/pet_01_lamb_cuddle_anim.webp";
-  });
-  ["pgLambLbl", "pgFarmLambLbl"].forEach(id => {
-    const l = document.getElementById(id);
-    if (l) l.textContent = "💛 雪球幸福瞇埋眼，挨住你掌心撒嬌！";
-  });
-  S.dew += 25;
-  playAcousticSfx(2);
-  if (ev) spawnFloatText(ev.clientX, ev.clientY, "🐑 雪球瞇眼撒嬌 +25 暖露！");
-  syncSaveEverywhere(true);
-}
-
-function renderPgFarm() {
-  const box = document.getElementById("pgPlots6");
-  box.innerHTML = pgPlots.map((p, i) => {
-    const cr = PG_CROPS[p.c];
-    const img = p.s === 0 ? "assets/img/intro_01_sprout.webp" : (p.s === 1 ? "assets/img/cover_stage2_leaves_anim.webp" : cr.img);
-    const txt = p.s === 0 ? "輕觸播種" : (p.s === 1 ? cr.name + "（輕觸澆水）" : "✨ 收成 " + cr.name);
-    return `<div class="soil-cell" onclick="tapPgPlot(${i}, event)"><img src="${img}" style="opacity:${p.s===0?0.55:1}"><span class="cell-lbl">${txt}</span></div>`;
-  }).join("");
-}
-
-function tapPgPlot(i, ev) {
-  const p = pgPlots[i];
-  if (p.s < 2) { p.s += 1; S.dew += 10; playAcousticSfx(0); }
-  else { p.s = 0; p.c = (p.c + 1) % PG_CROPS.length; S.fruit += 1; S.dew += 35; playAcousticSfx(2); if (ev) spawnFloatText(ev.clientX, ev.clientY, "🧺 豐收聖果 +1 籃 +35 暖露！"); }
-  renderPgFarm();
-  syncSaveEverywhere(true);
-}
-
-(function initPgSubGames() {
-  const ep = document.getElementById("pgEraPills");
-  ERAS.forEach(e => {
-    const b = document.createElement("button");
-    b.className = "t-btn";
-    b.textContent = e.name;
-    b.onclick = () => { document.getElementById("pgBgImg").src = e.src; };
-    ep.appendChild(b);
-  });
-
-  const cg = document.getElementById("pgCloudGrid");
-  for (let i = 0; i < 9; i++) {
-    const w = document.createElement("div");
-    w.className = "sky-well";
-    w.id = "pgWell_" + i;
-    w.innerHTML = `<img class="cloud-sprite" id="pgCloud_${i}" src="assets/img/gameA_cloud_anim.webp">`;
-    w.onpointerdown = (ev) => {
-      if (!pgClouds[i]) return;
-      pgClouds[i] = false;
-      const im = document.getElementById("pgCloud_" + i);
-      im.src = "assets/img/gameA_sunbeam_anim.webp";
-      S.dew += 24;
-      playAcousticSfx(1);
-      spawnFloatText(ev.clientX, ev.clientY, "🌤️ 撥開悶雲見晨光 +24 暖露！");
-      setTimeout(() => { w.classList.remove("has-cloud"); }, 950);
-    };
-    cg.appendChild(w);
-  }
-
-  document.getElementById("btnHoldGuardC").onclick = () => {
-    pgAutoGuardC = !pgAutoGuardC;
-    document.getElementById("btnHoldGuardC").textContent = pgAutoGuardC
-      ? "🔥 50% 自動油燈守望中（親手點迷霧享 100% 雙倍暖露）"
-      : "🔥 點此重新開啟 50% 自動守望";
+function openSubGame(kind) {
+  curSubGame = kind;
+  const bgMap = {
+    clouds: "assets/img/gameA_sky_stage.webp",
+    garden: "assets/img/homestead_t10_estate.webp",
+    wall:   "assets/img/gameC_beacon_wall.webp"
   };
-
-  setInterval(() => {
-    if (curPgMode === "gameA" && document.getElementById("fullscreenPlayground").classList.contains("active")) {
-      const idx = Math.floor(Math.random() * 9);
-      if (!pgClouds[idx]) {
-        pgClouds[idx] = true;
-        document.getElementById("pgCloud_" + idx).src = "assets/img/gameA_cloud_anim.webp";
-        document.getElementById("pgWell_" + idx).classList.add("has-cloud");
-      }
-    }
-    if (curPgMode === "gameC" && document.getElementById("fullscreenPlayground").classList.contains("active")) {
-      const ar = document.getElementById("pgMistArena");
-      if (ar.children.length < 5) {
-        const m = document.createElement("img");
-        m.src = "assets/img/gameC_mist_anim.webp";
-        m.style.cssText = `position:absolute;width:96px;height:96px;right:4%;top:${16 + Math.random()*54}%;cursor:pointer;border-radius:50%;transition:all 2.6s linear;`;
-        m.onpointerdown = (ev) => { ev.stopPropagation(); S.dew += 30; playAcousticSfx(2); spawnFloatText(ev.clientX, ev.clientY, "✨ 親手雙倍淨化 +30 暖露"); m.remove(); };
-        ar.appendChild(m);
-        setTimeout(() => { m.style.right = "72%"; }, 50);
-        setTimeout(() => {
-          if (m.parentNode) {
-            if (pgAutoGuardC) { S.dew += 15; spawnFloatText(window.innerWidth * 0.3, window.innerHeight * 0.5, "🛡️ 油燈 50% 自動淨化 +15"); }
-            m.remove();
-          }
-        }, 2600);
-      }
-    }
-  }, 1300);
-})();
-
-function manualPurifyMistC(ev) {
-  const ar = document.getElementById("pgMistArena");
-  if (ar.firstElementChild) {
-    ar.firstElementChild.remove();
-    S.dew += 30;
-    playAcousticSfx(2);
-    spawnFloatText(ev.clientX, ev.clientY, "✨ 暖光雙倍淨化 +30 暖露");
-  }
+  mainActiveLayer = crossDissolvePair("mainBgA", "mainBgB", "mainMist", mainActiveLayer, bgMap[kind]);
+  renderMainTab();
 }
 
-/* ==================== 真人廣東話電台（同步高亮文稿）＆ 9首真音樂詩歌 ＆ 54篇心語卷軸盒 ==================== */
-function fmtSec(s) {
+function renderSubGameClouds(box) {
+  const cells = subClouds.map((hasC, i) => {
+    const im = hasC ? "assets/img/gameA_cloud_static.webp" : "assets/img/gameA_sunbeam_static.webp";
+    return `<div class="pad-cell" onclick="partOneCloud(${i})"><img src="${im}" alt="晨雲"></div>`;
+  }).join("");
+  box.innerHTML = `
+    <div class="one-line-note primary-note">輕觸悶雲可化作破曉暖陽</div>
+    <div class="gentle-3x2-pad">${cells}</div>
+    <button class="one-line-btn soft-secondary" onclick="curSubGame='none';renderMainTab();">返回減壓選單</button>
+  `;
+}
+
+function partOneCloud(i) {
+  subClouds[i] = !subClouds[i];
+  if (!subClouds[i]) {
+    S.dew += 22;
+    playSoftHarpSfx(1);
+    showCalmToast("悶雲散開，暖露 +22");
+  }
+  saveToUrlAndLocal();
+  renderMainStatus();
+  renderMainTab();
+}
+
+function renderSubGameGarden(box) {
+  const cropImgs = ["assets/img/cover_s1_dew.webp", "assets/img/cover_s3_leaves.webp", "assets/img/crop_tree_of_life.webp"];
+  const cells = subPlots.map((st, i) =>
+    `<div class="pad-cell" onclick="tendOnePlot(${i})"><img src="${cropImgs[st]}" alt="聖果"></div>`
+  ).join("");
+  box.innerHTML = `
+    <div class="one-line-note primary-note">輕觸花圃可澆水並收成聖果</div>
+    <div class="gentle-3x2-pad">${cells}</div>
+    <button class="one-line-btn" onclick="gentleTouchScene()">輕觸可摸摸小綿羊雪球</button>
+    <button class="one-line-btn soft-secondary" onclick="curSubGame='none';renderMainTab();">返回減壓選單</button>
+  `;
+}
+
+function tendOnePlot(i) {
+  if (subPlots[i] < 2) {
+    subPlots[i] += 1;
+    S.dew += 10;
+    playSoftHarpSfx(0);
+  } else {
+    subPlots[i] = 0;
+    S.fruit += 1;
+    S.dew += 32;
+    playSoftHarpSfx(2);
+    showCalmToast("收成甘甜聖果 +1 籃");
+  }
+  saveToUrlAndLocal();
+  renderMainStatus();
+  renderMainTab();
+}
+
+function renderSubGameWall(box) {
+  const cells = subMists.map((hasM, i) => {
+    const im = hasM ? "assets/img/gameC_mist_static.webp" : "assets/img/gameA_sunbeam_static.webp";
+    return `<div class="pad-cell" onclick="purifyOneMist(${i})"><img src="${im}" alt="守望"></div>`;
+  }).join("");
+  box.innerHTML = `
+    <div class="one-line-note primary-note">油燈正以五成收益自動守望中</div>
+    <div class="gentle-3x2-pad">${cells}</div>
+    <div class="one-line-note">親手輕觸煙霧可獲雙倍暖露</div>
+    <button class="one-line-btn soft-secondary" onclick="curSubGame='none';renderMainTab();">返回減壓選單</button>
+  `;
+}
+
+function purifyOneMist(i) {
+  subMists[i] = !subMists[i];
+  if (!subMists[i]) {
+    S.dew += 28;
+    playSoftHarpSfx(3);
+    showCalmToast("親手點亮晨光，雙倍暖露 +28");
+  }
+  saveToUrlAndLocal();
+  renderMainStatus();
+  renderMainTab();
+}
+
+/* ==================== 極平緩 3.5 秒背景心跳（絕不一秒一跳閃動！） ==================== */
+setInterval(() => {
+  if (document.getElementById("bossMemoScreen").classList.contains("active")) return;
+  S.dew += calcCalmYield();
+  autoMergeRack6Once();
+
+  ISLAND_JOBS.forEach((jb, i) => {
+    islProg[i] += 3.5;
+    if (islProg[i] >= jb.dur) {
+      islProg[i] = 0;
+      S.dew += jb.gain * (S.islLv[i] || 1);
+      S.fruit += jb.fruit;
+    }
+    const f = document.getElementById("islFill_" + i);
+    if (f) f.style.width = Math.min(100, Math.floor((islProg[i] / jb.dur) * 100)) + "%";
+  });
+
+  if (curSubGame === "wall") {
+    const idx = subMists.findIndex(x => x === true);
+    if (idx >= 0) subMists[idx] = false;
+    else subMists = [true, false, true, false, true, false];
+  }
+
+  saveToUrlAndLocal();
+  if (document.getElementById("mainSanctuaryScreen").classList.contains("active")) {
+    renderMainStatus();
+    if (curMainTab === "pasture") renderMainTab();
+  }
+}, 3500);
+
+/* ==================== 底部柔邊抽屜（安心存檔／真人粵語電台／九首真音樂／54篇心語／聖印共鳴） ==================== */
+function fmtTime(s) {
   if (!s || isNaN(s)) return "00:00";
   return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(Math.floor(s % 60)).padStart(2, "0");
 }
 
-function openRadioScroll(tab) {
-  curRadioTab = tab || "voice";
-  document.getElementById("radioModal").classList.remove("closed");
-  switchRadioTab(curRadioTab);
-}
-function closeRadioScroll() { document.getElementById("radioModal").classList.add("closed"); }
+function openSheet(kind) {
+  const bd = document.getElementById("sheetBackdrop");
+  const ttl = document.getElementById("sheetTitleTxt");
+  const box = document.getElementById("sheetBodyBox");
+  bd.classList.remove("closed");
 
-function switchRadioTab(tab) {
-  curRadioTab = tab;
-  ["voice", "music", "scripts54"].forEach(k => {
-    document.getElementById("rTab_" + k).classList.toggle("playing", k === tab);
-  });
-  renderRadioBody();
-}
+  if (kind === "save") {
+    ttl.textContent = "安心存檔與離手保護";
+    box.innerHTML = `
+      <div class="one-line-note">進度已自動記喺網址入面</div>
+      <button class="one-line-btn" onclick="copyBookmarkUrl()">複製可存書籤嘅專屬網址</button>
 
-function renderRadioBody() {
-  const box = document.getElementById("radioModalBody");
-  if (curRadioTab === "voice") {
+      <div class="one-line-note">亦可存成文字檔留喺手機</div>
+      <button class="one-line-btn" onclick="downloadSaveTxt()">下載進度文字檔</button>
+
+      <label class="one-line-btn soft-secondary" style="display:block;margin:0 auto;">
+        讀取進度文字檔
+        <input type="file" accept=".txt" style="display:none;" onchange="restoreFromTxtFile(this)">
+      </label>
+
+      <div class="one-line-note">返工想暫時收起遊戲畫面</div>
+      <button class="one-line-btn soft-secondary" onclick="setBossMemo(true)">切換做日常工作備忘頁</button>
+    `;
+    return;
+  }
+
+  if (kind === "seal") {
+    ttl.textContent = "古卷聖印共鳴台";
+    box.innerHTML = `
+      <div class="one-line-note">免開鏡頭，輸入字句即化作祝福</div>
+      <input id="sealWordInp" type="text" maxlength="16" placeholder="輸入如：平安、詩篇23" style="width:100%;max-width:340px;margin:0 auto;padding:12px 16px;border-radius:999px;border:1px solid #4A301A;background:#120C07;color:var(--gold-title);font-size:15px;text-align:center;">
+      <button class="one-line-btn" onclick="redeemCalmWord()">輕觸可凝聚聖印祝福</button>
+
+      <div class="one-line-note">或直接點選下方聖言印記</div>
+      <button class="one-line-btn soft-secondary" onclick="quickSealGift('詩篇廿三篇')">領取詩篇廿三篇青草祝福</button>
+      <button class="one-line-btn soft-secondary" onclick="quickSealGift('雅歌八章')">領取雅歌蘋果樹下馨香</button>
+    `;
+    return;
+  }
+
+  if (kind === "music") {
+    ttl.textContent = "九首竹洞簫與粵語詩歌";
+    box.innerHTML = DATA.music_and_hymns.map((m, i) => `
+      <button class="one-line-btn ${i === curMusicIdx && !bgmEl.paused ? '' : 'soft-secondary'}" style="max-width:100%;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;" onclick="startOrSelectMusic(${i}, true);openSheet('music');">
+        ${m.title_zh}
+      </button>
+    `).join("");
+    return;
+  }
+
+  if (kind === "radio") {
     const ep = DATA.spoken_radio[curVoiceIdx];
-    const epBtns = DATA.spoken_radio.map((v, i) =>
-      `<button class="t-btn ${i === curVoiceIdx ? 'playing' : ''}" onclick="playSpokenEp(${i})">🎙️ ${v.title_zh}</button>`
-    ).join(" ");
-    const spBtns = [0.8, 1.0, 1.1, 1.2, 1.3].map(sp =>
-      `<button class="t-btn ${Math.abs(curVoiceSpeed - sp) < 0.02 ? 'playing' : ''}" onclick="curVoiceSpeed=${sp};voiceEl.playbackRate=${sp};renderRadioBody();">${sp}x</button>`
-    ).join(" ");
+    ttl.textContent = "真人粵語伴讀與同步文稿";
+    const epPick = DATA.spoken_radio.map((v, i) =>
+      `<button class="one-line-btn ${i === curVoiceIdx ? '' : 'soft-secondary'}" style="max-width:100%;font-size:14px;" onclick="playVoiceEp(${i})">${i === 0 ? '播放詩篇十三篇真人伴讀' : '播放瑪拉基書一章真人伴讀'}</button>`
+    ).join("");
+    const paras = ep.segments.map((sg, si) =>
+      `<div class="voice-para" id="vp_${si}" onclick="seekVoiceEp(${sg.start})">${sg.html}</div>`
+    ).join("");
     box.innerHTML = `
-      <div style="background:rgba(10,6,3,0.75);padding:14px;border-radius:16px;margin-bottom:12px;">
-        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">${epBtns}</div>
-        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
-          <button class="pill-cta" style="margin:0;padding:8px 18px;" onclick="toggleVoicePlay()">${voiceEl.paused ? '▶ 播放真人廣東話伴讀' : '⏸ 暫停伴讀'}</button>
-          <span id="vTimeLbl" style="font-size:12.5px;color:var(--cream-gold);">${fmtSec(voiceEl.currentTime)} / ${fmtSec(ep.duration_sec)}</span>
-          <input type="range" id="vScrub" min="0" max="${ep.duration_sec}" step="0.5" value="${voiceEl.currentTime || 0}" style="flex:1;min-width:120px;accent-color:#FBBF24;" oninput="seekVoice(this.value)">
-          <div style="display:flex;gap:4px;">${spBtns}</div>
-        </div>
-      </div>
-      <div>` + ep.segments.map((sg, i) => `<div class="transcript-seg" id="vSeg_${i}" onclick="seekVoice(${sg.start})">${sg.html}</div>`).join("") + `</div>`;
-    syncVoiceHighlight();
+      ${epPick}
+      <div class="one-line-note" id="vpTimeNote">${voiceEl.paused ? '輕觸上方或段落即可開始聆聽' : '正在播放真人粵語伴讀'}</div>
+      <button class="one-line-btn soft-secondary" onclick="toggleVoiceEp()">${voiceEl.paused ? '輕觸可播放伴讀語音' : '輕觸可暫停伴讀語音'}</button>
+      ${paras}
+    `;
+    highlightVoicePara();
     return;
   }
 
-  if (curRadioTab === "music") {
-    const curTr = DATA.music_and_hymns[curMusicIdx];
-    const mBtns = DATA.music_and_hymns.map((m, i) =>
-      `<button class="t-btn ${i === curMusicIdx ? 'playing' : ''}" onclick="playMusicAt(${i}, true)">${m.kind === 'HYMN_YUE' ? '🎤 粵語詩歌' : '🎋 純樂'}｜${m.title_zh}</button>`
-    ).join(" ");
-    const lyr = curTr.timed_lyrics
-      ? curTr.timed_lyrics.map((ly, i) => `<div class="transcript-seg" id="mSeg_${i}" onclick="bgmEl.currentTime=${ly.start};bgmEl.play();">${ly.text}</div>`).join("")
-      : `<div class="transcript-seg speaking">🎋 原聲竹洞簫、木豎琴與溫暖大提琴（-18.0 LUFS 按需流式播放，首屏零負擔，100% 真樂器無電子音）。</div>`;
-    box.innerHTML = `
-      <div style="background:rgba(10,6,3,0.75);padding:14px;border-radius:16px;margin-bottom:12px;">
-        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">${mBtns}</div>
-        <div style="display:flex;align-items:center;gap:10px;">
-          <button class="pill-cta" style="margin:0;padding:8px 18px;" onclick="toggleQuickMusic(null);renderRadioBody();">${bgmEl.paused ? '▶ 播放此曲' : '⏸ 暫停'}</button>
-          <span id="mTimeLbl" style="font-size:12.5px;color:var(--cream-gold);">${fmtSec(bgmEl.currentTime)} / ${fmtSec(curTr.duration_sec)}</span>
-          <input type="range" id="mScrub" min="0" max="${curTr.duration_sec}" step="0.5" value="${bgmEl.currentTime || 0}" style="flex:1;accent-color:#FBBF24;" oninput="bgmEl.currentTime=this.value">
-        </div>
-      </div>${lyr}`;
-    return;
-  }
-
+  /* 54 篇初衷與十二民間處境深夜心語 */
+  ttl.textContent = "深夜心語卷軸（五十四篇）";
   const chs = [
-    ["ORIGIN", "曙光初衷 (10)"],
-    ["TRAGEDY_12", "十二民間處境 (24)"],
-    ["COMPANION_8", "八大夥伴夜話 (8)"],
-    ["LIMBIC_PLANTS_12", "真蘋果十二聖果 (12)"]
+    ["ORIGIN", "曙光初衷獨白"],
+    ["TRAGEDY_12", "十二處境安慰"],
+    ["COMPANION_8", "夥伴營火晚安"],
+    ["LIMBIC_PLANTS_12", "十二聖果花語"]
   ];
-  const chHtml = chs.map(([c, l]) => `<button class="t-btn ${curSoulCh === c ? 'playing' : ''}" onclick="curSoulCh='${c}';curSoulIdx=DATA.soul_scripts_54.findIndex(x=>x.channel==='${c}');renderRadioBody();">✦ ${l}</button>`).join(" ");
+  const chRow = `<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:6px;">` +
+    chs.map(([c, l]) => `<button class="top-short-btn ${curSoulCh === c ? 'on' : ''}" onclick="curSoulCh='${c}';curSoulIdx=DATA.soul_scripts_54.findIndex(x=>x.channel==='${c}');openSheet('scripts');">${l}</button>`).join("") +
+    `</div>`;
   const list = DATA.soul_scripts_54.map((s, idx) => ({ s, idx })).filter(o => o.s.channel === curSoulCh);
   if (!list.some(o => o.idx === curSoulIdx)) curSoulIdx = list[0].idx;
   const sc = DATA.soul_scripts_54[curSoulIdx];
-  const tpHtml = list.map(o => `<button class="t-btn ${o.idx === curSoulIdx ? 'playing' : ''}" style="font-size:11.5px;" onclick="curSoulIdx=${o.idx};renderRadioBody();">${o.s.title_zh}</button>`).join(" ");
   const poem = sc.text_yue_br.split("<br>").map((ln, i) => i === 0 ? `「${ln}` : `　${ln}`).join("<br>") + "」";
+
   box.innerHTML = `
-    <div style="background:rgba(10,6,3,0.75);padding:12px;border-radius:16px;margin-bottom:10px;">
-      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;">${chHtml}</div>
-      <div style="display:flex;flex-wrap:wrap;gap:5px;">${tpHtml}</div>
+    ${chRow}
+    <div class="voice-para active" style="cursor:default;">
+      <div style="font-size:13px;color:var(--amber-soft);margin-bottom:4px;">${sc.speaker_zh}</div>
+      <div style="font-size:19px;color:var(--gold-title);font-family:'PMingLiU',serif;margin-bottom:10px;">${sc.title_zh}</div>
+      <div style="font-size:16.5px;line-height:1.95;color:var(--ivory-text);">${poem}</div>
     </div>
-    <div class="transcript-seg speaking" style="cursor:default;">
-      <div style="font-size:12.5px;color:var(--emerald-soft);">${sc.channel_zh} ｜ ${sc.speaker_zh}（${sc.char_count} 字）</div>
-      <div style="font-size:20px;color:var(--cream-gold);margin:4px 0 10px;font-family:'PMingLiU',serif;">${sc.title_zh}</div>
-      <div style="font-size:17px;line-height:1.95;color:var(--ivory-pure);">${poem}</div>
-      <div style="margin-top:12px;font-size:12px;color:rgba(255,253,247,0.75);">✦ 處方：${sc.acoustic_desc} ｜ 古卷：${sc.bible_anchor}</div>
-    </div>`;
+    <button class="one-line-btn" onclick="nextSoulScript()">輕觸可睇下一篇心語</button>
+  `;
 }
 
-function playSpokenEp(i) {
+function closeSheet() {
+  document.getElementById("sheetBackdrop").classList.add("closed");
+}
+
+function nextSoulScript() {
+  const list = DATA.soul_scripts_54.map((s, idx) => ({ s, idx })).filter(o => o.s.channel === curSoulCh);
+  const pos = list.findIndex(o => o.idx === curSoulIdx);
+  curSoulIdx = list[(pos + 1) % list.length].idx;
+  openSheet("scripts");
+}
+
+function redeemCalmWord() {
+  const inp = document.getElementById("sealWordInp");
+  const w = (inp && inp.value || "").trim() || "平安";
+  S.dew += 60;
+  S.fruit += 1;
+  playSoftHarpSfx(2);
+  saveToUrlAndLocal();
+  renderMainStatus();
+  closeSheet();
+  showCalmToast(`「${w}」已化作 60 滴暖露與聖果`);
+}
+
+function quickSealGift(name) {
+  S.dew += 80;
+  S.fruit += 1;
+  playSoftHarpSfx(2);
+  saveToUrlAndLocal();
+  renderMainStatus();
+  closeSheet();
+  showCalmToast(`已領取${name}祝福暖露`);
+}
+
+function playVoiceEp(i) {
   curVoiceIdx = i;
   const ep = DATA.spoken_radio[i];
   voiceEl.src = ep.rel_url;
-  voiceEl.playbackRate = curVoiceSpeed;
-  if (DATA.music_and_hymns[curMusicIdx].kind === "HYMN_YUE" && !bgmEl.paused) playMusicAt(0, true);
-  bgmEl.volume = 0.18;
-  voiceEl.play().then(renderRadioBody).catch(renderRadioBody);
+  if (DATA.music_and_hymns[curMusicIdx].kind === "HYMN_YUE" && !bgmEl.paused) startOrSelectMusic(0, true);
+  bgmEl.volume = 0.16;
+  voiceEl.play().then(() => openSheet("radio")).catch(() => openSheet("radio"));
 }
-function toggleVoicePlay() {
+
+function toggleVoiceEp() {
   const ep = DATA.spoken_radio[curVoiceIdx];
-  if (!voiceEl.src || !voiceEl.src.endsWith(ep.rel_url)) { playSpokenEp(curVoiceIdx); return; }
-  if (voiceEl.paused) { bgmEl.volume = 0.18; voiceEl.play().then(renderRadioBody).catch(() => {}); }
-  else { voiceEl.pause(); bgmEl.volume = 0.52; renderRadioBody(); }
+  if (!voiceEl.src || !voiceEl.src.endsWith(ep.rel_url)) { playVoiceEp(curVoiceIdx); return; }
+  if (voiceEl.paused) { bgmEl.volume = 0.16; voiceEl.play().then(() => openSheet("radio")).catch(() => {}); }
+  else { voiceEl.pause(); bgmEl.volume = 0.52; openSheet("radio"); }
 }
-function seekVoice(sec) {
+
+function seekVoiceEp(sec) {
   const ep = DATA.spoken_radio[curVoiceIdx];
   if (!voiceEl.src || !voiceEl.src.endsWith(ep.rel_url)) voiceEl.src = ep.rel_url;
   voiceEl.currentTime = Number(sec);
+  bgmEl.volume = 0.16;
   voiceEl.play().catch(() => {});
-  syncVoiceHighlight();
+  highlightVoicePara();
 }
-function syncVoiceHighlight() {
+
+function highlightVoicePara() {
   const ep = DATA.spoken_radio[curVoiceIdx];
   const t = voiceEl.currentTime || 0;
-  const sc = document.getElementById("vScrub");
-  const lb = document.getElementById("vTimeLbl");
-  if (sc) sc.value = t;
-  if (lb) lb.textContent = `${fmtSec(t)} / ${fmtSec(ep.duration_sec)}`;
+  const tn = document.getElementById("vpTimeNote");
+  if (tn && !voiceEl.paused) tn.textContent = `伴讀進度 ${fmtTime(t)} / ${fmtTime(ep.duration_sec)}`;
   ep.segments.forEach((sg, i) => {
-    const el = document.getElementById("vSeg_" + i);
-    if (el) el.classList.toggle("speaking", t >= sg.start && t < sg.end);
+    const el = document.getElementById("vp_" + i);
+    if (el) el.classList.toggle("active", t >= sg.start && t < sg.end);
   });
 }
-voiceEl.addEventListener("timeupdate", () => { if (curRadioTab === "voice" && !document.getElementById("radioModal").classList.contains("closed")) syncVoiceHighlight(); });
-bgmEl.addEventListener("timeupdate", () => {
-  if (curRadioTab === "music" && !document.getElementById("radioModal").classList.contains("closed")) {
-    const curTr = DATA.music_and_hymns[curMusicIdx];
-    const t = bgmEl.currentTime || 0;
-    const sc = document.getElementById("mScrub");
-    const lb = document.getElementById("mTimeLbl");
-    if (sc) sc.value = t;
-    if (lb) lb.textContent = `${fmtSec(t)} / ${fmtSec(curTr.duration_sec)}`;
-    if (curTr.timed_lyrics) curTr.timed_lyrics.forEach((ly, i) => {
-      const el = document.getElementById("mSeg_" + i);
-      if (el) el.classList.toggle("speaking", t >= ly.start && t < ly.end);
-    });
-  }
-});
 
-/* ==================== 啟動 ==================== */
-loadInitialSave();
-refreshAllConsoleUI();
+voiceEl.addEventListener("timeupdate", () => {
+  if (!document.getElementById("sheetBackdrop").classList.contains("closed")) highlightVoicePara();
+});
+voiceEl.addEventListener("ended", () => { bgmEl.volume = 0.52; });
+
+loadSavedProgress();
 </script>
 </body>
 </html>
