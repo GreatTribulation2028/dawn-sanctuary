@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <link rel="icon" href="data:,">
-<title>曙光安歇谷 v11.0・全54篇真人粵語男女分聲夜話同步文稿・六大療癒遊藝館與十三場景配樂完全體</title>
+<title>曙光安歇谷 v12.0・離線仿AI百五意圖傾談・精意短卡・每日五聲線Opus與全54篇真人粵語完全體</title>
 <style>
   :root {
     --gold-soft:   #FEF08A;
@@ -978,6 +978,44 @@
   }
   .s54-clause-line.lit .s54-clause-sec { color: #6EE7B7; font-weight: 700; }
 
+
+  .sc-log-scroll {
+    max-height: 210px; overflow-y: auto; display: flex; flex-direction: column; gap: 7px;
+    padding: 6px 4px; margin-bottom: 6px; scroll-behavior: smooth;
+  }
+  .sc-msg-user {
+    align-self: flex-end; max-width: 88%; padding: 7px 12px; border-radius: 14px 14px 4px 14px;
+    background: rgba(110, 231, 183, 0.17); color: #ECFDF5; font-size: 13.5px; line-height: 1.55;
+  }
+  .sc-msg-bot {
+    align-self: flex-start; max-width: 94%; padding: 9px 13px; border-radius: 14px 14px 14px 4px;
+    background: rgba(34, 22, 13, 0.88); color: #FFFDF7; font-size: 14.5px; line-height: 1.68;
+    box-shadow: inset 0 0 0 1px rgba(254, 240, 138, 0.22);
+  }
+  .spirit-essence-card {
+    margin-top: 6px; padding: 10px 13px; border-radius: 15px;
+    background: linear-gradient(155deg, rgba(66, 42, 21, 0.92), rgba(29, 18, 10, 0.94));
+    box-shadow: inset 0 0 0 1.5px rgba(254, 240, 138, 0.45);
+  }
+  .spirit-essence-badge {
+    font-size: 11.5px; font-weight: 800; color: #6EE7B7; letter-spacing: 0.06em; margin-bottom: 3px;
+  }
+  .spirit-essence-title {
+    font-size: 15px; font-weight: 800; color: #FEF08A; margin-bottom: 4px;
+  }
+  .spirit-essence-body {
+    font-size: 13px; line-height: 1.62; color: #F7EFE5; margin-bottom: 7px;
+  }
+  .sc-quick-strip {
+    display: flex; gap: 5px; overflow-x: auto; padding: 3px 1px 5px;
+  }
+  .sc-quick-chip {
+    flex: 0 0 auto; border: none; cursor: pointer; padding: 5px 10px; border-radius: 999px;
+    background: rgba(254, 240, 138, 0.13); color: #FDE68A; font-size: 12px; font-weight: 600;
+    white-space: nowrap;
+  }
+  .sc-quick-chip:hover { background: rgba(245, 158, 11, 0.32); color: #FFFBEB; }
+
 </style>
 </head>
 <body>
@@ -1789,7 +1827,7 @@ function findTrackIndexById(tid) {
 
 function resolveCurrentSceneZone() {
   if (document.getElementById("prologueCurtain").classList.contains("open")) return "soul_chat_radio_prologue";
-  if (openSheetKind === "radio" || openSheetKind === "scripts54") return "soul_chat_radio_prologue";
+  if (openSheetKind === "radio" || openSheetKind === "scripts54" || openSheetKind === "daily365") return "soul_chat_radio_prologue";
   if (openSheetKind === "pets") return "pasture_wardrobe_and_pets";
   if (openSheetKind === "forge") return "defend_and_forge";
   if (curMode === "pasture") {
@@ -2085,69 +2123,385 @@ const POLITE_GUARDRAILS = [
 ];
 let guardrailCursor = 0;
 
+/* ===== SHADOW v4.0 香港 150 細粒度意圖 (1-bit BQ-128 + 淨化閘) + 450 精意短卡 JSONL + 每日 365 Opus 熱插槽 ===== */
+let SHADOW_V4 = null;
+let SPIRIT_CARDS_450 = [];
+let DAILY_365_MANIFEST = { episodes: [] };
+let curDaily365Idx = 0;
+let ecosystemLoadPromise = null;
+
+function fnv1a32(s, seed) {
+  let h = seed >>> 0;
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+  return h;
+}
+function toBQ128(txt) {
+  const c = String(txt || "").toLowerCase().replace(/\s+/g, ""), acc = new Int32Array(128);
+  for (let i = 0; i < c.length; i++) {
+    const gs = i + 1 < c.length ? [c[i], c.slice(i, i + 2)] : [c[i]];
+    for (const g of gs) {
+      const hs = [fnv1a32(g, 2166136261), fnv1a32(g, 1469598103), fnv1a32(g, 374761393), fnv1a32(g, 668265263)];
+      for (let w = 0; w < 4; w++) for (let b = 0; b < 32; b++) acc[w * 32 + b] += ((hs[w] >>> b) & 1) ? 1 : -1;
+    }
+  }
+  const v = new Uint32Array(4);
+  for (let w = 0; w < 4; w++) {
+    let bits = 0;
+    for (let b = 0; b < 32; b++) if (acc[w * 32 + b] >= 0) bits |= (1 << b);
+    v[w] = bits >>> 0;
+  }
+  return v;
+}
+function pop32(x) {
+  x = x - ((x >>> 1) & 0x55555555);
+  x = (x & 0x33333333) + ((x >>> 2) & 0x33333333);
+  return (((x + (x >>> 4)) & 0x0f0f0f0f) * 0x01010101) >>> 24;
+}
+function ham128(a, b) {
+  return pop32(a[0] ^ b[0]) + pop32(a[1] ^ b[1]) + pop32(a[2] ^ b[2]) + pop32(a[3] ^ b[3]);
+}
+
+async function ensureEcosystemLoaded() {
+  if (ecosystemLoadPromise) return ecosystemLoadPromise;
+  ecosystemLoadPromise = (async () => {
+    try {
+      const [rV4, rCards, rDaily] = await Promise.all([
+        fetch("assets/data/shadow_v4_150intents_clean.json"),
+        fetch("assets/data/spirit_cards_450.jsonl"),
+        fetch("assets/data/daily_bible_365_manifest.json")
+      ]);
+      if (rV4.ok) {
+        SHADOW_V4 = await rV4.json();
+        for (const it of (SHADOW_V4.intents || [])) it.bq = toBQ128(it.l + it.k.join(""));
+      }
+      if (rCards.ok) {
+        const rawLines = (await rCards.text()).split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+        SPIRIT_CARDS_450 = rawLines.map(ln => { try { return JSON.parse(ln); } catch (_) { return null; } }).filter(Boolean);
+      }
+      if (rDaily.ok) {
+        DAILY_365_MANIFEST = await rDaily.json();
+      }
+    } catch (_) {}
+  })();
+  return ecosystemLoadPromise;
+}
+
+function canPlayOpusAudio() {
+  try {
+    const a = document.createElement("audio");
+    return Boolean(a.canPlayType && (a.canPlayType('audio/ogg; codecs="opus"') || a.canPlayType("audio/opus")));
+  } catch (_) { return false; }
+}
+
+function playDaily365Ep(idx) {
+  const eps = DAILY_365_MANIFEST.episodes || [];
+  if (!eps.length) return;
+  curDaily365Idx = (idx + eps.length) % eps.length;
+  const ep = eps[curDaily365Idx];
+  const url = (ep.opus_url && ep.opus_url.endsWith(".opus") && !canPlayOpusAudio() && ep.mp3_fallback_url)
+    ? ep.mp3_fallback_url : (ep.opus_url || ep.mp3_fallback_url);
+  voiceMode = "daily365";
+  resolveSeekableUrl(url).then(bUrl => {
+    voiceEl.src = bUrl;
+    if (isAnyBgmPlaying() && DATA.music_and_hymns[curMusicIdx].kind === "HYMN_YUE") { S.adaptiveMusic = true; syncAdaptiveSceneMusic(true); }
+    voiceEl.play().then(() => {
+      S.dew += 3;
+      syncVolumes();
+      renderHeaderAndMeta();
+      if (openSheetKind === "daily365") renderSheet("daily365");
+    }).catch(() => {});
+  });
+}
+function toggleDaily365Play() {
+  if (voiceMode !== "daily365" || !voiceEl.src) { playDaily365Ep(curDaily365Idx); return; }
+  if (voiceEl.paused || voiceEl.ended) voiceEl.play().then(() => { syncVolumes(); renderSheet("daily365"); }).catch(() => {});
+  else { voiceEl.pause(); syncVolumes(); renderSheet("daily365"); showToast("伴讀已暫停，洞簫背景音樂已恢復原音量"); }
+}
+
+function triggerSpiritCardAction(cardIdx) {
+  const card = SPIRIT_CARDS_450[cardIdx];
+  if (!card || !card.dawn_action) return;
+  const act = card.dawn_action;
+  playHarpSfx(2);
+  if (act.kind === "hymn") {
+    const hIdx = findTrackIndexById("hymn_01_hosea2_forever_betrothed_yue");
+    playTrack(hIdx >= 0 ? hIdx : 0, true, true);
+    showToast("已奏起粵語療癒詩歌《永遠歸我》");
+  } else if (act.kind === "long_radio") {
+    openSheet("radio");
+    playVoiceEp(Number(act.target) || 0);
+  } else if (act.kind === "soul54") {
+    const sIdx = DATA.soul_scripts_54.findIndex(x => x.script_id === act.target);
+    openSheet("scripts54");
+    selectAndPlaySoul54(sIdx >= 0 ? sIdx : 0, true);
+  }
+}
+
+const VALID_EN_WORDS_V4 = new Set(["hi","hello","hey","bye","ok","okay","yes","no","ot","dse","gpa","bgm","ai","test","help","sad","tired","lonely","morning","night","thanks","thx","sorry","stress","work"]);
+
 let soulChatState = {
+  lang: "yue",
   layer: 1,
+  score: 0,
+  turns: 0,
+  faithProfile: "UNBELIEVER",
+  refused: false,
+  l4Asked: false,
+  usedSet: {},
+  poolIdx: {},
   speakerHero: "H02",
-  speakerName: "瑟芙・深夜同行樂師",
+  speakerName: "阿晨（瑟芙）・離線百五意圖同行",
   lastUserEcho: "",
-  botText: "夜深定係忙完一輪入嚟坐低唞下呀？聽住呢首低音竹洞簫，唔使急住講大道理。其實呢排令你最覺得攰嘅，係身邊嘅人事壓力，定係心入面有啲唔方便同人講嘅委屈？",
-  routeTag: ""
+  botText: "哈囉，呢度係 100% 離線保密嘅山谷營火小角落（唔上雲、一關即清）。無論返工 OT、DSE 壓力、屋企委屈、失眠定係教會受過傷，隨便打句心底話或者點下面話題都可以。",
+  routeTag: "",
+  matchedIntentLabel: "",
+  matchedCardIdx: -1,
+  externalCard: null,
+  history: [
+    { role: "bot", text: "哈囉，呢度係 100% 離線保密嘅山谷營火小角落。今日過得還好嗎？隨便講句心情、亂問或者靜靜坐下都歡迎。" }
+  ],
+  typing: false
 };
+
+function pickCyclicV4(poolKey, arr) {
+  if (!arr || !arr.length) return POLITE_GUARDRAILS[0];
+  const start = soulChatState.poolIdx[poolKey] || 0;
+  for (let step = 0; step < arr.length; step++) {
+    const idx = (start + step) % arr.length;
+    const rid = poolKey + "_" + idx;
+    if (!soulChatState.usedSet[rid]) {
+      soulChatState.usedSet[rid] = 1;
+      soulChatState.poolIdx[poolKey] = (idx + 1) % arr.length;
+      return arr[idx];
+    }
+  }
+  const idx = start % arr.length;
+  soulChatState.poolIdx[poolKey] = (idx + 1) % arr.length;
+  return arr[idx];
+}
+
+function preSanitizeGateV4(raw) {
+  const s = String(raw || "").trim();
+  const cjk = (s.match(/[\u4e00-\u9fff]/g) || []).length;
+  const alnum = (s.match(/[A-Za-z0-9]/g) || []).length;
+  if (cjk === 0 && alnum === 0) return "SYM_CONFUSED";
+  if (cjk === 0) {
+    const tokens = (s.toLowerCase().match(/[a-z0-9]+/g) || []);
+    if (!tokens.some(t => VALID_EN_WORDS_V4.has(t))) return "GIBBERISH_PLAY";
+  }
+  if (/無錢|冇錢|唔夠錢|好窮|財困|冇銀用|身無分文|沒錢/.test(s)) return "NO_MONEY_POOR";
+  if (/失身|破處|我偷|偷嘢|偷錢|偷了|好羞恥|做錯好大件事/.test(s)) return "SENSITIVE_GUILT_SHAME";
+  if (/咸濕|鹹濕|我性|性慾|自慰|打飛機|睇咸片|色情/.test(s)) return "SENSITIVE_SEXUALITY";
+  if (/仆[^\u4e00-\u9fff]*[^街]|^仆.$/.test(s) && !s.includes("仆街")) return "TYPO_SWEAR";
+  if (/失[\u4e00-\u9fff]/.test(s) && !/(失業|失戀|失眠|失望|失身|失智|失落|失去|失利|失敗|失聯|失控|失蹤|失誤)/.test(s)) return "TYPO_LOST";
+  return null;
+}
+
+function kwMatchesV4(low, kw) {
+  const k = String(kw || "").toLowerCase();
+  if (/^[a-z0-9]+$/.test(k)) {
+    return new RegExp("(^|[^a-z0-9])" + k + "([^a-z0-9]|$)", "i").test(low);
+  }
+  return low.includes(k);
+}
+
+function findMatchingSpiritCardIdx(intentId, specialRoute, profile) {
+  if (soulChatState.refused || !SPIRIT_CARDS_450.length) return -1;
+  if (intentId) {
+    const exact = SPIRIT_CARDS_450.findIndex(c => (c.intent_tags || []).includes(intentId));
+    if (exact >= 0) return exact;
+    const pref = intentId.split("_")[0];
+    const domMap = { D02: "SC_010", D03: "SC_010", D04: "SC_003", D05: "SC_006", D06: "SC_004", D08: "SC_007" };
+    if (domMap[pref]) {
+      const di = SPIRIT_CARDS_450.findIndex(c => c.card_id === domMap[pref]);
+      if (di >= 0) return di;
+    }
+  }
+  if (specialRoute) {
+    const spIdx = SPIRIT_CARDS_450.findIndex(c => (c.intent_tags || []).includes(specialRoute));
+    if (spIdx >= 0) return spIdx;
+  }
+  if (profile === "CHURCH_WOUNDED") return SPIRIT_CARDS_450.findIndex(c => c.profile === "CHURCH_WOUNDED");
+  if (profile === "BELIEVER_DRY") return SPIRIT_CARDS_450.findIndex(c => c.profile === "BELIEVER_DRY");
+  if (profile === "THEOLOGIAN_PRO") return SPIRIT_CARDS_450.findIndex(c => c.profile === "THEOLOGIAN_PRO");
+  return -1;
+}
+
+function toggleSoulChatLang() {
+  playHarpSfx(0);
+  soulChatState.lang = (soulChatState.lang === "yue") ? "zh" : "yue";
+  renderWorld();
+}
+
+function processShadowV4Turn(userTxt) {
+  soulChatState.turns += 1;
+  soulChatState.lastUserEcho = userTxt;
+  soulChatState.externalCard = null;
+  const lg = soulChatState.lang;
+
+  if (/唔想聽|唔好講宗教|不想聽|唔使喇|免啦/.test(userTxt)) {
+    soulChatState.refused = true;
+    soulChatState.matchedCardIdx = -1;
+    soulChatState.matchedIntentLabel = "尊重停提信仰";
+    const rTxt = lg === "yue" ? "明白，完全尊重你！我哋絕對唔再提，純粹輕鬆傾下生活日常好嗎？" : "明白，完全尊重你！我們不再提，只輕鬆聊聊日常好嗎？";
+    soulChatState.botText = rTxt;
+    soulChatState.history.push({ role: "bot", text: rTxt });
+    return;
+  }
+
+  if (!SHADOW_V4) {
+    const rTxt = POLITE_GUARDRAILS[guardrailCursor % POLITE_GUARDRAILS.length];
+    guardrailCursor += 1;
+    soulChatState.botText = rTxt;
+    soulChatState.history.push({ role: "bot", text: rTxt });
+    return;
+  }
+
+  const spGate = preSanitizeGateV4(userTxt);
+  if (spGate && SHADOW_V4.special && SHADOW_V4.special[spGate]) {
+    if (["NO_MONEY_POOR","SENSITIVE_GUILT_SHAME","SENSITIVE_SEXUALITY"].includes(spGate)) {
+      soulChatState.score = Math.min(100, soulChatState.score + 20);
+      soulChatState.matchedCardIdx = findMatchingSpiritCardIdx(null, spGate, soulChatState.faithProfile);
+    }
+    soulChatState.matchedIntentLabel = spGate;
+    const rTxt = pickCyclicV4("SP_" + spGate + "_" + lg, SHADOW_V4.special[spGate][lg]);
+    soulChatState.botText = rTxt;
+    soulChatState.history.push({ role: "bot", text: rTxt });
+    return;
+  }
+
+  const low = userTxt.toLowerCase();
+  const cjkCount = (userTxt.match(/[\u4e00-\u9fff]/g) || []).length;
+  const qv = toBQ128(userTxt);
+  let best = null, bestSc = -1;
+  for (const it of SHADOW_V4.intents) {
+    let kw = 0;
+    for (const k of it.k) if (kwMatchesV4(low, k)) kw++;
+    const dist = ham128(qv, it.bq), sim = (128 - dist) / 128;
+    const prio = it.id === "D08_15" ? 5.0 : (it.d === "D01" ? 1.8 : 1.0);
+    let hyb = -1;
+    if (kw > 0) hyb = kw * 3.0 + prio + sim;
+    else if (cjkCount >= 4 && sim >= 0.76 && it.d !== "D09" && it.id !== "D08_15") hyb = sim;
+    if (hyb > bestSc) { bestSc = hyb; best = { it, kw, dist }; }
+  }
+
+  if (!best || bestSc < 0) {
+    const os = lg === "yue" ? SHADOW_V4.dyo : SHADOW_V4.dzo;
+    const bs = lg === "yue" ? SHADOW_V4.dyb : SHADOW_V4.dzb;
+    const idxA = (soulChatState.turns * 3) % os.length;
+    const idxB = (soulChatState.turns * 5) % bs.length;
+    const rTxt = os[idxA] + bs[idxB];
+    soulChatState.matchedIntentLabel = "暖心承接";
+    soulChatState.botText = rTxt;
+    soulChatState.history.push({ role: "bot", text: rTxt });
+    return;
+  }
+
+  const it = best.it;
+  soulChatState.matchedIntentLabel = `${it.id}・${it.l}`;
+
+  // Dynamic companion portrait matching domain warmth
+  const domHeroMap = { D01: ["H02","阿晨（瑟芙）・同行樂師"], D02: ["H07","阿拾・少年同行夥伴"], D03: ["H07","阿拾・青春同行夥伴"], D04: ["H08","晏川・守夜提燈人"], D05: ["H05","恩雅・草本裹傷師"], D06: ["H03","羅恩・生命守望者"], D07: ["H04","艾妲婆婆・暖茶長者"], D08: ["H05","恩雅・安穩護航員"], D09: ["H01","林曦・安歇谷建築師"] };
+  if (domHeroMap[it.d]) {
+    soulChatState.speakerHero = domHeroMap[it.d][0];
+    soulChatState.speakerName = domHeroMap[it.d][1];
+  }
+
+  if (it.id === "D08_15") {
+    soulChatState.matchedCardIdx = -1;
+    const rTxt = pickCyclicV4("INT_D08_15_" + lg, lg === "yue" ? it.cy : it.cz);
+    soulChatState.botText = rTxt;
+    soulChatState.history.push({ role: "bot", text: rTxt });
+    return;
+  }
+
+  if (["D09_01","D09_02","D09_03"].includes(it.id)) { soulChatState.faithProfile = "CHURCH_WOUNDED"; soulChatState.routeTag = "CHURCH_HURT"; }
+  else if (["D09_04","D09_05"].includes(it.id)) { soulChatState.faithProfile = "BELIEVER_DRY"; soulChatState.routeTag = "BELIEVER_DEEP"; }
+  else if (it.id === "D09_12") { soulChatState.faithProfile = "THEOLOGIAN_PRO"; soulChatState.routeTag = "BELIEVER_DEEP"; }
+  else if (["D09_08","D09_09"].includes(it.id)) { soulChatState.faithProfile = "ATHEIST"; }
+
+  if (it.d !== "D01") {
+    soulChatState.score = Math.min(100, soulChatState.score + 22);
+    if (soulChatState.faithProfile !== "ATHEIST") {
+      soulChatState.matchedCardIdx = findMatchingSpiritCardIdx(it.id, null, soulChatState.faithProfile);
+    }
+  }
+
+  const isYes = /好呀|想聽|願意|試下|發嚟|有興趣|想睇/.test(userTxt);
+  if (!soulChatState.refused && ((soulChatState.l4Asked && isYes) || (soulChatState.faithProfile === "THEOLOGIAN_PRO" && soulChatState.turns >= 2))) {
+    const key = soulChatState.faithProfile === "UNBELIEVER" ? (lg === "yue" ? "UNBELIEVER_YUE" : "UNBELIEVER_ZH") : soulChatState.faithProfile;
+    const r5 = (SHADOW_V4.l5 && SHADOW_V4.l5[key]) || (SHADOW_V4.l5 && SHADOW_V4.l5.UNBELIEVER_YUE);
+    if (r5) {
+      soulChatState.layer = 5;
+      soulChatState.externalCard = { title: r5.title, url: r5.url };
+      soulChatState.botText = r5.text;
+      soulChatState.history.push({ role: "bot", text: r5.text });
+      return;
+    }
+  }
+
+  if (!soulChatState.refused && !soulChatState.l4Asked && soulChatState.turns >= 3 && soulChatState.score >= 55 && soulChatState.faithProfile !== "ATHEIST") {
+    soulChatState.l4Asked = true;
+    soulChatState.layer = 4;
+    const rTxt = pickCyclicV4("L4_" + lg, lg === "yue" ? SHADOW_V4.l4y : SHADOW_V4.l4z);
+    soulChatState.botText = rTxt;
+    soulChatState.history.push({ role: "bot", text: rTxt });
+    return;
+  }
+
+  const rTxt = pickCyclicV4("INT_" + it.id + "_" + lg, lg === "yue" ? it.cy : it.cz);
+  soulChatState.botText = rTxt;
+  soulChatState.history.push({ role: "bot", text: rTxt });
+}
 
 function selectSoulChatOption(optKey, userText) {
   playHarpSfx(3);
   if (activeBgmDeck.paused && !musicUserStarted) { musicUserStarted = true; syncAdaptiveSceneMusic(true); }
-  soulChatState.lastUserEcho = userText;
-
-  if (optKey === "L1_PRESSURE") {
-    soulChatState.layer = 2;
-    soulChatState.speakerHero = "H04";
-    soulChatState.speakerName = "艾妲婆婆・暖茶守望者";
-    soulChatState.routeTag = "SEEKER_TIRED";
-    soulChatState.botText = "捱咗咁耐真係辛苦晒你喇。好多時人前要扮無事，熄咗燈先知自己幾咁孤單。如果有一份完全唔計較你表現、唔會審判你、只係無條件接住你嘅愛，你今晚想唔想靜靜感受下，或者聽段溫柔嘅故事？";
-  } else if (optKey === "L1_CHURCH_HURT") {
-    soulChatState.layer = 3;
-    soulChatState.speakerHero = "H01";
-    soulChatState.speakerName = "林曦・安歇谷建築師";
-    soulChatState.routeTag = "CHURCH_HURT";
-    soulChatState.botText = "我完全明白嗰種痛。見到披住宗教外衣卻偽善傷人嘅事，心灰意冷甚至想行開係好正常嘅反應，千祈唔好怪責自己。人會變質、制度會令人失望，但　神原本嗰份溫柔從來冇變過。我想送一首廣東話詩歌《永遠歸我》俾你，講喺荒野入面被溫柔挽回同醫治，你想唔想即刻聽下？";
-  } else if (optKey === "L1_DRY_BELIEVER") {
-    soulChatState.layer = 3;
-    soulChatState.speakerHero = "H02";
-    soulChatState.speakerName = "瑟芙・深夜同行樂師";
-    soulChatState.routeTag = "BELIEVER_DEEP";
-    soulChatState.botText = "祈禱好似石頭跌落海、連半點回音都冇，嗰種乾涸真係好難頂。好多時教會只剩返冰冷嘅字句同規條，漏咗聖經入面最深嘅『愛情同精意』。當年大衛喺詩篇十三篇都連問咗四次『要到幾時呢』，不如我親口讀呢段深夜伴讀陪住你？";
-  } else if (optKey === "L1_JUST_REST") {
-    soulChatState.layer = 2;
-    soulChatState.speakerHero = "H05";
-    soulChatState.speakerName = "恩雅・草本調香師";
-    soulChatState.routeTag = "PURE_REST";
-    soulChatState.botText = "好呀，今晚乜都唔使諗。我喺房入面放咗一盤新鮮紅蘋果同薰衣草暖蜜，就好似果香靜靜安撫深層神經咁，你就聽住低音洞簫慢呼吸十秒，幾時想傾再出聲就得。";
-  } else if (optKey === "ACT_PLAY_HOSEA") {
+  if (optKey === "ACT_PLAY_HOSEA") {
     const hIdx = findTrackIndexById("hymn_01_hosea2_forever_betrothed_yue");
-    playTrack(hIdx, true, true);
-    soulChatState.botText = "已經為你輕輕奏起粵語詩歌《永遠歸我》（『後來我必勸導她，領她到曠野，對她說安慰的話』）。你可以合埋眼靜靜聽；幾時想切返隨景純音樂，點一下頂部『溫暖配樂』開返隨景換曲就得。";
-  } else if (optKey === "ACT_PLAY_PSALM13") {
+    playTrack(hIdx >= 0 ? hIdx : 0, true, true);
+    showToast("已奏起粵語詩歌《永遠歸我》");
+    return;
+  }
+  if (optKey === "ACT_PLAY_PSALM13") {
     openSheet("radio");
     playVoiceEp(0);
     return;
-  } else if (optKey === "ACT_SEEKER_GOSPEL") {
-    soulChatState.layer = 4;
-    soulChatState.routeTag = "SEEKER_GOSPEL_READY";
-    soulChatState.botText = "其實　神愛世人嘅心唔係要人守一大堆沉重規矩，而係好似老豆喺門口等攰透嘅仔女返屋企咁溫暖。你今晚瞓喺床度，可以用自己最自然嘅廣東話喺心入面同　神傾兩句；我亦幫你預備咗粵語《五色的奧秘》與普通話《2025 福音橋》影片頻道，得閒隨時點開睇下。";
-  } else if (optKey === "RESET_CHAT") {
-    S.adaptiveMusic = true;
-    syncAdaptiveSceneMusic(true);
-    soulChatState = {
-      layer: 1,
-      speakerHero: "H02",
-      speakerName: "瑟芙・深夜同行樂師",
-      lastUserEcho: "",
-      botText: "隨時歡迎你返嚟營火邊坐低。今晚想傾下邊方面嘅心事？",
-      routeTag: ""
-    };
   }
+  if (optKey === "RESET_CHAT") {
+    soulChatState.history = [{ role: "bot", text: "隨時歡迎你返嚟營火邊坐低。今晚想傾下邊方面嘅心事？" }];
+    soulChatState.matchedCardIdx = -1;
+    soulChatState.externalCard = null;
+    soulChatState.refused = false;
+    soulChatState.l4Asked = false;
+    renderWorld();
+    return;
+  }
+  sendShadowV4Text(userText);
+}
+
+async function sendShadowV4Text(rawText) {
+  const txt = String(rawText || "").trim();
+  if (!txt || soulChatState.typing) return;
+  playHarpSfx(1);
+  if (activeBgmDeck.paused && !musicUserStarted) { musicUserStarted = true; syncAdaptiveSceneMusic(true); }
+  await ensureEcosystemLoaded();
+  soulChatState.history.push({ role: "user", text: txt });
+  if (soulChatState.history.length > 14) soulChatState.history = soulChatState.history.slice(-14);
+  soulChatState.typing = true;
   renderWorld();
+  const scroller = document.getElementById("scLogScroll");
+  if (scroller) scroller.scrollTop = scroller.scrollHeight;
+
+  setTimeout(() => {
+    soulChatState.typing = false;
+    processShadowV4Turn(txt);
+    if (soulChatState.history.length > 14) soulChatState.history = soulChatState.history.slice(-14);
+    playHarpSfx(2);
+    renderWorld();
+    const sc2 = document.getElementById("scLogScroll");
+    if (sc2) sc2.scrollTop = sc2.scrollHeight;
+  }, 420);
 }
 
 function submitFreeSoulChat() {
@@ -2156,22 +2510,7 @@ function submitFreeSoulChat() {
   const txt = String(inp.value || "").trim();
   if (!txt) return;
   inp.value = "";
-  /* 純前端輕量 Logic Gate 特徵詞加權匹配（零外部 API、零洩密、毫秒反應） */
-  if (/(教會|牧師|偽善|返教會|信徒|被騙|假仁假義)/.test(txt)) {
-    selectSoulChatOption("L1_CHURCH_HURT", txt);
-  } else if (/(祈禱|聖經|查經|神|耶穌|恩典|靈修|冷淡)/.test(txt)) {
-    selectSoulChatOption("L1_DRY_BELIEVER", txt);
-  } else if (/(攰|壓力|失眠|破產|傷心|離世|孤單|工作|功課|騙|痛|喊|焦慮)/.test(txt)) {
-    selectSoulChatOption("L1_PRESSURE", txt);
-  } else if (/(瞓|靜|休息|音樂|蘋果|唞)/.test(txt)) {
-    selectSoulChatOption("L1_JUST_REST", txt);
-  } else {
-    playHarpSfx(3);
-    soulChatState.lastUserEcho = txt;
-    soulChatState.botText = POLITE_GUARDRAILS[guardrailCursor % POLITE_GUARDRAILS.length];
-    guardrailCursor += 1;
-    renderWorld();
-  }
+  sendShadowV4Text(txt);
 }
 
 /* ==================== 畫面過渡與提示工具 ==================== */
@@ -2899,61 +3238,75 @@ function renderWorld() {
     `;
 
     if (pastureSub === "soulchat") {
-      let choicesHtml = "";
-      if (soulChatState.routeTag === "CHURCH_HURT") {
-        choicesHtml = `
-          <button class="soulchat-choice-btn" onclick="selectSoulChatOption('ACT_PLAY_HOSEA', '想靜靜聽下粵語詩歌《永遠歸我》')">♪ 即刻播放粵語療癒詩歌《永遠歸我》（何西阿書二章）</button>
-          <button class="soulchat-choice-btn" onclick="selectSoulChatOption('L1_JUST_REST', '我想靜靜聽住洞簫唞一陣')">先唔聽歌住，陪我靜靜聽低音洞簫深呼吸</button>
-          <button class="soulchat-choice-btn" onclick="selectSoulChatOption('RESET_CHAT', '想傾第二樣心事')">換個話題再傾下</button>
-        `;
-      } else if (soulChatState.routeTag === "BELIEVER_DEEP") {
-        choicesHtml = `
-          <button class="soulchat-choice-btn" onclick="selectSoulChatOption('ACT_PLAY_PSALM13', '好呀，讀詩篇十三篇陪住我')">✦ 打開真人粵語伴讀《詩篇十三篇・祈禱好似石頭跌落海》</button>
-          <button class="soulchat-choice-btn" onclick="openSheet('scripts54')">✦ 聆聽 54 篇曙光初衷與十二處境真人粵語夜話</button>
-          <button class="soulchat-choice-btn" onclick="selectSoulChatOption('RESET_CHAT', '想傾第二樣心事')">換個話題再傾下</button>
-        `;
-      } else if (soulChatState.routeTag === "SEEKER_TIRED") {
-        choicesHtml = `
-          <button class="soulchat-choice-btn" onclick="selectSoulChatOption('ACT_SEEKER_GOSPEL', '想聽下呢份無條件嘅愛係點樣')">✦ 想了解呢份無條件接納嘅愛（《五色的奧秘》／《2025 福音橋》）</button>
-          <button class="soulchat-choice-btn" onclick="selectSoulChatOption('L1_JUST_REST', '今晚太攰，想純粹靜靜唞氣先')">今晚太攰喇，純粹陪我靜靜唞下氣先</button>
-          <button class="soulchat-choice-btn" onclick="selectSoulChatOption('RESET_CHAT', '換個話題')">換個話題傾下</button>
-        `;
-      } else if (soulChatState.routeTag === "SEEKER_GOSPEL_READY") {
-        choicesHtml = `
-          <a class="soulchat-choice-btn" style="display:block;text-decoration:none;" href="https://www.youtube.com/channel/UCmAlgUHb6KxcK4ooLqqNIXg" target="_blank" rel="noopener">▶ 前往觀看粵語《五色的奧秘》／普通話《2025 福音橋》與查經頻道</a>
-          <button class="soulchat-choice-btn" onclick="selectSoulChatOption('ACT_PLAY_HOSEA', '想先喺度聽首溫柔廣東話詩歌')">♪ 先喺度聽首溫柔廣東話詩歌唞下氣</button>
-          <button class="soulchat-choice-btn" onclick="selectSoulChatOption('RESET_CHAT', '返回營火初段')">返回營火問候</button>
-        `;
-      } else {
-        choicesHtml = `
-          <button class="soulchat-choice-btn" onclick="selectSoulChatOption('L1_PRESSURE', '呢排工作家庭同生活壓力好大，覺得好攰')">1. 呢排工作、家庭或生活壓力好重，覺得好孤單好攰</button>
-          <button class="soulchat-choice-btn" onclick="selectSoulChatOption('L1_CHURCH_HURT', '曾經喺教會或信任嘅人身上受過傷，怕咗偽善')">2. 曾經喺教會或信任嘅人身上受過傷，好怕偽善同說教</button>
-          <button class="soulchat-choice-btn" onclick="selectSoulChatOption('L1_DRY_BELIEVER', '信咗好耐但心入面好乾涸，想搵返真實嘅愛同精意')">3. 信咗一段日子但祈禱好似無回音，想跳出冰冷字句搵返愛</button>
-          <button class="soulchat-choice-btn" onclick="selectSoulChatOption('L1_JUST_REST', '純粹夜深失眠，想靜靜聽住洞簫有人陪下')">4. 純粹想靜靜聽住低音洞簫唞啖氣，唔想講太多嘢</button>
-        `;
-      }
+      ensureEcosystemLoaded();
+      const logHtml = soulChatState.history.map(m =>
+        m.role === "user"
+          ? `<div class="sc-msg-user">${m.text}</div>`
+          : `<div class="sc-msg-bot">${m.text}</div>`
+      ).join("") + (soulChatState.typing ? `<div class="sc-msg-bot" style="color:var(--amber-warm);">阿晨正靜靜聆聽回應中...</div>` : "");
+
+      const scCard = (soulChatState.matchedCardIdx >= 0 && SPIRIT_CARDS_450[soulChatState.matchedCardIdx])
+        ? SPIRIT_CARDS_450[soulChatState.matchedCardIdx] : null;
+      const spiritBridgeHtml = scCard ? `
+        <div class="spirit-essence-card">
+          <div class="spirit-essence-badge">✦ 對應精意短卡（${scCard.verse_ref}）➔ 伴讀一條龍</div>
+          <div class="spirit-essence-title">${scCard.theme_zh}</div>
+          <div class="spirit-essence-body">${scCard.spirit_essence_zh}</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <button class="s54-ep-chip active" onclick="triggerSpiritCardAction(${soulChatState.matchedCardIdx})">${scCard.dawn_action.label}</button>
+            <a class="s54-ep-chip" style="text-decoration:none;" href="${scCard.exe_url}" target="_blank" rel="noopener">▶ 深入逐節查經與福音橋</a>
+          </div>
+        </div>
+      ` : (soulChatState.externalCard ? `
+        <div class="spirit-essence-card">
+          <a class="s54-ep-chip active" style="display:inline-block;text-decoration:none;" href="${soulChatState.externalCard.url}" target="_blank" rel="noopener">${soulChatState.externalCard.title}</a>
+        </div>
+      ` : "");
+
+      const quickTopics = [
+        ["日日 OT 返工好攰", "OT 燒盡"],
+        ["無錢好大壓力", "財困重壓"],
+        ["以前返教會受過傷", "教會受傷"],
+        ["信主耐咗讀經好乾", "讀經枯乾"],
+        ["DSE 就嚟考好驚", "學生壓力"],
+        ["長期失眠瞓唔著", "深夜失眠"],
+        ["屋企人過身好唔捨得", "喪親思念"],
+        ["獨居怕跌親冇人知", "獨居長者"],
+        ["好呀想聽下", "願意了解"]
+      ];
 
       stage.innerHTML = `
         <div class="soulchat-stage">
-          <div class="soulchat-header-row">
-            <img src="${HERO_PORTRAITS[soulChatState.speakerHero]}" alt="${soulChatState.speakerName}">
-            <div>
-              <div style="font-size:15.5px;font-weight:800;color:var(--gold-soft);">${soulChatState.speakerName}</div>
-              <div style="font-size:12px;color:var(--emerald-dew);margin-top:2px;">♪ 專屬配樂：深夜低音 F 調竹洞簫冥想（離線零壓力傾談）</div>
+          <div class="soulchat-header-row" style="justify-content:space-between;">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <img src="${HERO_PORTRAITS[soulChatState.speakerHero]}" alt="${soulChatState.speakerName}">
+              <div>
+                <div style="font-size:15px;font-weight:800;color:var(--gold-soft);">${soulChatState.speakerName}</div>
+                <div style="font-size:11.5px;color:var(--emerald-dew);margin-top:1px;">
+                  100% 離線保密・150 細粒度意圖${soulChatState.matchedIntentLabel ? '（' + soulChatState.matchedIntentLabel + '）' : ''}
+                </div>
+              </div>
+            </div>
+            <div style="display:flex;gap:5px;">
+              <button class="s54-ep-chip active" onclick="toggleSoulChatLang()">${soulChatState.lang === 'yue' ? '粵語' : '普通話'}</button>
+              <button class="s54-ep-chip" onclick="selectSoulChatOption('RESET_CHAT', '')">重開</button>
             </div>
           </div>
-          ${soulChatState.lastUserEcho ? `<div class="soulchat-user-echo">你：「${soulChatState.lastUserEcho}」</div>` : ''}
-          <div class="soulchat-bubble">「${soulChatState.botText}」</div>
-          <div class="soulchat-choices">${choicesHtml}</div>
+          <div class="sc-log-scroll" id="scLogScroll">${logHtml}</div>
+          ${spiritBridgeHtml}
+          <div class="sc-quick-strip">
+            ${quickTopics.map(([q, lbl]) => `<button class="sc-quick-chip" onclick="sendShadowV4Text('${q}')">${lbl}</button>`).join("")}
+          </div>
           <div class="soulchat-input-row">
-            <input id="soulFreeInp" class="soulchat-inp" type="text" placeholder="亦可以直接打字講句心底話（100% 離線保密）..." onkeydown="if(event.key==='Enter') submitFreeSoulChat()">
+            <input id="soulFreeInp" class="soulchat-inp" type="text" placeholder="隨便打句心事、委屈或疑問（100% 離線唔上雲）..." onkeydown="if(event.key==='Enter') submitFreeSoulChat()">
             <button class="action-chip-btn ready" onclick="submitFreeSoulChat()">傾訴</button>
           </div>
         </div>
       `;
       orbit.innerHTML = `
         <button class="act-pebble" onclick="pastureSub='meadow';syncAdaptiveSceneMusic(false);renderWorld();">返回草地摸萌寵</button>
-        <button class="act-pebble" onclick="openSheet('scripts54')">打開 54 篇真人粵語夜話</button>
+        <button class="act-pebble" onclick="openSheet('scripts54')">54 篇真人粵語夜話</button>
+        <button class="act-pebble" onclick="openSheet('daily365')">每日五聲線伴讀</button>
       `;
       return;
     }
@@ -3685,9 +4038,10 @@ function renderSheet(kind) {
     ).join("");
 
     body.innerHTML = `
-      <div style="display:grid;grid-template-columns:1.25fr 1fr;gap:6px;">
-        <button class="mist-pill" onclick="openSheet('scripts54')">五十四篇心靈夜話（真人粵語）</button>
-        <button class="mist-pill lit" onclick="openSheet('radio')">古卷長篇伴讀（兩集）</button>
+      <div style="display:grid;grid-template-columns:1.15fr 1.1fr 0.95fr;gap:5px;">
+        <button class="mist-pill" onclick="openSheet('scripts54')">54篇心靈夜話</button>
+        <button class="mist-pill" onclick="openSheet('daily365')">每日五聲線</button>
+        <button class="mist-pill lit" onclick="openSheet('radio')">精意卡與長篇</button>
       </div>
       <img class="speaker-first-portrait" src="${heroSrc}" alt="夜話同行夥伴">
       <div style="text-align:center;font-size:13px;color:var(--gold-soft);font-weight:800;">${ep.speaker_zh}</div>
@@ -3697,8 +4051,52 @@ function renderSheet(kind) {
       </div>
       <button class="calm-btn" onclick="toggleVoiceEp()">${isThisVoice ? '輕觸可暫停語音（音樂自動回大聲）' : '輕觸可播放真人粵語伴讀'}</button>
       ${segs}
+      <div style="margin-top:8px;padding-top:8px;border-top:1px solid rgba(254,240,138,0.16);">
+        <div style="font-size:13.5px;font-weight:800;color:var(--gold-soft);margin-bottom:6px;">
+          ✦ 精意短卡庫（已載入 ${SPIRIT_CARDS_450.length} 張 ／ 支援 450 張 JSONL 熱插拔）
+        </div>
+        ${SPIRIT_CARDS_450.slice(0, 6).map((c, ci) => `
+          <div class="spirit-essence-card" style="margin-bottom:7px;">
+            <div class="spirit-essence-badge">${c.card_id} ｜ ${c.verse_ref}</div>
+            <div class="spirit-essence-title">${c.theme_zh}</div>
+            <div class="spirit-essence-body"><span style="color:#FDBA74;">破字句誤區：</span>${c.letter_trap_zh}<br><span style="color:#6EE7B7;">立約精意：</span>${c.spirit_essence_zh}</div>
+            <button class="s54-ep-chip active" onclick="triggerSpiritCardAction(${ci})">${c.dawn_action ? c.dawn_action.label : '打開伴讀'}</button>
+          </div>
+        `).join("")}
+      </div>
     `;
     highlightVoiceSeg();
+    return;
+  }
+
+  if (kind === "daily365") {
+    ensureEcosystemLoaded().then(() => { if (openSheetKind === "daily365" && !window._d365Rendered) { window._d365Rendered = true; renderSheet("daily365"); } });
+    ttl.textContent = "每日五聲線逐節短伴讀（32k Opus 插槽）";
+    const eps = DAILY_365_MANIFEST.episodes || [];
+    const ep = eps[curDaily365Idx] || eps[0];
+    const heroImg = (ep && HERO_PORTRAITS[ep.speaker_id]) ? HERO_PORTRAITS[ep.speaker_id] : HERO_PORTRAITS.H02;
+    const isPlayingD365 = (voiceMode === "daily365") && !voiceEl.paused && !voiceEl.ended;
+
+    body.innerHTML = `
+      <div style="display:grid;grid-template-columns:1.15fr 1.1fr 0.95fr;gap:5px;">
+        <button class="mist-pill" onclick="openSheet('scripts54')">54篇心靈夜話</button>
+        <button class="mist-pill lit" onclick="openSheet('daily365')">每日五聲線</button>
+        <button class="mist-pill" onclick="openSheet('radio')">精意卡與長篇</button>
+      </div>
+      <div style="font-size:12px;color:var(--emerald-dew);text-align:center;">
+        已掛接五聲線 32k Opus 熱插槽（當前 ${eps.length} 集示範，支援 365–540 節無縫直入・0KB 首屏負擔）
+      </div>
+      <div class="s54-ep-strip">
+        ${eps.map((d, di) => `<button class="s54-ep-chip ${di === curDaily365Idx ? 'active' : ''}" onclick="playDaily365Ep(${di})">Day ${d.day_no}・${d.book_zh} ${d.chapter}:${d.verse}</button>`).join("")}
+      </div>
+      ${ep ? `
+        <img class="speaker-first-portrait" src="${heroImg}" alt="${ep.speaker_zh}">
+        <div style="text-align:center;font-size:12.5px;color:var(--amber-warm);font-weight:700;">${ep.speaker_zh} ｜ ${ep.book_zh} ${ep.chapter}:${ep.verse}</div>
+        <div style="text-align:center;font-size:18px;color:var(--gold-soft);font-family:'PMingLiU',serif;font-weight:700;">${ep.title_zh}</div>
+        <button class="calm-btn" onclick="toggleDaily365Play()">${isPlayingD365 ? '輕觸可暫停伴讀（洞簫音樂自動回大聲）' : '♪ 輕觸可播放本日五聲線粵語伴讀'}</button>
+        <div class="s54-clause-box" style="font-size:15px;line-height:1.85;color:var(--ivory-ink);">「${ep.text_yue}」</div>
+      ` : ''}
+    `;
     return;
   }
 
@@ -3737,9 +4135,10 @@ function renderSheet(kind) {
     }).join("");
 
     body.innerHTML = `
-      <div style="display:grid;grid-template-columns:1.25fr 1fr;gap:6px;">
-        <button class="mist-pill lit" onclick="openSheet('scripts54')">五十四篇心靈夜話（真人粵語）</button>
-        <button class="mist-pill" onclick="openSheet('radio')">古卷長篇伴讀（兩集）</button>
+      <div style="display:grid;grid-template-columns:1.15fr 1.1fr 0.95fr;gap:5px;">
+        <button class="mist-pill lit" onclick="openSheet('scripts54')">54篇心靈夜話</button>
+        <button class="mist-pill" onclick="openSheet('daily365')">每日五聲線</button>
+        <button class="mist-pill" onclick="openSheet('radio')">精意卡與長篇</button>
       </div>
       <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:6px;">
         ${cats.map(([c, l]) => `<button class="mist-pill ${curSoulCh === c ? 'lit' : ''}" onclick="switchSoul54Channel('${c}')">${l}</button>`).join("")}
@@ -3776,7 +4175,7 @@ function renderSheet(kind) {
   /* 5. 安心存檔與重溫黑底小嫩芽序幕 */
   ttl.textContent = "安心存檔與旅途設定";
   body.innerHTML = `
-    <div style="font-size:13px;color:var(--sand-ink);text-align:center;">進度已即時寫入網址（#DAWN11_），加入書籤後就算清 Cookie 都永不遺失</div>
+    <div style="font-size:13px;color:var(--sand-ink);text-align:center;">進度已即時寫入網址（#DAWN12_），加入書籤後就算清 Cookie 都永不遺失</div>
     <button class="calm-btn" onclick="copySaveLink()">複製專屬書籤存檔網址</button>
     <button class="calm-btn" onclick="downloadSaveTxt()">下載進度備份文字檔 (.txt)</button>
     <label class="calm-btn alt">讀取進度備份文字檔<input type="file" accept=".txt" style="display:none;" onchange="uploadSaveTxt(this)"></label>
@@ -4048,11 +4447,11 @@ function sanitizeSave(o) {
 function encodeSave() {
   sanitizeSave(S);
   S.ts = Math.floor(Date.now() / 1000);
-  return "DAWN11_" + btoa(unescape(encodeURIComponent(JSON.stringify(S))));
+  return "DAWN12_" + btoa(unescape(encodeURIComponent(JSON.stringify(S))));
 }
 function decodeSave(raw) {
   try {
-    const clean = String(raw || "").trim().replace(/^.*#/, "").replace(/^DAWN(?:11|10|[456789])_/, "");
+    const clean = String(raw || "").trim().replace(/^.*#/, "").replace(/^DAWN(?:12|11|10|[456789])_/, "");
     const obj = JSON.parse(decodeURIComponent(escape(atob(clean))));
     if (obj && typeof obj === "object") return obj;
   } catch (_) {}
@@ -4060,16 +4459,16 @@ function decodeSave(raw) {
 }
 function saveState() {
   const code = encodeSave();
-  try { localStorage.setItem("dawn_v11_save", code); } catch (_) {}
+  try { localStorage.setItem("dawn_v12_save", code); } catch (_) {}
   try { window.history.replaceState(null, "", "#" + code); } catch (_) {}
   return code;
 }
 function loadState() {
   let obj = null;
-  if (location.hash && /DAWN(?:11|10|[456789])_/.test(location.hash)) obj = decodeSave(location.hash);
+  if (location.hash && /DAWN(?:12|11|10|[456789])_/.test(location.hash)) obj = decodeSave(location.hash);
   if (!obj) {
     try {
-      const ls = localStorage.getItem("dawn_v11_save") || localStorage.getItem("dawn_v10_save") || localStorage.getItem("dawn_v9_save") || localStorage.getItem("dawn_v8_save") || localStorage.getItem("dawn_v7_save");
+      const ls = localStorage.getItem("dawn_v12_save") || localStorage.getItem("dawn_v11_save") || localStorage.getItem("dawn_v10_save") || localStorage.getItem("dawn_v9_save") || localStorage.getItem("dawn_v8_save") || localStorage.getItem("dawn_v7_save");
       if (ls) obj = decodeSave(ls);
     } catch (_) {}
   }
@@ -4087,10 +4486,10 @@ function downloadSaveTxt() {
   playHarpSfx(3);
   const code = saveState();
   const url = location.origin + location.pathname + "#" + code;
-  const txt = ["曙光安歇谷 v11.0・進度備份檔", `暖露 ${S.dew} ｜ 農莊 Lv.${S.farmLv} ｜ 已喚來萌寵 ${S.unlocked.filter(Boolean).length}/12`, "", "直開書籤網址：", url, "", "進度碼：", code].join("\r\n");
+  const txt = ["曙光安歇谷 v12.0・進度備份檔", `暖露 ${S.dew} ｜ 農莊 Lv.${S.farmLv} ｜ 已喚來萌寵 ${S.unlocked.filter(Boolean).length}/12`, "", "直開書籤網址：", url, "", "進度碼：", code].join("\r\n");
   const blob = new Blob([txt], { type: "text/plain;charset=utf-8" });
   const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob); a.download = "曙光安歇谷v11進度備份.txt"; a.click();
+  a.href = URL.createObjectURL(blob); a.download = "曙光安歇谷v12進度備份.txt"; a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   showToast("已下載進度備份文字檔");
 }
@@ -4100,7 +4499,7 @@ function uploadSaveTxt(inp) {
   const r = new FileReader();
   r.onload = () => {
     const raw = String(r.result || "");
-    const m = raw.match(/DAWN(?:11|10|[456789])_[A-Za-z0-9+/=]+/);
+    const m = raw.match(/DAWN(?:12|11|10|[456789])_[A-Za-z0-9+/=]+/);
     const o = decodeSave(m ? m[0] : raw);
     if (o) { sanitizeSave(o); saveState(); renderWorld(); closeSheet(); playHarpSfx(2); showToast("已順利還原你嘅進度！"); }
   };
@@ -4114,7 +4513,7 @@ function setBossMemo(on) {
     saveState(); bgmWasOn = isAnyBgmPlaying(); activeBgmDeck.pause(); standbyBgmDeck.pause(); voiceEl.pause(); closeSheet();
     sc.classList.add("active"); document.title = "今日待辦與休息備忘";
   } else {
-    sc.classList.remove("active"); document.title = "曙光安歇谷 v11.0・全54篇真人粵語男女分聲夜話・巨幅萌寵與六大療癒遊藝完全體";
+    sc.classList.remove("active"); document.title = "曙光安歇谷 v12.0・離線仿AI百五意圖傾談・精意短卡與全54篇真人粵語完全體";
     if (bgmWasOn) activeBgmDeck.play().catch(() => {});
     syncVolumes();
   }
@@ -4132,6 +4531,7 @@ window.addEventListener("pointerdown", function autoWakeSceneMusic() {
 }, { passive: true });
 loadState();
 syncAdaptiveSceneMusic(false);
+setTimeout(ensureEcosystemLoaded, 600);
 renderWorld();
 </script>
 </body>

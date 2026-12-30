@@ -1,0 +1,105 @@
+{
+  "schema_version": "DAWN_DAILY_365_5VOICE_OPUS_V1",
+  "sprint_pipeline": "AI逐節助手 (Batch 3: 365-540節 80-150字短讀稿) -> NAi-G10 (5聲線 32k Opus) -> DAWN 安歇谷直掛",
+  "supported_voices_5": [
+    {
+      "voice_slot": "V1_WARM_FEMALE",
+      "label_zh": "溫柔女聲（瑟芙／恩雅）"
+    },
+    {
+      "voice_slot": "V2_ELDER_FEMALE",
+      "label_zh": "慈祥長者女聲（艾妲婆婆）"
+    },
+    {
+      "voice_slot": "V3_CALM_MALE",
+      "label_zh": "沉穩男聲（晏川／羅恩）"
+    },
+    {
+      "voice_slot": "V4_YOUTH_MALE",
+      "label_zh": "清爽青年男聲（祁洛／阿拾）"
+    },
+    {
+      "voice_slot": "V5_GENTLE_NARRATOR",
+      "label_zh": "深夜敘事暖聲（林曦）"
+    }
+  ],
+  "target_episode_capacity": 540,
+  "preload_policy": "none (0 KB startup overhead; on-demand 32kbps Opus ~180KB/ep + MP3 fallback)",
+  "episodes": [
+    {
+      "day_no": 1,
+      "episode_id": "DAY_001_PS023_01",
+      "book_zh": "詩篇",
+      "chapter": 23,
+      "verse": "1–2",
+      "title_zh": "可安歇的水邊・唔使自己硬撐晒所有嘢",
+      "voice_slot": "V1_WARM_FEMALE",
+      "speaker_id": "H02",
+      "speaker_zh": "瑟芙・每日五聲線伴讀",
+      "duration_sec": 32.8,
+      "opus_url": "assets/audio/soul54/ORIGIN_02.mp3",
+      "mp3_fallback_url": "assets/audio/soul54/ORIGIN_02.mp3",
+      "text_yue": "每日醒來未必要即刻衝鋒陷陣。好牧人領羊群去青草地同可安歇嘅水邊，係想你先飲飽清泉、定返個心，今日一步一步行就夠。"
+    },
+    {
+      "day_no": 2,
+      "episode_id": "DAY_002_PS018_19",
+      "book_zh": "詩篇",
+      "chapter": 18,
+      "verse": "19",
+      "title_zh": "領我到寬闊之處・跳出逼人透唔過氣嘅格仔",
+      "voice_slot": "V3_CALM_MALE",
+      "speaker_id": "H08",
+      "speaker_zh": "晏川・每日五聲線伴讀",
+      "duration_sec": 36.4,
+      "opus_url": "assets/audio/soul54/ORIGIN_01.mp3",
+      "mp3_fallback_url": "assets/audio/soul54/ORIGIN_01.mp3",
+      "text_yue": "當生活嘅圍牆越收越窄，記住有一份喜悅你嘅愛，願意領你走出死線同方框，去到可以自在深呼吸嘅寬闊草原。"
+    },
+    {
+      "day_no": 3,
+      "episode_id": "DAY_003_SS002_03",
+      "book_zh": "雅歌",
+      "chapter": 2,
+      "verse": "3",
+      "title_zh": "蘋果樹下嘅果香・無言勝有言嘅安慰",
+      "voice_slot": "V5_GENTLE_NARRATOR",
+      "speaker_id": "H05",
+      "speaker_zh": "恩雅・每日五聲線伴讀",
+      "duration_sec": 34.2,
+      "opus_url": "assets/audio/soul54/ORIGIN_03.mp3",
+      "mp3_fallback_url": "assets/audio/soul54/ORIGIN_03.mp3",
+      "text_yue": "坐喺蘋果樹蔭下嚐一啖甘甜，唔使聽長篇大道理，天然嘅果香同安穩陪伴自然會慢慢舒緩心底嘅疲累。"
+    },
+    {
+      "day_no": 4,
+      "episode_id": "DAY_004_IS040_11",
+      "book_zh": "以賽亞書",
+      "chapter": 40,
+      "verse": "11",
+      "title_zh": "懷抱小羊羔・行得慢都唔會被丟低",
+      "voice_slot": "V2_ELDER_FEMALE",
+      "speaker_id": "H04",
+      "speaker_zh": "艾妲婆婆・每日五聲線伴讀",
+      "duration_sec": 33.5,
+      "opus_url": "assets/audio/soul54/ORIGIN_05.mp3",
+      "mp3_fallback_url": "assets/audio/soul54/ORIGIN_05.mp3",
+      "text_yue": "行得慢、甚至中途跌低過都唔緊要；真正嘅牧人會用膀臂聚集小羊抱喺懷入面，慢慢引導，絕唔催逼。"
+    },
+    {
+      "day_no": 5,
+      "episode_id": "DAY_005_IS061_03",
+      "book_zh": "以賽亞書",
+      "chapter": 61,
+      "verse": "3–4",
+      "title_zh": "華冠代替灰塵・碎磚重築歷代荒涼之城",
+      "voice_slot": "V4_YOUTH_MALE",
+      "speaker_id": "H07",
+      "speaker_zh": "阿拾・每日五聲線伴讀",
+      "duration_sec": 35.1,
+      "opus_url": "assets/audio/soul54/ORIGIN_07.mp3",
+      "mp3_fallback_url": "assets/audio/soul54/ORIGIN_07.mp3",
+      "text_yue": "裂開過嘅舊石頭唔係廢物，當暖金樹脂填滿裂縫，過去嘅傷痕反而成為重修家園最堅固嘅基石。"
+    }
+  ]
+}
