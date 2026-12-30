@@ -817,10 +817,12 @@
   }
 
 
-  .mode-sub-switcher { flex-wrap: wrap; border-radius: 20px; }
+  .mode-sub-switcher { flex-wrap: wrap; border-radius: 20px; gap: 4px; padding: 4px 6px; }
+  .sub-tab-btn { padding: 5px 10px; font-size: 12px; }
+  #topToast { top: auto; bottom: 104px; }
   /* 療癒遊藝 1：荒谷引泉・乾地開花（改編自 Bring Back The Lake） */
   .oasis-card {
-    position: absolute; left: 50%; top: 146px; bottom: 108px;
+    position: absolute; left: 50%; top: 144px; bottom: 106px;
     transform: translateX(-50%); width: min(95vw, 660px);
     background: rgba(20, 13, 8, 0.88); backdrop-filter: blur(8px);
     border-radius: 24px; padding: 12px 14px;
@@ -909,12 +911,14 @@
     display: block; margin: 0 auto 4px;
   }
   @media (max-width: 560px) {
-    .oasis-card { top: 166px; bottom: 130px; padding: 10px; }
-    .sky-grid-9, .memory-grid-12 { top: 168px; }
-    .care-pet-frame { width: 174px; height: 174px; }
+    .mode-sub-switcher { top: 108px; width: 95vw; justify-content: center; gap: 4px; padding: 4px 5px; }
+    .mode-sub-switcher .sub-tab-btn { padding: 5px 8px; font-size: 11.5px; }
+    .oasis-card { top: 180px; bottom: 128px; padding: 10px; }
+    .sky-grid-9, .memory-grid-12 { top: 180px; }
+    .care-pet-frame { width: 162px; height: 162px; }
     .quintet-row { grid-template-columns: repeat(3, 1fr); }
-    .musician-card img { width: 68px; height: 68px; }
-    .peg-tile img { width: 52px; height: 52px; }
+    .musician-card img { width: 64px; height: 64px; }
+    .peg-tile img { width: 48px; height: 48px; }
   }
 
 </style>
